@@ -56,7 +56,9 @@
   <meta name="theme-color" content="#1a1b26">
 
   <link rel="canonical" href="https://rezendepauloh.github.io/tools.html">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -92,6 +94,15 @@
       </a>
 
       <div class="mobile-actions">
+        <button
+          type="button"
+          class="chip-btn sfx-toggle-btn"
+          aria-pressed="false"
+          aria-label="Ativar ou desativar sons 8-bit"
+          data-i18n-aria-label="sfxToggleAria"
+        >
+          <span class="sfx-state-text">SFX: OFF</span>
+        </button>
         <button
           type="button"
           class="chip-btn lang-quick-toggle"
@@ -164,6 +175,8 @@
             <li><a href="#converter" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navConverter">Conversor</span><span class="nav-path">convert</span></a></li>
             <li><a href="#datetime" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navDatetime">Data &amp; Hora</span><span class="nav-path">datetime</span></a></li>
             <li><a href="#color" class="nav-link"><span class="nav-idx">09</span><span class="nav-text" data-i18n="navColor">Cores</span><span class="nav-path">color</span></a></li>
+            <li><a href="#difftool" class="nav-link"><span class="nav-idx">10</span><span class="nav-text" data-i18n="navDiff">Diff</span><span class="nav-path">diff</span></a></li>
+            <li><a href="#regextool" class="nav-link"><span class="nav-idx">11</span><span class="nav-text" data-i18n="navRegex">Regex</span><span class="nav-path">regex</span></a></li>
           </ul>
         </nav>
 
@@ -260,6 +273,8 @@
           <li><a href="#converter" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navConverter">Conversor</span><span class="nav-path">convert</span></a></li>
           <li><a href="#datetime" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navDatetime">Data &amp; Hora</span><span class="nav-path">datetime</span></a></li>
           <li><a href="#color" class="nav-link"><span class="nav-idx">09</span><span class="nav-text" data-i18n="navColor">Cores</span><span class="nav-path">color</span></a></li>
+          <li><a href="#difftool" class="nav-link"><span class="nav-idx">10</span><span class="nav-text" data-i18n="navDiff">Diff</span><span class="nav-path">diff</span></a></li>
+          <li><a href="#regextool" class="nav-link"><span class="nav-idx">11</span><span class="nav-text" data-i18n="navRegex">Regex</span><span class="nav-path">regex</span></a></li>
         </ul>
       </nav>
 
@@ -332,12 +347,22 @@
           <span class="waybar-sep" aria-hidden="true">//</span>
           <span class="waybar-path" id="waybar-cwd" aria-hidden="true">paulo@rezendepauloh:~/tools</span>
         </div>
-        <div class="waybar-right" aria-hidden="true">
-          <span class="waybar-item">CLIENT-SIDE · ZERO UPLOAD</span>
-          <span class="waybar-sep">|</span>
-          <span class="waybar-item" id="waybar-theme-label">THEME: TOKYO-NIGHT</span>
-          <span class="waybar-sep">|</span>
-          <span class="waybar-item" id="waybar-clock">20:00</span>
+        <div class="waybar-right">
+          <button
+            type="button"
+            class="waybar-sfx-btn sfx-toggle-btn"
+            aria-pressed="false"
+            aria-label="Ativar ou desativar sons 8-bit"
+            data-i18n-aria-label="sfxToggleAria"
+          >
+            <span class="sfx-state-text">SFX: OFF</span>
+          </button>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" aria-hidden="true">CLIENT-SIDE · OFFLINE PWA</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-theme-label" aria-hidden="true">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-clock" aria-hidden="true">20:00</span>
         </div>
       </div>
 
@@ -355,22 +380,49 @@
             <p class="hero-subtitle" data-i18n="toolsSubtitle">
               Utilitários práticos para o dia a dia de engenharia, infraestrutura e produtividade — rodando 100% localmente no navegador com Web Crypto, Canvas e JS puro.
             </p>
-            <div class="tools-quick-jump">
-              <a href="#passgen" class="btn btn-secondary">01 · <span data-i18n="navPassgen">Senhas</span></a>
-              <a href="#imgtool" class="btn btn-secondary">02 · <span data-i18n="navImgtool">Imagens</span></a>
-              <a href="#cidr" class="btn btn-secondary">03 · <span data-i18n="navCidr">Sub-redes</span></a>
-              <a href="#devkit" class="btn btn-secondary">04 · <span data-i18n="navDevkit">Kit Dev</span></a>
-              <a href="#hashtool" class="btn btn-secondary">05 · <span data-i18n="navHash">Hash</span></a>
-              <a href="#crypto" class="btn btn-secondary">06 · <span data-i18n="navCrypto">Criptografia</span></a>
-              <a href="#converter" class="btn btn-secondary">07 · <span data-i18n="navConverter">Conversor</span></a>
-              <a href="#datetime" class="btn btn-secondary">08 · <span data-i18n="navDatetime">Data &amp; Hora</span></a>
-              <a href="#color" class="btn btn-secondary">09 · <span data-i18n="navColor">Cores</span></a>
+            <div class="tools-search-bar">
+              <div class="tools-search-wrap">
+                <span class="cmd-prompt" aria-hidden="true">/</span>
+                <label for="tools-search-input" class="visually-hidden" data-i18n="toolsSearchLabel">Filtrar ferramentas</label>
+                <input
+                  type="search"
+                  id="tools-search-input"
+                  class="tools-search-input"
+                  placeholder="Buscar ferramenta (ex.: aes, cidr, webp, md5, diff, regex)..."
+                  data-i18n-placeholder="toolsSearchPlaceholder"
+                  autocomplete="off"
+                >
+              </div>
+              <button type="button" id="tools-fav-filter" class="btn btn-secondary tools-fav-filter" aria-pressed="false">
+                <span aria-hidden="true">★</span>
+                <span data-i18n="toolsFavOnly">Favoritos</span>
+                <span id="tools-fav-count">(0)</span>
+              </button>
+            </div>
+
+            <div class="tools-quick-jump" id="tools-quick-jump">
+              <a href="#passgen" class="btn btn-secondary" data-jump-tool="passgen">01 · <span data-i18n="navPassgen">Senhas</span></a>
+              <a href="#imgtool" class="btn btn-secondary" data-jump-tool="imgtool">02 · <span data-i18n="navImgtool">Imagens</span></a>
+              <a href="#cidr" class="btn btn-secondary" data-jump-tool="cidr">03 · <span data-i18n="navCidr">Sub-redes</span></a>
+              <a href="#devkit" class="btn btn-secondary" data-jump-tool="devkit">04 · <span data-i18n="navDevkit">Kit Dev</span></a>
+              <a href="#hashtool" class="btn btn-secondary" data-jump-tool="hashtool">05 · <span data-i18n="navHash">Hash</span></a>
+              <a href="#crypto" class="btn btn-secondary" data-jump-tool="crypto">06 · <span data-i18n="navCrypto">Criptografia</span></a>
+              <a href="#converter" class="btn btn-secondary" data-jump-tool="converter">07 · <span data-i18n="navConverter">Conversor</span></a>
+              <a href="#datetime" class="btn btn-secondary" data-jump-tool="datetime">08 · <span data-i18n="navDatetime">Data &amp; Hora</span></a>
+              <a href="#color" class="btn btn-secondary" data-jump-tool="color">09 · <span data-i18n="navColor">Cores</span></a>
+              <a href="#difftool" class="btn btn-secondary" data-jump-tool="difftool">10 · <span data-i18n="navDiff">Diff</span></a>
+              <a href="#regextool" class="btn btn-secondary" data-jump-tool="regextool">11 · <span data-i18n="navRegex">Regex</span></a>
             </div>
           </div>
         </section>
 
+        <div id="tools-empty" class="tools-empty" hidden>
+          <p data-i18n="toolsEmptyMsg">Nenhuma ferramenta encontrada com esse filtro.</p>
+          <button type="button" id="tools-clear-filter" class="btn btn-secondary" data-i18n="toolsClearFilter">Mostrar todas as ferramentas</button>
+        </div>
+
         <!-- TOOL 01: PASSWORD & PASSPHRASE GENERATOR -->
-        <section id="passgen" class="page-section" tabindex="-1">
+        <section id="passgen" class="page-section tool-section" data-tool-id="passgen" data-tool-keywords="senha password passphrase entropia gerador random crypto" tabindex="-1">
           <div class="section-head">
             <span class="section-index">01 // ~/tools/passgen</span>
             <h2 data-i18n="pgTitle">Gerador de Senhas &amp; Passphrases</h2>
@@ -450,7 +502,7 @@
         </section>
 
         <!-- TOOL 02: IMAGE COMPRESSOR & CONVERTER -->
-        <section id="imgtool" class="page-section" tabindex="-1">
+        <section id="imgtool" class="page-section tool-section" data-tool-id="imgtool" data-tool-keywords="imagem image webp jpg png compressao converter redimensionar canvas" tabindex="-1">
           <div class="section-head">
             <span class="section-index">02 // ~/tools/imgconv</span>
             <h2 data-i18n="imgTitle">Compressor &amp; Conversor de Imagens</h2>
@@ -520,7 +572,7 @@
         </section>
 
         <!-- TOOL 03: IPv4 / CIDR SUBNET CALCULATOR -->
-        <section id="cidr" class="page-section" tabindex="-1">
+        <section id="cidr" class="page-section tool-section" data-tool-id="cidr" data-tool-keywords="cidr subnet subrede ipv4 rede network mask broadcast wildcard hosts" tabindex="-1">
           <div class="section-head">
             <span class="section-index">03 // ~/tools/cidr</span>
             <h2 data-i18n="cidrTitle">Calculadora de Sub-redes IPv4 / CIDR</h2>
@@ -567,7 +619,7 @@
         </section>
 
         <!-- TOOL 04: DEV KIT (JSON / BASE64 / UUID) -->
-        <section id="devkit" class="page-section" tabindex="-1">
+        <section id="devkit" class="page-section tool-section" data-tool-id="devkit" data-tool-keywords="json formatar minificar validar base64 url encode decode uuid v4 devkit" tabindex="-1">
           <div class="section-head">
             <span class="section-index">04 // ~/tools/devkit</span>
             <h2 data-i18n="dkTitle">Kit Dev Rápido (JSON · Base64 · UUID)</h2>
@@ -638,7 +690,7 @@
         </section>
 
         <!-- TOOL 05: HASH GENERATOR & CHECKSUM COMPARATOR -->
-        <section id="hashtool" class="page-section" tabindex="-1">
+        <section id="hashtool" class="page-section tool-section" data-tool-id="hashtool" data-tool-keywords="hash md5 sha1 sha256 sha384 sha512 checksum comparar verificar arquivo iso" tabindex="-1">
           <div class="section-head">
             <span class="section-index">05 // ~/tools/hash</span>
             <h2 data-i18n="hashTitle">Hash &amp; Comparador de Checksum</h2>
@@ -758,7 +810,7 @@
         </section>
 
         <!-- TOOL 06: ENCRYPT / DECRYPT TEXT (WEB CRYPTO AES + PBKDF2) -->
-        <section id="crypto" class="page-section" tabindex="-1">
+        <section id="crypto" class="page-section tool-section" data-tool-id="crypto" data-tool-keywords="criptografar descriptografar encrypt decrypt aes gcm cbc pbkdf2 senha texto" tabindex="-1">
           <div class="section-head">
             <span class="section-index">06 // ~/tools/crypto</span>
             <h2 data-i18n="crTitle">Criptografar &amp; Descriptografar Texto</h2>
@@ -862,7 +914,7 @@
         </section>
 
         <!-- TOOL 07: UNIVERSAL DATA & MARKUP CONVERTER -->
-        <section id="converter" class="page-section" tabindex="-1">
+        <section id="converter" class="page-section tool-section" data-tool-id="converter" data-tool-keywords="conversor converter json yaml toml xml markdown html markup" tabindex="-1">
           <div class="section-head">
             <span class="section-index">07 // ~/tools/convert</span>
             <h2 data-i18n="cvTitle">Conversor Universal (JSON · YAML · TOML · XML · MD/HTML)</h2>
@@ -965,7 +1017,7 @@
         </section>
 
         <!-- TOOL 08: DATE-TIME CONVERTER -->
-        <section id="datetime" class="page-section" tabindex="-1">
+        <section id="datetime" class="page-section tool-section" data-tool-id="datetime" data-tool-keywords="data hora date time timestamp unix iso 8601 sql rfc utc mongo objectid excel" tabindex="-1">
           <div class="section-head">
             <span class="section-index">08 // ~/tools/datetime</span>
             <h2 data-i18n="dtTitle">Conversor de Data &amp; Hora</h2>
@@ -1013,7 +1065,7 @@
         </section>
 
         <!-- TOOL 09: COLOR CONVERTER -->
-        <section id="color" class="page-section contact-section" tabindex="-1">
+        <section id="color" class="page-section tool-section" data-tool-id="color" data-tool-keywords="cor color cores hex hexa rgb rgba hsl hwb oklch cmyk wcag contraste picker" tabindex="-1">
           <div class="section-head">
             <span class="section-index">09 // ~/tools/color</span>
             <h2 data-i18n="clTitle">Conversor de Cores</h2>
@@ -1072,6 +1124,117 @@
                 <div class="hash-row dt-row"><span class="hash-algo dt-algo">OKLCH</span><input type="text" id="cl-oklch" class="hash-val" readonly spellcheck="false" aria-label="OKLCH"><button type="button" class="hash-copy-btn" data-copy-target="cl-oklch" data-i18n="pgCopy">Copiar</button></div>
                 <div class="hash-row dt-row"><span class="hash-algo dt-algo">CMYK</span><input type="text" id="cl-cmyk" class="hash-val" readonly spellcheck="false" aria-label="CMYK"><button type="button" class="hash-copy-btn" data-copy-target="cl-cmyk" data-i18n="pgCopy">Copiar</button></div>
                 <div class="hash-row dt-row"><span class="hash-algo dt-algo" data-i18n="clNameAlgo">Nome CSS</span><input type="text" id="cl-name" class="hash-val" spellcheck="false" aria-label="CSS Color Name"><button type="button" class="hash-copy-btn" data-copy-target="cl-name" data-i18n="pgCopy">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 10: TEXT DIFF -->
+        <section id="difftool" class="page-section tool-section" data-tool-id="difftool" data-tool-keywords="diff comparar texto codigo compare linhas adicoes remocoes" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">10 // ~/tools/diff</span>
+            <h2 data-i18n="dfTitle">Diff de Texto &amp; Código</h2>
+            <p class="section-desc" data-i18n="dfSubtitle">
+              Compare duas versões de texto, JSON, scripts ou arquivos de configuração linha por linha com destaque de adições e remoções.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="diff-stats" id="df-stats">
+                <span class="diff-stat-add" id="df-add-count">+0</span>
+                <span class="diff-stat-del" id="df-del-count">-0</span>
+                <span class="diff-stat-same" id="df-same-count">=0</span>
+              </div>
+              <div class="diff-bar-opts">
+                <label class="check-item"><input type="checkbox" id="df-ignore-ws"> <span data-i18n="dfIgnoreWs">Ignorar espaços</span></label>
+                <label class="check-item"><input type="checkbox" id="df-ignore-case"> <span data-i18n="dfIgnoreCase">Ignorar maiúsculas</span></label>
+              </div>
+            </div>
+
+            <div class="tool-body">
+              <div class="dk-split">
+                <div class="form-field">
+                  <label for="df-a" data-i18n="dfLabelA">Texto Original (A)</label>
+                  <textarea id="df-a" rows="7" spellcheck="false"></textarea>
+                </div>
+                <div class="form-field">
+                  <label for="df-b" data-i18n="dfLabelB">Texto Modificado (B)</label>
+                  <textarea id="df-b" rows="7" spellcheck="false"></textarea>
+                </div>
+              </div>
+
+              <div class="dk-actions">
+                <button type="button" id="df-sample" class="btn btn-secondary" data-i18n="cvSample">Exemplo</button>
+                <button type="button" id="df-swap" class="btn btn-secondary" data-i18n="dfSwap">⇄ Inverter A/B</button>
+                <button type="button" id="df-copy" class="btn btn-primary" data-i18n="dfCopyPatch">Copiar Diff</button>
+                <button type="button" id="df-clear" class="btn btn-ghost" data-i18n="dkClear">Limpar</button>
+              </div>
+
+              <div class="diff-output" id="df-output" role="region" aria-label="Resultado do Diff"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 11: LIVE REGEX TESTER -->
+        <section id="regextool" class="page-section tool-section contact-section" data-tool-id="regextool" data-tool-keywords="regex regexp expressao regular pattern match grupos testar" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">11 // ~/tools/regex</span>
+            <h2 data-i18n="rxTitle">Testador de Regex ao Vivo</h2>
+            <p class="section-desc" data-i18n="rxSubtitle">
+              Teste expressões regulares em tempo real com destaque de ocorrências, inspeção de grupos de captura e presets prontos.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="rx-pattern-row">
+                <div class="form-field">
+                  <label for="rx-pattern" data-i18n="rxPatternLabel">Expressão Regular (Pattern)</label>
+                  <div class="rx-input-wrap">
+                    <span class="rx-slash" aria-hidden="true">/</span>
+                    <input type="text" id="rx-pattern" spellcheck="false" autocomplete="off" value="([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\.[a-zA-Z]{2,})">
+                    <span class="rx-slash" aria-hidden="true">/</span>
+                    <span class="rx-flags-preview" id="rx-flags-preview">gm</span>
+                  </div>
+                </div>
+
+                <div class="rx-flags-group" role="group" aria-label="Flags Regex">
+                  <label class="check-item"><input type="checkbox" class="rx-flag" value="g" checked> g</label>
+                  <label class="check-item"><input type="checkbox" class="rx-flag" value="i"> i</label>
+                  <label class="check-item"><input type="checkbox" class="rx-flag" value="m" checked> m</label>
+                  <label class="check-item"><input type="checkbox" class="rx-flag" value="s"> s</label>
+                </div>
+              </div>
+
+              <div class="shell-quick-cmds" aria-label="Presets Regex">
+                <button type="button" class="shell-chip" data-rx-preset="email">Email</button>
+                <button type="button" class="shell-chip" data-rx-preset="ipv4">IPv4</button>
+                <button type="button" class="shell-chip" data-rx-preset="cpf">CPF</button>
+                <button type="button" class="shell-chip" data-rx-preset="url">URL</button>
+                <button type="button" class="shell-chip" data-rx-preset="date">ISO Date</button>
+              </div>
+
+              <p id="rx-error" class="form-status" data-state="error" hidden></p>
+
+              <div class="form-field">
+                <label for="rx-text" data-i18n="rxTextLabel">Texto de teste</label>
+                <textarea id="rx-text" rows="5" spellcheck="false">Contato: rezendepauloh@gmail.com
+Suporte: admin@ufms.br | IP: 192.168.10.42
+Data: 2026-12-13 | Site: https://rezendepauloh.github.io</textarea>
+              </div>
+
+              <div class="rx-result-block">
+                <div class="gh-subhead">
+                  <span class="gh-sub-label" data-i18n="rxHighlightLabel">OCORRÊNCIAS DESTACADAS</span>
+                  <span class="tool-badge" id="rx-count-badge">0 matches</span>
+                </div>
+                <pre class="rx-highlight-box" id="rx-highlight"></pre>
+              </div>
+
+              <div class="rx-matches-block" id="rx-matches-block" hidden>
+                <span class="gh-sub-label" data-i18n="rxGroupsLabel">DETALHES &amp; GRUPOS CAPTURADOS</span>
+                <ul role="list" class="rx-match-list" id="rx-match-list"></ul>
               </div>
             </div>
           </div>

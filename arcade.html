@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tokyo-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var lightThemes = { 'flexoki-light': true };
+      var validThemes = { 'tokyo-night': true, 'hackerman': true, 'catppuccin': true, 'everforest': true, 'kanagawa': true, 'flexoki-light': true };
+      try {
+        var lang = localStorage.getItem('phr-lang') === 'en' ? 'en' : 'pt';
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        document.documentElement.dataset.lang = lang;
+        var t = localStorage.getItem('phr-theme');
+        if (t && validThemes[t]) {
+          document.documentElement.dataset.theme = t;
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.content = lightThemes[t] ? 'light' : 'dark';
+        }
+        if (localStorage.getItem('phr-sidebar') === 'collapsed') document.documentElement.dataset.sidebar = 'collapsed';
+      } catch (e) {}
+    })();
+  </script>
+  <title>Arcade 8-bit — Paulo Henrique Rezende | ~/arcade</title>
+  <meta name="description" content="Arcade 8-bit retrô e Code Typing Test (Python, Rust, C#, Bash) com temas Omarchy e efeitos sonoros chiptune.">
+  <meta name="theme-color" content="#1a1b26">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden" data-i18n="skipToContent">Pular para o conteúdo principal</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <button type="button" id="drawer-open" class="icon-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria-label="openMenuLabel">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="2" fill="currentColor"/><rect x="2" y="7" width="12" height="2" fill="currentColor"/><rect x="2" y="11" width="12" height="2" fill="currentColor"/></svg>
+      </button>
+      <a href="./index.html" class="mobile-brand"><span class="pixel-led" aria-hidden="true"></span><span class="mono-brand">~/arcade</span></a>
+      <div class="mobile-actions">
+        <button type="button" class="chip-btn sfx-toggle-btn" aria-pressed="false" data-i18n-aria-label="sfxToggleAria"><span class="sfx-state-text">SFX: OFF</span></button>
+        <button type="button" class="chip-btn lang-quick-toggle" data-i18n-aria-label="toggleLangAria"><span class="lang-quick-text">EN</span></button>
+        <button type="button" class="icon-btn open-cmd-btn" data-i18n-aria-label="openCmdAria">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="6" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="4" fill="currentColor"/><rect x="9" y="4" width="2" height="4" fill="currentColor"/><rect x="3" y="8" width="6" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/><rect x="13" y="13" width="2" height="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-drawer" class="drawer" aria-label="Menu" data-i18n-aria-label="navDrawerLabel">
+    <div class="drawer-scroller"><div class="drawer-sheet">
+      <div class="drawer-header">
+        <div class="drawer-identity"><span class="pixel-badge" aria-hidden="true">&gt;_</span><span class="mono-brand">~/arcade</span></div>
+        <button type="button" id="drawer-close" class="icon-btn" data-i18n-aria-label="closeMenuLabel" autofocus>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="5" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="5" y="9" width="2" height="2" fill="currentColor"/><rect x="3" y="11" width="2" height="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav drawer-nav" data-i18n-aria-label="mobileNavLabel">
+        <p class="nav-group-label" data-i18n="wsGroupLabel">MÓDULOS // OMARCHY</p>
+        <ul role="list" class="nav-list">
+          <li><a href="./index.html" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="modHome">Portfólio</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="./tools.html" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="modTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link target-current" aria-current="page"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="modFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="modUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="modLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-controls">
+        <div class="control-block">
+          <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+          <div class="segmented-control" role="group"><button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button><button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button></div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+          <div class="theme-grid" role="group">
+            <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true"><span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span><span class="swatch-name">Tokyo</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span><span class="swatch-name">Hacker</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span><span class="swatch-name">Mocha</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span><span class="swatch-name">Forest</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span><span class="swatch-name">Kana</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span><span class="swatch-name">Light</span></button>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </dialog>
+
+  <div class="app-shell">
+    <aside id="desktop-sidebar" class="sidebar" data-i18n-aria-label="sidebarAria">
+      <div class="sidebar-top">
+        <a href="./index.html" class="brand-card">
+          <div class="pixel-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges"><rect width="24" height="24" fill="var(--field-bg)"/><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--border-strong)" stroke-width="2"/><rect x="5" y="6" width="2" height="2" fill="var(--brand)"/><rect x="7" y="8" width="2" height="2" fill="var(--brand)"/><rect x="9" y="10" width="2" height="2" fill="var(--brand)"/><rect x="7" y="12" width="2" height="2" fill="var(--brand)"/><rect x="5" y="14" width="2" height="2" fill="var(--brand)"/><rect x="12" y="14" width="7" height="2" fill="var(--text)"/></svg></div>
+          <div class="brand-meta"><span class="brand-handle">rezendepauloh</span><span class="brand-sub">Arcade · 8-Bit Mode</span></div>
+        </a>
+        <div class="status-strip"><span class="pixel-led" aria-hidden="true"></span><span class="status-text" data-i18n="arcBadge">INSERT COIN // PLAY</span></div>
+        <button type="button" class="cmd-trigger open-cmd-btn"><span class="cmd-trigger-left"><span aria-hidden="true">&gt;_</span><span data-i18n="cmdTriggerText">Menu rápido...</span></span><kbd>Ctrl K</kbd></button>
+      </div>
+      <nav class="sidebar-nav desktop-nav">
+        <p class="nav-group-label" data-i18n="wsGroupLabel">MÓDULOS // OMARCHY</p>
+        <ul role="list" class="nav-list">
+          <li><a href="./index.html" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="modHome">Portfólio</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="./tools.html" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="modTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link target-current" aria-current="page"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="modFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="modUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="modLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-controls">
+        <div class="control-block">
+          <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+          <div class="segmented-control" role="group"><button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button><button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button></div>
+        </div>
+        <div class="control-block">
+          <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+          <div class="theme-grid" role="group">
+            <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true"><span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span><span class="swatch-name">Tokyo</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span><span class="swatch-name">Hacker</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span><span class="swatch-name">Mocha</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span><span class="swatch-name">Forest</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span><span class="swatch-name">Kana</span></button>
+            <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span><span class="swatch-name">Light</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <div class="waybar">
+        <div class="waybar-left">
+          <button type="button" id="sidebar-toggle" class="waybar-toggle-btn" aria-expanded="true" aria-controls="desktop-sidebar" title="Ctrl+B">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="2" fill="currentColor"/><rect x="2" y="7" width="12" height="2" fill="currentColor"/><rect x="2" y="11" width="12" height="2" fill="currentColor"/></svg>
+          </button>
+          <span class="waybar-pill waybar-pill-brand" aria-hidden="true">WS 03</span>
+          <span class="waybar-sep" aria-hidden="true">//</span>
+          <span class="waybar-path" aria-hidden="true">paulo@rezendepauloh:~/arcade</span>
+        </div>
+        <div class="waybar-right">
+          <button type="button" class="waybar-sfx-btn sfx-toggle-btn" aria-pressed="false" data-i18n-aria-label="sfxToggleAria"><span class="sfx-state-text">SFX: OFF</span></button>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-theme-label" aria-hidden="true">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-clock" aria-hidden="true">20:00</span>
+        </div>
+      </div>
+
+      <main class="content">
+        <section class="tools-hero" tabindex="-1">
+          <div class="tools-hero-inner">
+            <div class="hero-kicker">
+              <span class="pixel-tag" data-i18n="arcKicker">EASTER EGG // 8-BIT EDITION</span>
+              <span class="hero-loc" data-i18n="arcHintSfx">Dica: ative SFX: ON no topo para sons chiptune!</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span data-i18n="arcTitlePrefix">Arcade</span> <span class="accent-text">~/arcade</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="arcSubtitle">
+              Uma pausa retrô em Canvas puro e JavaScript vanilla: clássico Snake 8-bit e teste de velocidade de digitação com código real em Python, Rust, C# e Bash.
+            </p>
+          </div>
+        </section>
+
+        <!-- GAME 01: SNAKE 8-BIT -->
+        <section id="snake" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">01 // ~/arcade/snake</span>
+            <h2 data-i18n="snkTitle">Snake 8-bit</h2>
+            <p class="section-desc" data-i18n="snkSubtitle">Use as setas / WASD no teclado ou o direcional abaixo no celular. A cor acompanha o tema Omarchy ativo.</p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="arcade-hud">
+                <span><span data-i18n="snkScore">PONTOS</span>: <strong id="snk-score" class="accent-text">0</strong></span>
+                <span><span data-i18n="snkBest">RECORDE</span>: <strong id="snk-best">0</strong></span>
+                <span id="snk-status" class="tool-badge">READY</span>
+              </div>
+              <div class="dk-actions">
+                <button type="button" id="snk-start" class="btn btn-primary" data-i18n="snkStart">Iniciar / Pausar</button>
+                <button type="button" id="snk-reset" class="btn btn-secondary" data-i18n="snkReset">Reiniciar</button>
+              </div>
+            </div>
+
+            <div class="tool-body snake-layout">
+              <div class="snake-board-wrap">
+                <canvas id="snake-canvas" width="400" height="400" class="snake-canvas" aria-label="Tabuleiro do jogo Snake 8-bit"></canvas>
+              </div>
+              <div class="snake-controls">
+                <div class="dpad" role="group" aria-label="Controles direcionais">
+                  <span></span>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-dir="up" aria-label="Cima">▲</button>
+                  <span></span>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-dir="left" aria-label="Esquerda">◀</button>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-dir="down" aria-label="Baixo">▼</button>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-dir="right" aria-label="Direita">▶</button>
+                </div>
+                <p class="mono-muted snake-tip" data-i18n="snkTip">Teclas: ↑ ↓ ← → ou W A S D · Espaço pausa</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME 02: CODE TYPING TEST -->
+        <section id="typing" class="page-section contact-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">02 // ~/arcade/code-typing</span>
+            <h2 data-i18n="typTitle">Code Typing Test (WPM)</h2>
+            <p class="section-desc" data-i18n="typSubtitle">Meça sua velocidade (WPM) e precisão digitando snippets reais de Python, Rust, C# e Bash.</p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="arcade-hud">
+                <span>WPM: <strong id="typ-wpm" class="accent-text">0</strong></span>
+                <span><span data-i18n="typAcc">PRECISÃO</span>: <strong id="typ-acc">100%</strong></span>
+                <span><span data-i18n="typBest">MELHOR</span>: <strong id="typ-best">0 WPM</strong></span>
+              </div>
+              <div class="dk-actions">
+                <select id="typ-lang" class="tool-select typ-lang-sel" aria-label="Linguagem do snippet">
+                  <option value="python">Python</option>
+                  <option value="rust">Rust</option>
+                  <option value="csharp">C# / .NET</option>
+                  <option value="bash">Bash / Linux</option>
+                </select>
+                <button type="button" id="typ-next" class="btn btn-secondary" data-i18n="typNext">Novo Snippet</button>
+              </div>
+            </div>
+
+            <div class="tool-body">
+              <div id="typ-display" class="typing-display" aria-live="off"></div>
+              <div class="form-field">
+                <label for="typ-input" class="visually-hidden" data-i18n="typInputLabel">Digite o código exibido acima</label>
+                <textarea id="typ-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Comece a digitar o código acima..." data-i18n-placeholder="typPlaceholder"></textarea>
+              </div>
+              <p id="typ-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy"><span class="mono-muted">&gt;_</span> <span data-i18n="footerCopy">Paulo Henrique Gonçalves Rezende · Campo Grande, MS</span></p>
+          <div class="footer-meta"><a href="./index.html" class="back-top-link" data-i18n="backPortfolioFull">← Voltar ao Portfólio</a></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="command-palette" class="cmd-dialog" aria-labelledby="cmd-title">
+    <div class="cmd-surface">
+      <div class="cmd-header">
+        <label for="cmd-input" id="cmd-title" class="visually-hidden" data-i18n="cmdDialogTitle">Paleta de comandos</label>
+        <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+        <input type="search" id="cmd-input" class="cmd-input" data-i18n-placeholder="cmdPlaceholder" autocomplete="off" autofocus>
+        <form method="dialog"><button type="submit" class="cmd-close-btn" data-i18n-aria-label="closeCmdAria">ESC</button></form>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="list"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdHintNav">navegar</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="cmdHintRun">executar</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="cmdHintClose">fechar</span></span>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./arcade.js"></script>
+</body>
+</html>

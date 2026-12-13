@@ -2,6 +2,23 @@
 // Paulo Henrique Rezende — ~/tools Client-Side Utility Suite
 // ============================================================================
 
+import { sfx, initSfx, registerPwa } from './sfx.js';
+import { renderAdaptiveNav } from './nav.js';
+
+const TOOLS_NAV_SECTIONS = [
+  { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
+  { id: 'imgtool', path: 'imgconv', label: { pt: 'Imagens', en: 'Images' } },
+  { id: 'cidr', path: 'cidr', label: { pt: 'Sub-redes', en: 'Subnets' } },
+  { id: 'devkit', path: 'devkit', label: { pt: 'Kit Dev', en: 'Dev Kit' } },
+  { id: 'hashtool', path: 'hash', label: { pt: 'Hash', en: 'Hash' } },
+  { id: 'crypto', path: 'crypto', label: { pt: 'Criptografia', en: 'Encrypt' } },
+  { id: 'converter', path: 'convert', label: { pt: 'Conversor', en: 'Converter' } },
+  { id: 'datetime', path: 'datetime', label: { pt: 'Data & Hora', en: 'Date & Time' } },
+  { id: 'color', path: 'color', label: { pt: 'Cores', en: 'Colors' } },
+  { id: 'difftool', path: 'diff', label: { pt: 'Diff', en: 'Diff' } },
+  { id: 'regextool', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
+];
+
 const TRANSLATIONS = {
   pt: {
     docTitle: 'Ferramentas Web — Paulo Henrique Rezende | ~/tools',
@@ -19,9 +36,10 @@ const TRANSLATIONS = {
     closeCmdAria: 'Fechar paleta de comandos',
     selectLangAria: 'Selecionar idioma',
     selectThemeAria: 'Selecionar tema de cores',
+    sfxToggleAria: 'Ativar ou desativar sons 8-bit',
 
     toolsRoleSub: 'Toolkit Web · Local-First',
-    toolsLocalBadge: '100% LOCAL NO NAVEGADOR',
+    toolsLocalBadge: '100% LOCAL · OFFLINE PWA',
     cmdTriggerText: 'Menu rápido...',
     toolsNavLabel: 'FERRAMENTAS // TOOLS',
     backPortfolio: 'Portfólio',
@@ -35,6 +53,16 @@ const TRANSLATIONS = {
     navConverter: 'Conversor',
     navDatetime: 'Data & Hora',
     navColor: 'Cores',
+    navDiff: 'Diff',
+    navRegex: 'Regex',
+    toolsSearchLabel: 'Filtrar ferramentas',
+    toolsSearchPlaceholder: 'Buscar ferramenta (ex.: aes, cidr, webp, md5, diff, regex)...',
+    toolsFavOnly: 'Favoritos',
+    toolsEmptyMsg: 'Nenhuma ferramenta encontrada com esse filtro.',
+    toolsClearFilter: 'Mostrar todas as ferramentas',
+    favAddLabel: 'Favoritar',
+    favRemoveLabel: 'Favorito',
+    cmdToggleSfx: 'Alternar sons 8-bit (SFX)',
     langLabel: 'IDIOMA // LANG',
     themeLabel: 'TEMA // OMARCHY',
 
@@ -205,6 +233,25 @@ const TRANSLATIONS = {
     clSubtitle: 'Converta cores em tempo real entre HEX, RGB, HSL, HWB, OKLCH, CMYK e nome CSS mais próximo, com contraste WCAG.',
     clNameAlgo: 'Nome CSS',
 
+    dfTitle: 'Diff de Texto & Código',
+    dfSubtitle: 'Compare duas versões de texto, JSON, scripts ou arquivos de configuração linha por linha com destaque de adições e remoções.',
+    dfIgnoreWs: 'Ignorar espaços',
+    dfIgnoreCase: 'Ignorar maiúsculas',
+    dfLabelA: 'Texto Original (A)',
+    dfLabelB: 'Texto Modificado (B)',
+    dfSwap: '⇄ Inverter A/B',
+    dfCopyPatch: 'Copiar Diff',
+    dfNoDiff: 'Os dois textos são idênticos.',
+
+    rxTitle: 'Testador de Regex ao Vivo',
+    rxSubtitle: 'Teste expressões regulares em tempo real com destaque de ocorrências, inspeção de grupos de captura e presets prontos.',
+    rxPatternLabel: 'Expressão Regular (Pattern)',
+    rxTextLabel: 'Texto de teste',
+    rxHighlightLabel: 'OCORRÊNCIAS DESTACADAS',
+    rxGroupsLabel: 'DETALHES & GRUPOS CAPTURADOS',
+    rxCount: (n) => `${n} ${n === 1 ? 'ocorrência' : 'ocorrências'}`,
+    rxInvalid: (msg) => `Regex inválida: ${msg}`,
+
     footerCopy: 'Paulo Henrique Gonçalves Rezende · Campo Grande, MS',
     backToTop: '↑ Topo',
 
@@ -242,9 +289,10 @@ const TRANSLATIONS = {
     closeCmdAria: 'Close command palette',
     selectLangAria: 'Select language',
     selectThemeAria: 'Select color theme',
+    sfxToggleAria: 'Toggle 8-bit sound effects',
 
     toolsRoleSub: 'Web Toolkit · Local-First',
-    toolsLocalBadge: '100% LOCAL IN BROWSER',
+    toolsLocalBadge: '100% LOCAL · OFFLINE PWA',
     cmdTriggerText: 'Quick menu...',
     toolsNavLabel: 'TOOLS // UTILITIES',
     backPortfolio: 'Portfolio',
@@ -258,6 +306,16 @@ const TRANSLATIONS = {
     navConverter: 'Converter',
     navDatetime: 'Date & Time',
     navColor: 'Colors',
+    navDiff: 'Diff',
+    navRegex: 'Regex',
+    toolsSearchLabel: 'Filter tools',
+    toolsSearchPlaceholder: 'Search tools (e.g. aes, cidr, webp, md5, diff, regex)...',
+    toolsFavOnly: 'Favorites',
+    toolsEmptyMsg: 'No tools match that filter.',
+    toolsClearFilter: 'Show all tools',
+    favAddLabel: 'Favorite',
+    favRemoveLabel: 'Favorited',
+    cmdToggleSfx: 'Toggle 8-bit sounds (SFX)',
     langLabel: 'LANGUAGE // LANG',
     themeLabel: 'THEME // OMARCHY',
 
@@ -428,6 +486,25 @@ const TRANSLATIONS = {
     clSubtitle: 'Convert colors live across HEX, RGB, HSL, HWB, OKLCH, CMYK, and nearest CSS name, with WCAG contrast ratios.',
     clNameAlgo: 'CSS Name',
 
+    dfTitle: 'Text & Code Diff',
+    dfSubtitle: 'Compare two versions of text, JSON, scripts, or config files line by line with highlighted additions and deletions.',
+    dfIgnoreWs: 'Ignore whitespace',
+    dfIgnoreCase: 'Ignore case',
+    dfLabelA: 'Original Text (A)',
+    dfLabelB: 'Modified Text (B)',
+    dfSwap: '⇄ Swap A/B',
+    dfCopyPatch: 'Copy Diff',
+    dfNoDiff: 'Both texts are identical.',
+
+    rxTitle: 'Live Regex Tester',
+    rxSubtitle: 'Test regular expressions in real time with highlighted matches, capture group inspection, and quick presets.',
+    rxPatternLabel: 'Regular Expression (Pattern)',
+    rxTextLabel: 'Test string',
+    rxHighlightLabel: 'HIGHLIGHTED MATCHES',
+    rxGroupsLabel: 'MATCH DETAILS & CAPTURE GROUPS',
+    rxCount: (n) => `${n} ${n === 1 ? 'match' : 'matches'}`,
+    rxInvalid: (msg) => `Invalid regex: ${msg}`,
+
     footerCopy: 'Paulo Henrique Gonçalves Rezende · Campo Grande, MS',
     backToTop: '↑ Top',
 
@@ -469,7 +546,9 @@ const SECTION_PATHS = {
   crypto: '~/tools/crypto',
   converter: '~/tools/convert',
   datetime: '~/tools/datetime',
-  color: '~/tools/color'
+  color: '~/tools/color',
+  difftool: '~/tools/diff',
+  regextool: '~/tools/regex'
 };
 
 // Curated 128-word easy-to-type list for passphrases (7 bits/word)
@@ -547,6 +626,7 @@ async function copyText(text) {
       ta.remove();
     }
     showToast(TRANSLATIONS[currentLang].toastCopied);
+    sfx.confirm();
   } catch (_) {
     /* ignore clipboard permission errors */
   }
@@ -609,6 +689,17 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
   });
 
   syncSidebarToggleUi();
+  renderAdaptiveNav({
+    pageId: 'tools',
+    lang: currentLang,
+    groupLabel: { pt: 'FERRAMENTAS // TOOLS', en: 'TOOLS // UTILITIES' },
+    sections: TOOLS_NAV_SECTIONS,
+    onDrawerLinkClick: () => {
+      const d = document.getElementById('mobile-drawer');
+      const sc = d?.querySelector('.drawer-scroller');
+      if (d?.open && sc) sc.scrollTo({ left: sc.offsetWidth, behavior: 'auto' });
+    }
+  });
   onLangChangeCallbacks.forEach((fn) => fn());
 
   if (persist) {
@@ -651,6 +742,7 @@ function applyTheme(themeId, { persist = true, notify = false } = {}) {
 
   if (notify) {
     showToast(`${TRANSLATIONS[currentLang].toastThemeSwitched} ${theme.name}`);
+    sfx.theme();
   }
 }
 
@@ -831,6 +923,11 @@ function initCommandPalette() {
     const d = TRANSLATIONS[currentLang];
     const items = [
       { label: d.backPortfolioFull, tag: d.cmdGroupNav, keywords: 'home portfolio voltar back index', run: () => { window.location.href = './index.html'; } },
+      { label: '✎ · Blog & Notas (~/blog)', tag: d.cmdGroupNav, keywords: 'blog artigos notas markdown posts', run: () => { window.location.href = './blog.html'; } },
+      { label: '★ · Arcade 8-bit (~/arcade)', tag: d.cmdGroupNav, keywords: 'arcade snake typing game', run: () => { window.location.href = './arcade.html'; } },
+      { label: '$ · Finanças (~/financas)', tag: d.cmdGroupNav, keywords: 'financas finance juros sac price', run: () => { window.location.href = './finance.html'; } },
+      { label: '> · Setup (~/uses)', tag: d.cmdGroupNav, keywords: 'uses setup dotfiles linux', run: () => { window.location.href = './uses.html'; } },
+      { label: '◈ · Lab ML & Algo (~/lab)', tag: d.cmdGroupNav, keywords: 'lab ml kmeans astar', run: () => { window.location.href = './lab.html'; } },
       { label: `01 · ${d.pgTitle}`, tag: d.cmdGroupNav, keywords: 'password senha passphrase passgen', run: () => jumpTo('#passgen') },
       { label: `02 · ${d.imgTitle}`, tag: d.cmdGroupNav, keywords: 'image imagem webp jpg png compress convert', run: () => jumpTo('#imgtool') },
       { label: `03 · ${d.cidrTitle}`, tag: d.cmdGroupNav, keywords: 'cidr subnet ipv4 rede network mask', run: () => jumpTo('#cidr') },
@@ -840,8 +937,11 @@ function initCommandPalette() {
       { label: `07 · ${d.cvTitle}`, tag: d.cmdGroupNav, keywords: 'convert json yaml toml xml markdown html conversor', run: () => jumpTo('#converter') },
       { label: `08 · ${d.dtTitle}`, tag: d.cmdGroupNav, keywords: 'date time timestamp unix iso utc mongo excel data hora', run: () => jumpTo('#datetime') },
       { label: `09 · ${d.clTitle}`, tag: d.cmdGroupNav, keywords: 'color cor hex rgb hsl hwb oklch cmyk wcag', run: () => jumpTo('#color') },
+      { label: `10 · ${d.dfTitle}`, tag: d.cmdGroupNav, keywords: 'diff compare comparar texto codigo patch', run: () => jumpTo('#difftool') },
+      { label: `11 · ${d.rxTitle}`, tag: d.cmdGroupNav, keywords: 'regex regexp pattern match grupos testar', run: () => jumpTo('#regextool') },
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
-      { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) }
+      { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
+      { label: d.cmdToggleSfx, tag: d.cmdGroupAction, keywords: 'sfx sound som audio 8bit chiptune', run: () => sfx.toggle() }
     ];
     Object.entries(THEMES).forEach(([id, t]) => {
       items.push({
@@ -887,6 +987,7 @@ function initCommandPalette() {
     input.value = '';
     renderCommands('');
     dialog.showModal();
+    sfx.open();
     input.focus();
   }
 
@@ -3404,6 +3505,378 @@ function initColorConverter() {
 }
 
 // ============================================================================
+// Tools Search & Favorites (localStorage)
+// ============================================================================
+
+function initToolsSearchAndFavorites() {
+  const FAV_KEY = 'phr-tool-favs';
+  const searchInput = document.getElementById('tools-search-input');
+  const favFilterBtn = document.getElementById('tools-fav-filter');
+  const favCountEl = document.getElementById('tools-fav-count');
+  const emptyBox = document.getElementById('tools-empty');
+  const clearFilterBtn = document.getElementById('tools-clear-filter');
+  const sections = [...document.querySelectorAll('.tool-section[data-tool-id]')];
+  const jumpBtns = [...document.querySelectorAll('[data-jump-tool]')];
+
+  if (!sections.length) return;
+
+  let favs = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(saved)) favs = new Set(saved);
+  } catch (_) { /* ignore */ }
+
+  let onlyFavs = false;
+  const favButtons = new Map();
+
+  function saveFavs() {
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([...favs]));
+    } catch (_) { /* ignore */ }
+  }
+
+  // Inject star button cleanly into every tool's .section-head
+  sections.forEach((sec) => {
+    const id = sec.dataset.toolId;
+    const head = sec.querySelector('.section-head');
+    const idxEl = head?.querySelector('.section-index');
+    if (!head || !idxEl) return;
+
+    const topRow = document.createElement('div');
+    topRow.className = 'tool-head-top';
+    idxEl.replaceWith(topRow);
+    topRow.appendChild(idxEl);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tool-fav-btn';
+    btn.dataset.favTool = id;
+    btn.addEventListener('click', () => {
+      if (favs.has(id)) favs.delete(id);
+      else favs.add(id);
+      saveFavs();
+      sfx.click();
+      syncFavUi();
+      applyFilter();
+    });
+    topRow.appendChild(btn);
+    favButtons.set(id, btn);
+  });
+
+  function syncFavUi() {
+    const d = TRANSLATIONS[currentLang];
+    if (favCountEl) favCountEl.textContent = `(${favs.size})`;
+    favButtons.forEach((btn, id) => {
+      const isFav = favs.has(id);
+      btn.setAttribute('aria-pressed', String(isFav));
+      btn.innerHTML = `<span aria-hidden="true">${isFav ? '★' : '☆'}</span><span>${isFav ? d.favRemoveLabel : d.favAddLabel}</span>`;
+    });
+    jumpBtns.forEach((a) => {
+      a.classList.toggle('is-fav', favs.has(a.dataset.jumpTool));
+    });
+  }
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visibleCount = 0;
+
+    sections.forEach((sec) => {
+      const id = sec.dataset.toolId;
+      const haystack = `${sec.dataset.toolKeywords || ''} ${sec.querySelector('h2')?.textContent || ''} ${sec.querySelector('.section-desc')?.textContent || ''}`.toLowerCase();
+      const matchSearch = !q || haystack.includes(q);
+      const matchFav = !onlyFavs || favs.has(id);
+      const visible = matchSearch && matchFav;
+      sec.hidden = !visible;
+      if (visible) visibleCount++;
+
+      const jump = jumpBtns.find((a) => a.dataset.jumpTool === id);
+      if (jump) jump.hidden = !visible;
+    });
+
+    if (emptyBox) emptyBox.hidden = visibleCount > 0;
+  }
+
+  searchInput?.addEventListener('input', applyFilter);
+
+  favFilterBtn?.addEventListener('click', () => {
+    onlyFavs = !onlyFavs;
+    favFilterBtn.setAttribute('aria-pressed', String(onlyFavs));
+    sfx.click();
+    applyFilter();
+  });
+
+  clearFilterBtn?.addEventListener('click', () => {
+    if (searchInput) searchInput.value = '';
+    onlyFavs = false;
+    favFilterBtn?.setAttribute('aria-pressed', 'false');
+    applyFilter();
+  });
+
+  onLangChangeCallbacks.push(syncFavUi);
+  syncFavUi();
+  applyFilter();
+}
+
+// ============================================================================
+// TOOL 10: Text & Code Diff (LCS Line Diff)
+// ============================================================================
+
+function computeLineDiff(linesA, linesB, { ignoreWs = false, ignoreCase = false } = {}) {
+  const norm = (line) => {
+    let s = line;
+    if (ignoreWs) s = s.trim().replace(/\s+/g, ' ');
+    if (ignoreCase) s = s.toLowerCase();
+    return s;
+  };
+
+  const n = linesA.length;
+  const m = linesB.length;
+  const normA = linesA.map(norm);
+  const normB = linesB.map(norm);
+
+  // LCS DP table
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) {
+    for (let j = m - 1; j >= 0; j--) {
+      if (normA[i] === normB[j]) dp[i][j] = dp[i + 1][j + 1] + 1;
+      else dp[i][j] = Math.max(dp[i + 1][j], dp[i][j + 1]);
+    }
+  }
+
+  const ops = [];
+  let i = 0;
+  let j = 0;
+  while (i < n && j < m) {
+    if (normA[i] === normB[j]) {
+      ops.push({ type: 'same', lnA: i + 1, lnB: j + 1, text: linesB[j] });
+      i++;
+      j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) {
+      ops.push({ type: 'del', lnA: i + 1, lnB: '', text: linesA[i] });
+      i++;
+    } else {
+      ops.push({ type: 'add', lnA: '', lnB: j + 1, text: linesB[j] });
+      j++;
+    }
+  }
+  while (i < n) {
+    ops.push({ type: 'del', lnA: i + 1, lnB: '', text: linesA[i] });
+    i++;
+  }
+  while (j < m) {
+    ops.push({ type: 'add', lnA: '', lnB: j + 1, text: linesB[j] });
+    j++;
+  }
+  return ops;
+}
+
+function initDiffTool() {
+  const aEl = document.getElementById('df-a');
+  const bEl = document.getElementById('df-b');
+  const wsChk = document.getElementById('df-ignore-ws');
+  const ciChk = document.getElementById('df-ignore-case');
+  const outEl = document.getElementById('df-output');
+  const addCountEl = document.getElementById('df-add-count');
+  const delCountEl = document.getElementById('df-del-count');
+  const sameCountEl = document.getElementById('df-same-count');
+
+  if (!aEl || !bEl || !outEl) return;
+
+  const SAMPLE_A = 'server:\n  host: 0.0.0.0\n  port: 8080\n  debug: true\n  workers: 2\n  cache: memory';
+  const SAMPLE_B = 'server:\n  host: 127.0.0.1\n  port: 8080\n  debug: false\n  workers: 4\n  cache: redis\n  tls: enabled';
+
+  let lastPatchText = '';
+
+  function renderDiff() {
+    const rawA = aEl.value.replace(/\r\n/g, '\n');
+    const rawB = bEl.value.replace(/\r\n/g, '\n');
+    const linesA = rawA === '' ? [] : rawA.split('\n');
+    const linesB = rawB === '' ? [] : rawB.split('\n');
+
+    const ops = computeLineDiff(linesA, linesB, {
+      ignoreWs: wsChk.checked,
+      ignoreCase: ciChk.checked
+    });
+
+    let adds = 0;
+    let dels = 0;
+    let sames = 0;
+
+    const patchLines = [];
+    const html = ops.map((op) => {
+      if (op.type === 'add') {
+        adds++;
+        patchLines.push(`+ ${op.text}`);
+        return `<div class="diff-line diff-line-add"><span class="diff-ln"></span><span class="diff-ln">${op.lnB}</span><span class="diff-sig">+</span><span>${escapeHtml(op.text)}</span></div>`;
+      }
+      if (op.type === 'del') {
+        dels++;
+        patchLines.push(`- ${op.text}`);
+        return `<div class="diff-line diff-line-del"><span class="diff-ln">${op.lnA}</span><span class="diff-ln"></span><span class="diff-sig">-</span><span>${escapeHtml(op.text)}</span></div>`;
+      }
+      sames++;
+      patchLines.push(`  ${op.text}`);
+      return `<div class="diff-line"><span class="diff-ln">${op.lnA}</span><span class="diff-ln">${op.lnB}</span><span class="diff-sig"> </span><span>${escapeHtml(op.text)}</span></div>`;
+    }).join('');
+
+    lastPatchText = patchLines.join('\n');
+    addCountEl.textContent = `+${adds}`;
+    delCountEl.textContent = `-${dels}`;
+    sameCountEl.textContent = `=${sames}`;
+
+    outEl.innerHTML = html || `<div class="diff-line"><span class="diff-ln"></span><span class="diff-ln"></span><span class="diff-sig"> </span><span>${TRANSLATIONS[currentLang].dfNoDiff}</span></div>`;
+  }
+
+  [aEl, bEl].forEach((el) => el.addEventListener('input', renderDiff));
+  [wsChk, ciChk].forEach((el) => el.addEventListener('change', renderDiff));
+
+  document.getElementById('df-sample')?.addEventListener('click', () => {
+    aEl.value = SAMPLE_A;
+    bEl.value = SAMPLE_B;
+    renderDiff();
+  });
+
+  document.getElementById('df-swap')?.addEventListener('click', () => {
+    const tmp = aEl.value;
+    aEl.value = bEl.value;
+    bEl.value = tmp;
+    renderDiff();
+  });
+
+  document.getElementById('df-copy')?.addEventListener('click', () => copyText(lastPatchText));
+  document.getElementById('df-clear')?.addEventListener('click', () => {
+    aEl.value = '';
+    bEl.value = '';
+    renderDiff();
+  });
+
+  aEl.value = SAMPLE_A;
+  bEl.value = SAMPLE_B;
+  onLangChangeCallbacks.push(renderDiff);
+  renderDiff();
+}
+
+// ============================================================================
+// TOOL 11: Live Regex Tester
+// ============================================================================
+
+function initRegexTool() {
+  const patternEl = document.getElementById('rx-pattern');
+  const flagChks = [...document.querySelectorAll('.rx-flag')];
+  const flagsPreview = document.getElementById('rx-flags-preview');
+  const textEl = document.getElementById('rx-text');
+  const errEl = document.getElementById('rx-error');
+  const countBadge = document.getElementById('rx-count-badge');
+  const highlightEl = document.getElementById('rx-highlight');
+  const matchesBlock = document.getElementById('rx-matches-block');
+  const matchListEl = document.getElementById('rx-match-list');
+
+  if (!patternEl || !textEl || !highlightEl) return;
+
+  const PRESETS = {
+    email: { pattern: '([a-zA-Z0-9._%+-]+)@([a-zA-Z0-9.-]+\\.[a-zA-Z]{2,})', flags: 'gm' },
+    ipv4: { pattern: '\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b', flags: 'g' },
+    cpf: { pattern: '\\b(\\d{3})\\.(\\d{3})\\.(\\d{3})-(\\d{2})\\b', flags: 'g' },
+    url: { pattern: 'https?:\\/\\/[\\w.-]+(?:\\/[\\w\\-._~:/?#[\\]@!$&\'()*+,;=%]*)?', flags: 'gi' },
+    date: { pattern: '\\b(\\d{4})-(\\d{2})-(\\d{2})\\b', flags: 'g' }
+  };
+
+  function runRegex() {
+    const flags = flagChks.filter((c) => c.checked).map((c) => c.value).join('');
+    flagsPreview.textContent = flags;
+    const pattern = patternEl.value;
+    const text = textEl.value;
+    const d = TRANSLATIONS[currentLang];
+
+    if (!pattern) {
+      errEl.hidden = true;
+      countBadge.textContent = d.rxCount(0);
+      highlightEl.textContent = text;
+      matchesBlock.hidden = true;
+      return;
+    }
+
+    let re;
+    try {
+      re = new RegExp(pattern, flags);
+      errEl.hidden = true;
+    } catch (err) {
+      errEl.textContent = d.rxInvalid(err.message);
+      errEl.hidden = false;
+      countBadge.textContent = d.rxCount(0);
+      highlightEl.textContent = text;
+      matchesBlock.hidden = true;
+      return;
+    }
+
+    const matches = [];
+    if (flags.includes('g')) {
+      let m;
+      let guard = 0;
+      while ((m = re.exec(text)) !== null && guard < 500) {
+        guard++;
+        matches.push({ value: m[0], index: m.index, groups: m.slice(1) });
+        if (m[0].length === 0) re.lastIndex++;
+      }
+    } else {
+      const m = re.exec(text);
+      if (m) matches.push({ value: m[0], index: m.index, groups: m.slice(1) });
+    }
+
+    countBadge.textContent = d.rxCount(matches.length);
+
+    // Safe highlighted rendering
+    let outHtml = '';
+    let cursor = 0;
+    matches.forEach((m) => {
+      if (m.index >= cursor) {
+        outHtml += escapeHtml(text.slice(cursor, m.index));
+        outHtml += `<mark class="rx-mark">${escapeHtml(m.value || '∅')}</mark>`;
+        cursor = m.index + m.value.length;
+      }
+    });
+    outHtml += escapeHtml(text.slice(cursor));
+    highlightEl.innerHTML = outHtml;
+
+    if (matches.length) {
+      matchListEl.innerHTML = matches.slice(0, 50).map((m, idx) => {
+        const groupsHtml = m.groups.length
+          ? m.groups.map((g, gi) => `<span class="rx-group-pill">$${gi + 1}: ${escapeHtml(g ?? '')}</span>`).join('')
+          : '';
+        return `
+          <li class="rx-match-item">
+            <span class="rx-match-idx">#${idx + 1} @${m.index}</span>
+            <code>${escapeHtml(m.value)}</code>
+            ${groupsHtml}
+          </li>
+        `;
+      }).join('');
+      matchesBlock.hidden = false;
+    } else {
+      matchesBlock.hidden = true;
+    }
+  }
+
+  patternEl.addEventListener('input', runRegex);
+  textEl.addEventListener('input', runRegex);
+  flagChks.forEach((c) => c.addEventListener('change', runRegex));
+
+  document.querySelectorAll('[data-rx-preset]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const p = PRESETS[chip.dataset.rxPreset];
+      if (!p) return;
+      patternEl.value = p.pattern;
+      flagChks.forEach((c) => { c.checked = p.flags.includes(c.value); });
+      sfx.click();
+      runRegex();
+    });
+  });
+
+  onLangChangeCallbacks.push(runRegex);
+  runRegex();
+}
+
+// ============================================================================
 // Controls & Bootstrap
 // ============================================================================
 
@@ -3436,3 +3909,8 @@ initCryptoTool();
 initUniversalConverter();
 initDateTimeConverter();
 initColorConverter();
+initToolsSearchAndFavorites();
+initDiffTool();
+initRegexTool();
+initSfx();
+registerPwa();

@@ -1,0 +1,439 @@
+// ============================================================================
+// ~/blog — Markdown Blog Engine (blog/*.md + blog/posts.json)
+// ============================================================================
+
+import { createWorkspaceShell } from './shell.js';
+
+let rerenderBlog = null;
+
+const shell = createWorkspaceShell({
+  nav: {
+    pageId: 'blog',
+    groupLabel: { pt: 'MÓDULOS // OMARCHY', en: 'MODULES // OMARCHY' },
+    sections: null
+  },
+  translations: {
+    pt: {
+      docTitle: 'Blog & Notas Técnicas — Paulo Henrique Rezende | ~/blog',
+      blogSideSub: 'Blog & Notas Markdown',
+      blogBadge: 'MARKDOWN // DIGITAL GARDEN',
+      blogKicker: 'NOTAS TÉCNICAS // BLOG/*.MD',
+      blogSubLoc: 'Artigos em Markdown com frontmatter e busca por tags',
+      blogTitlePrefix: 'Blog & Notas',
+      blogSubtitle: 'Artigos curtos, aprendizados de produção, automação corporativa, Linux Wayland, Rust, Python e finanças aplicadas.',
+      blogSearchLabel: 'Buscar artigos',
+      blogSearchPlaceholder: 'Buscar por título, tag ou assunto...',
+      blogEmpty: 'Nenhum artigo encontrado com esse filtro.',
+      blogBackBtn: '← Todos os Artigos',
+      blogCopyLink: 'Copiar Link',
+      blogAllTags: 'Todos',
+      blogReadMore: 'Ler artigo →',
+      blogMinRead: (m) => `${m} min de leitura`,
+      blogLoadErr: 'Não foi possível carregar os artigos (abra via servidor HTTP local ou GitHub Pages).'
+    },
+    en: {
+      docTitle: 'Blog & Tech Notes — Paulo Henrique Rezende | ~/blog',
+      blogSideSub: 'Markdown Blog & Notes',
+      blogBadge: 'MARKDOWN // DIGITAL GARDEN',
+      blogKicker: 'TECH NOTES // BLOG/*.MD',
+      blogSubLoc: 'Markdown articles with frontmatter and tag search',
+      blogTitlePrefix: 'Blog & Notes',
+      blogSubtitle: 'Short technical articles, production lessons, enterprise automation, Linux Wayland, Rust, Python, and applied finance.',
+      blogSearchLabel: 'Search articles',
+      blogSearchPlaceholder: 'Search by title, tag, or topic...',
+      blogEmpty: 'No articles match that filter.',
+      blogBackBtn: '← All Articles',
+      blogCopyLink: 'Copy Link',
+      blogAllTags: 'All',
+      blogReadMore: 'Read article →',
+      blogMinRead: (m) => `${m} min read`,
+      blogLoadErr: 'Could not load articles (serve via local HTTP server or GitHub Pages).'
+    }
+  },
+  onLangChange: () => { if (typeof rerenderBlog === 'function') rerenderBlog(); }
+});
+
+// ============================================================================
+// Frontmatter & Safe Markdown Renderer
+// ============================================================================
+
+function parseFrontmatter(raw) {
+  const normalized = raw.replace(/\r\n/g, '\n');
+  const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  if (!match) {
+    return { meta: {}, body: normalized };
+  }
+  const meta = {};
+  match[1].split('\n').forEach((line) => {
+    const idx = line.indexOf(':');
+    if (idx <= 0) return;
+    const key = line.slice(0, idx).trim();
+    let val = line.slice(idx + 1).trim();
+    if (val.startsWith('[') && val.endsWith(']')) {
+      meta[key] = val.slice(1, -1).split(',').map((t) => t.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+    } else {
+      meta[key] = val.replace(/^["']|["']$/g, '');
+    }
+  });
+  return { meta, body: match[2].trim() };
+}
+
+function splitBilingualBody(body, defaultLang = 'pt') {
+  const markerRe = /^<!--\s*lang\s*:\s*(pt|en)\s*-->\s*$/gim;
+  const matches = [...body.matchAll(markerRe)];
+  if (!matches.length) {
+    return { [defaultLang]: body.trim() };
+  }
+  const sections = {};
+  for (let i = 0; i < matches.length; i++) {
+    const lang = matches[i][1].toLowerCase();
+    const start = matches[i].index + matches[i][0].length;
+    const end = i + 1 < matches.length ? matches[i + 1].index : body.length;
+    sections[lang] = body.slice(start, end).trim();
+  }
+  return sections;
+}
+
+function getLocalizedPost(post, lang) {
+  const hasPt = Boolean(post.bodies.pt);
+  const hasEn = Boolean(post.bodies.en);
+  const activeLang = post.bodies[lang] ? lang : (hasPt ? 'pt' : 'en');
+  const title = activeLang === 'en' ? (post.meta.title_en || post.meta.title || post.slug) : (post.meta.title || post.meta.title_en || post.slug);
+  const body = post.bodies[activeLang] || '';
+  const summary = activeLang === 'en'
+    ? (post.meta.summary_en || post.meta.summary || `${body.slice(0, 140)}...`)
+    : (post.meta.summary || post.meta.summary_en || `${body.slice(0, 140)}...`);
+  const tags = activeLang === 'en' && Array.isArray(post.meta.tags_en) && post.meta.tags_en.length
+    ? post.meta.tags_en
+    : (Array.isArray(post.meta.tags) ? post.meta.tags : []);
+  const words = body.split(/\s+/).filter(Boolean).length;
+  const langBadge = hasPt && hasEn ? 'PT · EN' : (activeLang === 'en' ? 'EN-US' : 'PT-BR');
+  return {
+    ...post,
+    activeLang,
+    langBadge,
+    title,
+    summary,
+    tags,
+    body,
+    readMins: Math.max(1, Math.ceil(words / 200))
+  };
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderInline(escaped) {
+  return escaped
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+      const clean = url.trim();
+      if (/^(https?:\/\/|mailto:|#|\/)/i.test(clean)) {
+        return `<a href="${clean}" target="_blank" rel="noopener noreferrer">${label}</a>`;
+      }
+      return label;
+    });
+}
+
+function renderMarkdown(md) {
+  const lines = md.replace(/\r\n/g, '\n').split('\n');
+  const out = [];
+  let inCode = false;
+  let codeLang = '';
+  let codeBuf = [];
+  let listType = null;
+
+  const closeList = () => {
+    if (listType) {
+      out.push(`</${listType}>`);
+      listType = null;
+    }
+  };
+
+  for (const raw of lines) {
+    if (raw.trim().startsWith('```')) {
+      closeList();
+      if (!inCode) {
+        inCode = true;
+        codeLang = raw.trim().slice(3).trim();
+        codeBuf = [];
+      } else {
+        const langBadge = codeLang ? `<span class="blog-code-lang">${escapeHtml(codeLang)}</span>` : '';
+        out.push(`<div class="blog-code-wrap">${langBadge}<pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre></div>`);
+        inCode = false;
+        codeLang = '';
+      }
+      continue;
+    }
+    if (inCode) {
+      codeBuf.push(raw);
+      continue;
+    }
+
+    const trimmed = raw.trim();
+    if (!trimmed) { closeList(); continue; }
+    if (/^(-{3,}|\*{3,})$/.test(trimmed)) { closeList(); out.push('<hr>'); continue; }
+
+    const h = trimmed.match(/^(#{1,6})\s+(.+)$/);
+    if (h) {
+      closeList();
+      const lvl = Math.min(6, h[1].length + 1); // reserve h1 for page title
+      out.push(`<h${lvl}>${renderInline(escapeHtml(h[2]))}</h${lvl}>`);
+      continue;
+    }
+
+    if (trimmed.startsWith('![')) {
+      const img = trimmed.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (img) {
+        closeList();
+        const alt = escapeHtml(img[1]);
+        const src = img[2].trim();
+        if (/^(\.\/|\/|https?:\/\/)/i.test(src)) {
+          const cap = alt ? `<figcaption>${alt}</figcaption>` : '';
+          out.push(`<figure class="blog-figure"><img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async">${cap}</figure>`);
+          continue;
+        }
+      }
+    }
+
+    if (trimmed.startsWith('> ')) {
+      closeList();
+      out.push(`<blockquote><p>${renderInline(escapeHtml(trimmed.slice(2)))}</p></blockquote>`);
+      continue;
+    }
+
+    const ul = trimmed.match(/^[-*+]\s+(.+)$/);
+    if (ul) {
+      if (listType !== 'ul') { closeList(); listType = 'ul'; out.push('<ul>'); }
+      out.push(`<li>${renderInline(escapeHtml(ul[1]))}</li>`);
+      continue;
+    }
+
+    const ol = trimmed.match(/^\d+\.\s+(.+)$/);
+    if (ol) {
+      if (listType !== 'ol') { closeList(); listType = 'ol'; out.push('<ol>'); }
+      out.push(`<li>${renderInline(escapeHtml(ol[1]))}</li>`);
+      continue;
+    }
+
+    closeList();
+    out.push(`<p>${renderInline(escapeHtml(trimmed))}</p>`);
+  }
+
+  closeList();
+  if (inCode) {
+    out.push(`<div class="blog-code-wrap"><pre><code>${escapeHtml(codeBuf.join('\n'))}</code></pre></div>`);
+  }
+  return out.join('\n');
+}
+
+// ============================================================================
+// Blog App
+// ============================================================================
+
+async function initBlog() {
+  const searchInput = document.getElementById('blog-search');
+  const tagsContainer = document.getElementById('blog-tags');
+  const gridEl = document.getElementById('blog-grid');
+  const emptyEl = document.getElementById('blog-empty');
+  const listSection = document.getElementById('blog-list-section');
+  const readerSection = document.getElementById('blog-reader-section');
+  const waybarPath = document.getElementById('blog-waybar-path');
+
+  const artMeta = document.getElementById('blog-art-meta');
+  const artTitle = document.getElementById('blog-art-title');
+  const artSummary = document.getElementById('blog-art-summary');
+  const artTags = document.getElementById('blog-art-tags');
+  const artBody = document.getElementById('blog-art-body');
+
+  let posts = [];
+  let activeTag = 'all';
+
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    try {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, (m || 1) - 1, d || 1);
+      return new Intl.DateTimeFormat(shell.getLang() === 'en' ? 'en-US' : 'pt-BR', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric'
+      }).format(dt);
+    } catch (_) {
+      return dateStr;
+    }
+  }
+
+  function getLocalizedPosts() {
+    const lang = shell.getLang();
+    return posts.map((p) => getLocalizedPost(p, lang));
+  }
+
+  function renderTags() {
+    const localized = getLocalizedPosts();
+    const counts = new Map();
+    localized.forEach((p) => {
+      p.tags.forEach((t) => counts.set(t, (counts.get(t) || 0) + 1));
+    });
+    if (activeTag !== 'all' && !counts.has(activeTag)) {
+      activeTag = 'all';
+    }
+    const d = shell.getDict();
+    const btns = [
+      `<button type="button" class="filter-btn" data-blog-tag="all" aria-pressed="${activeTag === 'all'}">${d.blogAllTags} (${localized.length})</button>`
+    ];
+    [...counts.entries()].sort((a, b) => b[1] - a[1]).forEach(([tag, count]) => {
+      btns.push(`<button type="button" class="filter-btn" data-blog-tag="${escapeHtml(tag)}" aria-pressed="${activeTag === tag}">#${escapeHtml(tag)} (${count})</button>`);
+    });
+    tagsContainer.innerHTML = btns.join('');
+  }
+
+  function renderList() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    const d = shell.getDict();
+    const localized = getLocalizedPosts();
+
+    const filtered = localized.filter((p) => {
+      const matchTag = activeTag === 'all' || p.tags.includes(activeTag);
+      const hay = `${p.title} ${p.summary} ${p.tags.join(' ')} ${p.body}`.toLowerCase();
+      return matchTag && (!q || hay.includes(q));
+    });
+
+    if (!filtered.length) {
+      gridEl.innerHTML = '';
+      emptyEl.hidden = false;
+      return;
+    }
+    emptyEl.hidden = true;
+
+    gridEl.innerHTML = filtered.map((p) => `
+      <article class="project-card blog-card">
+        <div class="project-header">
+          <span class="project-cat">${formatDate(p.date)} · ${escapeHtml(p.langBadge)}</span>
+          <span class="project-org">${d.blogMinRead(p.readMins)}</span>
+        </div>
+        <h2 class="project-title">${escapeHtml(p.title)}</h2>
+        <p class="project-desc">${escapeHtml(p.summary)}</p>
+        <ul role="list" class="tag-list">${p.tags.map((t) => `<li>#${escapeHtml(t)}</li>`).join('')}</ul>
+        <div class="project-footer">
+          <a href="#${encodeURIComponent(p.slug)}" class="project-link">${d.blogReadMore}</a>
+          <span class="project-repo-slug">${escapeHtml(p.file)}</span>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function openPostBySlug(slug) {
+    const rawPost = posts.find((p) => p.slug === slug);
+    if (!rawPost) {
+      listSection.hidden = false;
+      readerSection.hidden = true;
+      if (waybarPath) waybarPath.textContent = 'paulo@rezendepauloh:~/blog';
+      return;
+    }
+
+    const post = getLocalizedPost(rawPost, shell.getLang());
+    const d = shell.getDict();
+    listSection.hidden = true;
+    readerSection.hidden = false;
+    if (waybarPath) waybarPath.textContent = `paulo@rezendepauloh:~/blog/${post.slug}.md`;
+
+    artMeta.innerHTML = `<span>${formatDate(post.date)}</span><span>·</span><span>${d.blogMinRead(post.readMins)}</span><span>·</span><span>${escapeHtml(post.langBadge)}</span>`;
+    artTitle.textContent = post.title;
+    artSummary.textContent = post.summary;
+    artTags.innerHTML = post.tags.map((t) => `<button type="button" class="shell-chip" data-jump-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('');
+    artBody.innerHTML = renderMarkdown(post.body);
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function syncRoute() {
+    const slug = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (slug) openPostBySlug(slug);
+    else openPostBySlug('');
+  }
+
+  tagsContainer.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-blog-tag]');
+    if (!btn) return;
+    activeTag = btn.dataset.blogTag;
+    shell.sfx.click();
+    if (window.location.hash) history.pushState('', document.title, window.location.pathname);
+    openPostBySlug('');
+    renderTags();
+    renderList();
+  });
+
+  artTags.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-jump-tag]');
+    if (!btn) return;
+    activeTag = btn.dataset.jumpTag;
+    history.pushState('', document.title, window.location.pathname);
+    openPostBySlug('');
+    renderTags();
+    renderList();
+  });
+
+  searchInput?.addEventListener('input', () => {
+    if (!readerSection.hidden) {
+      history.pushState('', document.title, window.location.pathname);
+      openPostBySlug('');
+    }
+    renderList();
+  });
+
+  document.getElementById('blog-back-btn')?.addEventListener('click', () => {
+    history.pushState('', document.title, window.location.pathname);
+    openPostBySlug('');
+  });
+
+  document.getElementById('blog-share-btn')?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      shell.showToast(shell.getDict().toastCopied);
+      shell.sfx.confirm();
+    } catch (_) {}
+  });
+
+  window.addEventListener('hashchange', syncRoute);
+
+  try {
+    const idxRes = await fetch('./blog/posts.json');
+    if (!idxRes.ok) throw new Error('posts.json not found');
+    const files = await idxRes.json();
+
+    const loaded = await Promise.all(files.map(async (file) => {
+      const res = await fetch(`./blog/${file}`);
+      if (!res.ok) return null;
+      const raw = await res.text();
+      const { meta, body } = parseFrontmatter(raw);
+      const bodies = splitBilingualBody(body, (meta.lang || 'pt').toLowerCase());
+      return {
+        file,
+        slug: file.replace(/\.md$/i, ''),
+        date: meta.date || '',
+        meta,
+        bodies
+      };
+    }));
+
+    posts = loaded.filter(Boolean).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    rerenderBlog = () => {
+      renderTags();
+      renderList();
+      syncRoute();
+    };
+    rerenderBlog();
+  } catch (_) {
+    gridEl.innerHTML = `<p class="mono-muted">${shell.getDict().blogLoadErr}</p>`;
+  }
+}
+
+initBlog();

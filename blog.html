@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tokyo-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var lightThemes = { 'flexoki-light': true };
+      var validThemes = { 'tokyo-night': true, 'hackerman': true, 'catppuccin': true, 'everforest': true, 'kanagawa': true, 'flexoki-light': true };
+      try {
+        var lang = localStorage.getItem('phr-lang') === 'en' ? 'en' : 'pt';
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        document.documentElement.dataset.lang = lang;
+        var t = localStorage.getItem('phr-theme');
+        if (t && validThemes[t]) {
+          document.documentElement.dataset.theme = t;
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.content = lightThemes[t] ? 'light' : 'dark';
+        }
+        if (localStorage.getItem('phr-sidebar') === 'collapsed') document.documentElement.dataset.sidebar = 'collapsed';
+      } catch (e) {}
+    })();
+  </script>
+  <title>Blog &amp; Notas Técnicas — Paulo Henrique Rezende | ~/blog</title>
+  <meta name="description" content="Artigos técnicos e notas práticas sobre automação, PowerShell, Linux Pop!_OS COSMIC, Rust, Python e infraestrutura por Paulo Henrique Rezende.">
+  <meta name="theme-color" content="#1a1b26">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden" data-i18n="skipToContent">Pular para o conteúdo principal</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <button type="button" id="drawer-open" class="icon-btn" aria-expanded="false" aria-controls="mobile-drawer" data-i18n-aria-label="openMenuLabel">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="2" fill="currentColor"/><rect x="2" y="7" width="12" height="2" fill="currentColor"/><rect x="2" y="11" width="12" height="2" fill="currentColor"/></svg>
+      </button>
+      <a href="./index.html" class="mobile-brand"><span class="pixel-led" aria-hidden="true"></span><span class="mono-brand">~/blog</span></a>
+      <div class="mobile-actions">
+        <button type="button" class="chip-btn sfx-toggle-btn" aria-pressed="false" data-i18n-aria-label="sfxToggleAria"><span class="sfx-state-text">SFX: OFF</span></button>
+        <button type="button" class="chip-btn lang-quick-toggle" data-i18n-aria-label="toggleLangAria"><span class="lang-quick-text">EN</span></button>
+        <button type="button" class="icon-btn open-cmd-btn" data-i18n-aria-label="openCmdAria">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="2" width="6" height="2" fill="currentColor"/><rect x="2" y="4" width="2" height="4" fill="currentColor"/><rect x="9" y="4" width="2" height="4" fill="currentColor"/><rect x="3" y="8" width="6" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/><rect x="13" y="13" width="2" height="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <dialog id="mobile-drawer" class="drawer" data-i18n-aria-label="navDrawerLabel">
+    <div class="drawer-scroller"><div class="drawer-sheet">
+      <div class="drawer-header">
+        <div class="drawer-identity"><span class="pixel-badge" aria-hidden="true">&gt;_</span><span class="mono-brand">~/blog</span></div>
+        <button type="button" id="drawer-close" class="icon-btn" data-i18n-aria-label="closeMenuLabel" autofocus>
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="5" y="5" width="2" height="2" fill="currentColor"/><rect x="7" y="7" width="2" height="2" fill="currentColor"/><rect x="9" y="9" width="2" height="2" fill="currentColor"/><rect x="11" y="11" width="2" height="2" fill="currentColor"/><rect x="11" y="3" width="2" height="2" fill="currentColor"/><rect x="9" y="5" width="2" height="2" fill="currentColor"/><rect x="5" y="9" width="2" height="2" fill="currentColor"/><rect x="3" y="11" width="2" height="2" fill="currentColor"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav drawer-nav" data-i18n-aria-label="mobileNavLabel">
+        <p class="nav-group-label" data-i18n="wsGroupLabel">MÓDULOS // OMARCHY</p>
+        <ul role="list" class="nav-list">
+          <li><a href="./index.html" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="modHome">Portfólio</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="./tools.html" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="modTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link target-current" aria-current="page"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="modArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="modFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="modUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="modLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-controls">
+        <div class="control-block"><span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span><div class="segmented-control" role="group"><button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button><button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button></div></div>
+        <div class="control-block"><span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span><div class="theme-grid" role="group"><button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true"><span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span><span class="swatch-name">Tokyo</span></button><button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span><span class="swatch-name">Hacker</span></button><button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span><span class="swatch-name">Mocha</span></button><button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span><span class="swatch-name">Forest</span></button><button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span><span class="swatch-name">Kana</span></button><button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span><span class="swatch-name">Light</span></button></div></div>
+      </div>
+    </div></div>
+  </dialog>
+
+  <div class="app-shell">
+    <aside id="desktop-sidebar" class="sidebar" data-i18n-aria-label="sidebarAria">
+      <div class="sidebar-top">
+        <a href="./index.html" class="brand-card">
+          <div class="pixel-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges"><rect width="24" height="24" fill="var(--field-bg)"/><rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--border-strong)" stroke-width="2"/><rect x="5" y="6" width="2" height="2" fill="var(--brand)"/><rect x="7" y="8" width="2" height="2" fill="var(--brand)"/><rect x="9" y="10" width="2" height="2" fill="var(--brand)"/><rect x="7" y="12" width="2" height="2" fill="var(--brand)"/><rect x="5" y="14" width="2" height="2" fill="var(--brand)"/><rect x="12" y="14" width="7" height="2" fill="var(--text)"/></svg></div>
+          <div class="brand-meta"><span class="brand-handle">rezendepauloh</span><span class="brand-sub" data-i18n="blogSideSub">Blog &amp; Notas Markdown</span></div>
+        </a>
+        <div class="status-strip"><span class="pixel-led" aria-hidden="true"></span><span class="status-text" data-i18n="blogBadge">MARKDOWN // DIGITAL GARDEN</span></div>
+        <button type="button" class="cmd-trigger open-cmd-btn"><span class="cmd-trigger-left"><span aria-hidden="true">&gt;_</span><span data-i18n="cmdTriggerText">Menu rápido...</span></span><kbd>Ctrl K</kbd></button>
+      </div>
+      <nav class="sidebar-nav desktop-nav">
+        <p class="nav-group-label" data-i18n="wsGroupLabel">MÓDULOS // OMARCHY</p>
+        <ul role="list" class="nav-list">
+          <li><a href="./index.html" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="modHome">Portfólio</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="./tools.html" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="modTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link target-current" aria-current="page"><span class="nav-idx">03</span><span class="nav-text" data-i18n="modBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="modArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="modFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="modUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="modLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-controls">
+        <div class="control-block"><span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span><div class="segmented-control" role="group"><button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button><button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button></div></div>
+        <div class="control-block"><span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span><div class="theme-grid" role="group"><button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true"><span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span><span class="swatch-name">Tokyo</span></button><button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span><span class="swatch-name">Hacker</span></button><button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span><span class="swatch-name">Mocha</span></button><button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span><span class="swatch-name">Forest</span></button><button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span><span class="swatch-name">Kana</span></button><button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false"><span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span><span class="swatch-name">Light</span></button></div></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <div class="waybar">
+        <div class="waybar-left">
+          <button type="button" id="sidebar-toggle" class="waybar-toggle-btn" aria-expanded="true" aria-controls="desktop-sidebar" title="Ctrl+B">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="3" width="12" height="2" fill="currentColor"/><rect x="2" y="7" width="12" height="2" fill="currentColor"/><rect x="2" y="11" width="12" height="2" fill="currentColor"/></svg>
+          </button>
+          <span class="waybar-pill waybar-pill-brand" aria-hidden="true">WS 07</span>
+          <span class="waybar-sep" aria-hidden="true">//</span>
+          <span class="waybar-path" id="blog-waybar-path" aria-hidden="true">paulo@rezendepauloh:~/blog</span>
+        </div>
+        <div class="waybar-right">
+          <button type="button" class="waybar-sfx-btn sfx-toggle-btn" aria-pressed="false" data-i18n-aria-label="sfxToggleAria"><span class="sfx-state-text">SFX: OFF</span></button>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-theme-label" aria-hidden="true">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-clock" aria-hidden="true">20:00</span>
+        </div>
+      </div>
+
+      <main class="content">
+        <section class="tools-hero" tabindex="-1">
+          <div class="tools-hero-inner">
+            <div class="hero-kicker">
+              <span class="pixel-tag" data-i18n="blogKicker">NOTAS TÉCNICAS // BLOG/*.MD</span>
+              <span class="hero-loc" data-i18n="blogSubLoc">Artigos em Markdown com frontmatter e busca por tags</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span data-i18n="blogTitlePrefix">Blog &amp; Notas</span> <span class="accent-text">~/blog</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="blogSubtitle">
+              Artigos curtos, aprendizados de produção, automação corporativa, Linux Wayland, Rust, Python e finanças aplicadas.
+            </p>
+
+            <div class="tools-search-bar" id="blog-search-bar">
+              <div class="tools-search-wrap">
+                <span class="cmd-prompt" aria-hidden="true">/</span>
+                <label for="blog-search" class="visually-hidden" data-i18n="blogSearchLabel">Buscar artigos</label>
+                <input type="search" id="blog-search" class="tools-search-input" placeholder="Buscar por título, tag ou assunto..." data-i18n-placeholder="blogSearchPlaceholder" autocomplete="off">
+              </div>
+            </div>
+
+            <div id="blog-tags" class="filter-bar" role="group" aria-label="Filtrar por tag"></div>
+          </div>
+        </section>
+
+        <!-- Post List View -->
+        <section id="blog-list-section" class="page-section contact-section" tabindex="-1">
+          <div id="blog-grid" class="blog-grid"></div>
+          <div id="blog-empty" class="tools-empty" hidden>
+            <p data-i18n="blogEmpty">Nenhum artigo encontrado com esse filtro.</p>
+          </div>
+        </section>
+
+        <!-- Single Post Reader View -->
+        <section id="blog-reader-section" class="page-section contact-section" tabindex="-1" hidden>
+          <div class="blog-reader-top">
+            <button type="button" id="blog-back-btn" class="btn btn-secondary" data-i18n="blogBackBtn">← Todos os Artigos</button>
+            <button type="button" id="blog-share-btn" class="btn btn-ghost" data-i18n="blogCopyLink">Copiar Link</button>
+          </div>
+
+          <article class="tool-card blog-article">
+            <header class="blog-article-head">
+              <div class="blog-meta-row" id="blog-art-meta"></div>
+              <h2 id="blog-art-title" class="blog-art-title"></h2>
+              <p id="blog-art-summary" class="blog-art-summary"></p>
+              <div id="blog-art-tags" class="tag-list"></div>
+            </header>
+            <div id="blog-art-body" class="blog-art-body"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy"><span class="mono-muted">&gt;_</span> <span data-i18n="footerCopy">Paulo Henrique Gonçalves Rezende · Campo Grande, MS</span></p>
+          <div class="footer-meta"><a href="./index.html" class="back-top-link" data-i18n="backPortfolioFull">← Voltar ao Portfólio</a></div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <dialog id="command-palette" class="cmd-dialog" aria-labelledby="cmd-title">
+    <div class="cmd-surface">
+      <div class="cmd-header">
+        <label for="cmd-input" id="cmd-title" class="visually-hidden" data-i18n="cmdDialogTitle">Paleta de comandos</label>
+        <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+        <input type="search" id="cmd-input" class="cmd-input" data-i18n-placeholder="cmdPlaceholder" autocomplete="off" autofocus>
+        <form method="dialog"><button type="submit" class="cmd-close-btn" data-i18n-aria-label="closeCmdAria">ESC</button></form>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="list"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdHintNav">navegar</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="cmdHintRun">executar</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="cmdHintClose">fechar</span></span>
+      </div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./blog.js"></script>
+</body>
+</html>

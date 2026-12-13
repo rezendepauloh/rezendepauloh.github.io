@@ -118,7 +118,9 @@
   </script>
 
   <link rel="canonical" href="https://rezendepauloh.github.io/">
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
@@ -155,6 +157,15 @@
       </a>
 
       <div class="mobile-actions">
+        <button
+          type="button"
+          class="chip-btn sfx-toggle-btn"
+          aria-pressed="false"
+          aria-label="Ativar ou desativar sons 8-bit"
+          data-i18n-aria-label="sfxToggleAria"
+        >
+          <span class="sfx-state-text">SFX: OFF</span>
+        </button>
         <button
           type="button"
           class="chip-btn lang-quick-toggle"
@@ -226,6 +237,11 @@
             <li><a href="#publications" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navPublications">Publicações</span><span class="nav-path">~/papers</span></a></li>
             <li><a href="#contact" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
             <li><a href="./tools.html" class="nav-link nav-link-tools"><span class="nav-idx">⚙</span><span class="nav-text" data-i18n="navTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link"><span class="nav-idx">✎</span><span class="nav-text" data-i18n="navBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link"><span class="nav-idx">★</span><span class="nav-text" data-i18n="navArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">$</span><span class="nav-text" data-i18n="navFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">&gt;</span><span class="nav-text" data-i18n="navUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">◈</span><span class="nav-text" data-i18n="navLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
           </ul>
         </nav>
 
@@ -321,6 +337,11 @@
           <li><a href="#publications" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navPublications">Publicações</span><span class="nav-path">~/papers</span></a></li>
           <li><a href="#contact" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
           <li><a href="./tools.html" class="nav-link nav-link-tools"><span class="nav-idx">⚙</span><span class="nav-text" data-i18n="navTools">Ferramentas</span><span class="nav-path">~/tools</span></a></li>
+          <li><a href="./blog.html" class="nav-link"><span class="nav-idx">✎</span><span class="nav-text" data-i18n="navBlog">Blog &amp; Notas</span><span class="nav-path">~/blog</span></a></li>
+          <li><a href="./arcade.html" class="nav-link"><span class="nav-idx">★</span><span class="nav-text" data-i18n="navArcade">Arcade 8-bit</span><span class="nav-path">~/arcade</span></a></li>
+          <li><a href="./finance.html" class="nav-link"><span class="nav-idx">$</span><span class="nav-text" data-i18n="navFinance">Finanças</span><span class="nav-path">~/financas</span></a></li>
+          <li><a href="./uses.html" class="nav-link"><span class="nav-idx">&gt;</span><span class="nav-text" data-i18n="navUses">Meu Setup</span><span class="nav-path">~/uses</span></a></li>
+          <li><a href="./lab.html" class="nav-link"><span class="nav-idx">◈</span><span class="nav-text" data-i18n="navLab">Lab ML &amp; Algo</span><span class="nav-path">~/lab</span></a></li>
         </ul>
       </nav>
 
@@ -396,12 +417,22 @@
           <span class="waybar-sep" aria-hidden="true">//</span>
           <span class="waybar-path" id="waybar-cwd" aria-hidden="true">paulo@rezendepauloh:~/home</span>
         </div>
-        <div class="waybar-right" aria-hidden="true">
-          <span class="waybar-item">CAMPO GRANDE, MS (BR)</span>
-          <span class="waybar-sep">|</span>
-          <span class="waybar-item" id="waybar-theme-label">THEME: TOKYO-NIGHT</span>
-          <span class="waybar-sep">|</span>
-          <span class="waybar-item" id="waybar-clock">20:00</span>
+        <div class="waybar-right">
+          <button
+            type="button"
+            class="waybar-sfx-btn sfx-toggle-btn"
+            aria-pressed="false"
+            aria-label="Ativar ou desativar sons 8-bit"
+            data-i18n-aria-label="sfxToggleAria"
+          >
+            <span class="sfx-state-text">SFX: OFF</span>
+          </button>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" aria-hidden="true">CAMPO GRANDE, MS (BR)</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-theme-label" aria-hidden="true">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep" aria-hidden="true">|</span>
+          <span class="waybar-item" id="waybar-clock" aria-hidden="true">20:00</span>
         </div>
       </div>
 

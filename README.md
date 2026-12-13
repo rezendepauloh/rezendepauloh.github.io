@@ -26,16 +26,26 @@
   - **Mapa de Contribuições 8-bit (Heatmap)** que acompanha dinamicamente as cores de todos os 6 temas Omarchy.
   - **Feed de Atividade Pública Recente** (pushes, PRs, issues e novos repositórios), tudo em cache no `sessionStorage` (TTL de 30 min).
 - **Publicações & Notas Técnicas (`~/papers`):** destaque para o artigo publicado na *Brazilian Journal of Development*, apresentação na 71ª SBPC e notas de engenharia expansíveis (`<details>`).
-- **Ferramentas Web (`tools.html` / `~/tools`):** página dedicada 100% client-side (zero upload, herdando temas Omarchy e PT/EN) com:
-  - **Gerador de Senhas & Passphrases** (`crypto.getRandomValues()` + cálculo de entropia em bits).
-  - **Compressor & Conversor de Imagens** (WebP / JPG / PNG + redimensionamento via Canvas API).
-  - **Calculadora de Sub-redes IPv4 / CIDR** (rede, broadcast, máscara, wildcard, hosts e binário).
-  - **Kit Dev Rápido** (Formatador/Validador JSON, Base64/URL UTF-8 e Gerador de UUID v4).
-  - **Hash & Comparador de Checksum** (MD5, SHA-1, SHA-256, SHA-384 e SHA-512 para textos e arquivos locais + verificação automática e comparador direto de dois hashes).
-  - **Criptografar & Descriptografar Texto** (`AES-256-GCM`, `AES-128-GCM` e `AES-256-CBC` nativo via Web Crypto API + `PBKDF2-SHA256` com salt e IV aleatórios).
-  - **Conversor Universal** (`JSON ↔ YAML ↔ TOML ↔ XML` em todas as combinações + `Markdown ↔ HTML` com prévia renderizada).
-  - **Conversor de Data & Hora** (Local, ISO 8601, ISO 9075/SQL, RFC 3339, UTC, Unix, ms, Mongo ObjectID e Excel Serial + relógio ao vivo).
-  - **Conversor de Cores** (seletor visual + conversão bidirecional HEX, RGB, HSL, HWB, OKLCH, CMYK, nome CSS e razão de contraste WCAG).
+- **PWA Instalável & Offline (`manifest.webmanifest` + `sw.js`):** o portfólio e todas as ferramentas podem ser instalados como aplicativo no celular ou desktop e funcionam offline.
+- **Efeitos Sonoros 8-bit Opcionais (`sfx.js`):** sintetizador chiptune leve via Web Audio API (desligado por padrão, botão `SFX: OFF/ON` na barra superior, paleta `Ctrl+K` e comando `sfx` no shell).
+- **Página `404.html` temática de Terminal:** fallback customizado para o GitHub Pages herdando o tema Omarchy e idioma ativos.
+- **Ferramentas Web (`tools.html` / `~/tools`):** página dedicada 100% client-side com **busca rápida**, **favoritos (`★`)** salvos em `localStorage`, zero upload e 11 utilitários:
+  - **01 · Gerador de Senhas & Passphrases** (`crypto.getRandomValues()` + cálculo de entropia em bits).
+  - **02 · Compressor & Conversor de Imagens** (WebP / JPG / PNG + redimensionamento via Canvas API).
+  - **03 · Calculadora de Sub-redes IPv4 / CIDR** (rede, broadcast, máscara, wildcard, hosts e binário).
+  - **04 · Kit Dev Rápido** (Formatador/Validador JSON, Base64/URL UTF-8 e Gerador de UUID v4).
+  - **05 · Hash & Comparador de Checksum** (MD5, SHA-1, SHA-256, SHA-384 e SHA-512 para textos e arquivos locais + verificação automática e comparador direto de dois hashes).
+  - **06 · Criptografar & Descriptografar Texto** (`AES-256-GCM`, `AES-128-GCM` e `AES-256-CBC` nativo via Web Crypto API + `PBKDF2-SHA256` com salt e IV aleatórios).
+  - **07 · Conversor Universal** (`JSON ↔ YAML ↔ TOML ↔ XML` em todas as combinações + `Markdown ↔ HTML` com prévia renderizada).
+  - **08 · Conversor de Data & Hora** (Local, ISO 8601, ISO 9075/SQL, RFC 3339, UTC, Unix, ms, Mongo ObjectID e Excel Serial + relógio ao vivo).
+  - **09 · Conversor de Cores** (seletor HSVA em dropdown com opacidade + conversão bidirecional HEX/HEXA, RGB/RGBA, HSL, HWB, OKLCH, CMYK, nome CSS e contraste WCAG).
+  - **10 · Diff de Texto & Código** (comparação linha a linha via LCS com destaque `+`/`-`, contagem e opção de ignorar espaços/maiúsculas).
+  - **11 · Testador de Regex ao Vivo** (destaque de ocorrências, grupos de captura `$1..$n` e presets rápidos).
+- **Blog & Notas Técnicas (`blog.html` / `~/blog`):** motor de blog em Markdown client-side lendo `blog/*.md` + `blog/posts.json`, com YAML frontmatter (`title`, `date`, `tags`, `summary`), tempo de leitura, busca full-text e filtro por tags.
+- **Arcade 8-bit (`arcade.html` / `~/arcade`):** Snake 8-bit em Canvas (com teclado + D-pad mobile + recorde local) e Code Typing Test (WPM e precisão em Python, Rust, C# e Bash).
+- **Finanças & Contabilidade (`finance.html` / `~/financas`):** Juros Compostos com gráfico em Canvas, Simulador SAC vs Price (com tabela das parcelas) e Rentabilidade Real via Equação de Fisher.
+- **Meu Setup (`uses.html` / `~/uses`):** cena **WebGL2 3D interativa a 60 FPS** (zero dependências) reproduzindo a workstation (Monitor Ultrawide + TV superior + PC Rig com fans girando à direita + Homelab Mini PC UmbrelOS vertical à esquerda), câmeras `Room / Desk / PC Rig / Server / Orbit`, raycasting clicável com pop-up de specs e inventário completo.
+- **Lab Visual ML & Algoritmos (`lab.html` / `~/lab`):** Regressão Linear (OLS) e K-Means Clustering interativos em Canvas + Pathfinding em grade **A\*** vs **BFS**.
 - **Currículo Colorido em PDF (`@media print`):** botão **CV / PDF** que formata o portfólio em layout limpo para papel branco, preservando cores, barras 8-bit de skills, heatmap e links completos em linhas separadas.
 - **Formulário de Contato Direto:** integrado ao **Web3Forms** com validação acessível (`:user-invalid` + `aria-invalid`), proteção anti-spam (*honeypot*) e fallback automático para `mailto:`.
 - **SEO & Compartilhamento Social:** imagem Open Graph (`og-image.png`), Twitter Card (`summary_large_image`) e dados estruturados `Person` em `JSON-LD`.
@@ -46,15 +56,34 @@
 
 ```text
 .
-├── index.html      # Portfólio principal: SEO, JSON-LD, seções e dialogs nativos
-├── tools.html      # Página dedicada de ferramentas web client-side (~/tools)
-├── styles.css      # Design tokens dos 6 temas, layout responsivo, tools e @media print
-├── app.js          # i18n, temas, sidebar, Ctrl+K, shell, GitHub stats e formulário
-├── tools.js        # Lógica das ferramentas (Passgen, ImgConv, CIDR, JSON/Base64/UUID)
-├── favicon.svg     # Ícone vetorial 8-bit
-├── og-image.png    # Cartão de prévia para redes sociais (1200×630)
-├── .nojekyll       # Desativa processamento Jekyll no GitHub Pages
-└── README.md       # Documentação do projeto
+├── index.html            # Portfólio principal: SEO, JSON-LD, seções e dialogs nativos
+├── tools.html            # Suíte dedicada de 11 ferramentas web offline (~/tools)
+├── blog.html             # Motor de Blog & Notas em Markdown (~/blog)
+├── blog/                 # Artigos em Markdown (*.md) + índice posts.json
+├── arcade.html           # Módulo Arcade 8-bit: Snake & Code Typing Test (~/arcade)
+├── finance.html          # Módulo Finanças: Juros Compostos, SAC vs Price e Fisher (~/financas)
+├── uses.html             # Módulo Setup & Dotfiles (~/uses)
+├── lab.html              # Módulo Lab Visual: ML (OLS/K-Means) & Pathfinding A*/BFS (~/lab)
+├── 404.html              # Página 404 temática de terminal para o GitHub Pages
+├── styles.css            # Design tokens dos 6 temas, layout responsivo, módulos e @media print
+├── app.js                # Lógica do portfólio principal
+├── tools.js              # Lógica das 11 ferramentas, busca e favoritos (localStorage)
+├── shell.js              # Shell compartilhada entre os módulos secundários
+├── arcade.js             # Engine do Snake 8-bit e Code Typing Test
+├── finance.js            # Cálculos financeiros, gráfico Canvas e tabela SAC/Price
+├── uses.js               # Localização, specs clicáveis e wiring 3D de ~/uses
+├── setup3d.js            # Engine WebGL2 60 FPS (shaders GLSL, câmera orbital e raycasting)
+├── nav.js                # Componente unificado de sidebar/drawer adaptável por página
+├── lab.js                # Regressão Linear, K-Means e Pathfinding A*/BFS em Canvas
+├── sfx.js                # Sintetizador opcional de sons 8-bit (Web Audio API) + registro PWA
+├── sw.js                 # Service Worker (Network-First + cache offline)
+├── manifest.webmanifest  # Manifesto PWA (instalável no mobile e desktop)
+├── favicon.svg           # Ícone vetorial 8-bit
+├── icon-192.png          # Ícone PWA 192×192
+├── icon-512.png          # Ícone PWA 512×512
+├── og-image.png          # Cartão de prévia para redes sociais (1200×630)
+├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
+└── README.md             # Documentação do projeto
 ```
 
 ---

@@ -2,6 +2,8 @@
 // Paulo Henrique Rezende — Portfolio Interactive Engine (Omarchy × 8-bit)
 // ============================================================================
 
+import { sfx, initSfx, registerPwa } from './sfx.js';
+
 const CONTACT_FORM_CONFIG = {
   // Obtenha sua Access Key gratuita em https://web3forms.com e cole abaixo.
   // Enquanto estiver vazia, o formulário usa fallback automático via mailto:.
@@ -31,6 +33,7 @@ const TRANSLATIONS = {
     closeCaseAria: 'Fechar detalhes do projeto',
     selectLangAria: 'Selecionar idioma',
     selectThemeAria: 'Selecionar tema de cores',
+    sfxToggleAria: 'Ativar ou desativar sons 8-bit',
     terminalCardAria: 'Resumo técnico em formato de terminal',
     terminalModeAria: 'Alternar modo do terminal',
     shellQuickAria: 'Comandos rápidos do terminal',
@@ -51,6 +54,11 @@ const TRANSLATIONS = {
     navPublications: 'Publicações',
     navContact: 'Contato',
     navTools: 'Ferramentas',
+    navBlog: 'Blog & Notas',
+    navArcade: 'Arcade 8-bit',
+    navFinance: 'Finanças',
+    navUses: 'Meu Setup',
+    navLab: 'Lab ML & Algo',
     langLabel: 'IDIOMA // LANG',
     themeLabel: 'TEMA // OMARCHY',
 
@@ -222,6 +230,7 @@ const TRANSLATIONS = {
     cmdGroupTheme: 'TEMA',
     cmdGroupAction: 'AÇÃO',
     cmdToggleSidebar: 'Alternar menu lateral (Ctrl+B)',
+    cmdToggleSfx: 'Alternar sons 8-bit (SFX)',
     cmdPrintCv: 'Imprimir / Salvar CV em PDF',
 
     toastCopied: 'E-mail copiado: rezendepauloh@gmail.com',
@@ -250,6 +259,7 @@ const TRANSLATIONS = {
     closeCaseAria: 'Close project details',
     selectLangAria: 'Select language',
     selectThemeAria: 'Select color theme',
+    sfxToggleAria: 'Toggle 8-bit sound effects',
     terminalCardAria: 'Technical overview in terminal format',
     terminalModeAria: 'Switch terminal mode',
     shellQuickAria: 'Quick terminal commands',
@@ -270,6 +280,11 @@ const TRANSLATIONS = {
     navPublications: 'Publications',
     navContact: 'Contact',
     navTools: 'Tools',
+    navBlog: 'Blog & Notes',
+    navArcade: '8-bit Arcade',
+    navFinance: 'Finance',
+    navUses: 'My Setup',
+    navLab: 'ML & Algo Lab',
     langLabel: 'LANGUAGE // LANG',
     themeLabel: 'THEME // OMARCHY',
 
@@ -410,6 +425,7 @@ const TRANSLATIONS = {
     cmdGroupTheme: 'THEME',
     cmdGroupAction: 'ACTION',
     cmdToggleSidebar: 'Toggle sidebar (Ctrl+B)',
+    cmdToggleSfx: 'Toggle 8-bit sounds (SFX)',
     cmdPrintCv: 'Print / Save CV as PDF',
 
     pubTitle: 'Publications & Technical Notes',
@@ -924,6 +940,7 @@ function applyTheme(themeId, { persist = true, notify = false } = {}) {
   if (notify) {
     const dict = TRANSLATIONS[currentLang];
     showToast(`${dict.toastThemeSwitched} ${theme.name}`);
+    sfx.theme();
   }
 }
 
@@ -1171,8 +1188,14 @@ function initCommandPalette() {
       { label: `07 · ${d.navPublications}`, tag: d.cmdGroupNav, keywords: 'publications publicacoes papers artigo sbpc notas', run: () => jumpTo('#publications') },
       { label: `08 · ${d.navContact}`, tag: d.cmdGroupNav, keywords: 'contact contato email linkedin formulario', run: () => jumpTo('#contact') },
       { label: `⚙ · ${d.navTools} (~/tools)`, tag: d.cmdGroupNav, keywords: 'tools ferramentas passgen cidr json base64 uuid image', run: () => { window.location.href = './tools.html'; } },
+      { label: `✎ · ${d.navBlog} (~/blog)`, tag: d.cmdGroupNav, keywords: 'blog artigos notas markdown posts', run: () => { window.location.href = './blog.html'; } },
+      { label: `★ · ${d.navArcade} (~/arcade)`, tag: d.cmdGroupNav, keywords: 'arcade snake typing game jogo 8bit', run: () => { window.location.href = './arcade.html'; } },
+      { label: `$ · ${d.navFinance} (~/financas)`, tag: d.cmdGroupNav, keywords: 'financas finance juros sac price ipca contabilidade', run: () => { window.location.href = './finance.html'; } },
+      { label: `> · ${d.navUses} (~/uses)`, tag: d.cmdGroupNav, keywords: 'uses setup hardware software dotfiles linux', run: () => { window.location.href = './uses.html'; } },
+      { label: `◈ · ${d.navLab} (~/lab)`, tag: d.cmdGroupNav, keywords: 'lab ml kmeans regressao astar pathfinding', run: () => { window.location.href = './lab.html'; } },
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues pt en', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
       { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir collapse toggle', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
+      { label: d.cmdToggleSfx, tag: d.cmdGroupAction, keywords: 'sfx sound som audio 8bit chiptune', run: () => sfx.toggle() },
       { label: d.cmdPrintCv, tag: d.cmdGroupAction, keywords: 'cv curriculo resume pdf print imprimir', run: () => window.print() },
       { label: d.copyEmailLong, tag: d.cmdGroupAction, keywords: 'copy email copiar gmail contato', run: () => copyEmail('rezendepauloh@gmail.com') },
       { label: 'GitHub (@rezendepauloh) ↗', tag: d.cmdGroupAction, keywords: 'github repos code', run: () => window.open('https://github.com/rezendepauloh', '_blank', 'noopener,noreferrer') },
@@ -1245,6 +1268,7 @@ function initCommandPalette() {
     input.value = '';
     renderCommands('');
     dialog.showModal();
+    sfx.open();
     input.focus();
   }
 
@@ -1464,6 +1488,7 @@ async function copyEmail(email) {
       ta.remove();
     }
     showToast(dict.toastCopied);
+    sfx.confirm();
   } catch (_) {
     window.location.href = `mailto:${email}`;
   }
@@ -1876,6 +1901,7 @@ function initHeroTerminal() {
     history.push(cmdLine);
     historyIdx = history.length;
     appendLine(`$ ${cmdLine}`, 'cmd');
+    sfx.click();
 
     const [cmd, ...rest] = cmdLine.toLowerCase().split(/\s+/);
     const arg = rest.join(' ');
@@ -1884,14 +1910,35 @@ function initHeroTerminal() {
       case 'help':
         appendLine(
           currentLang === 'pt'
-            ? 'Comandos: help, whoami, projects, skills, papers, tools, theme <nome>, lang <pt|en>, cv, contact, fastfetch, clear'
-            : 'Commands: help, whoami, projects, skills, papers, tools, theme <name>, lang <pt|en>, cv, contact, fastfetch, clear',
+            ? 'Comandos: help, whoami, projects, skills, papers, tools, blog, arcade, financas, uses, lab, sfx, theme <nome>, lang <pt|en>, cv, contact, fastfetch, clear'
+            : 'Commands: help, whoami, projects, skills, papers, tools, blog, arcade, finance, uses, lab, sfx, theme <name>, lang <pt|en>, cv, contact, fastfetch, clear',
           'accent'
         );
         break;
+      case 'sfx': {
+        const on = sfx.toggle();
+        appendLine(on ? '8-bit SFX: ON' : '8-bit SFX: OFF', 'accent');
+        break;
+      }
       case 'tools':
         appendLine(currentLang === 'pt' ? 'Abrindo ~/tools...' : 'Opening ~/tools...', 'accent');
         window.location.href = './tools.html';
+        break;
+      case 'blog':
+        window.location.href = './blog.html';
+        break;
+      case 'arcade':
+        window.location.href = './arcade.html';
+        break;
+      case 'financas':
+      case 'finance':
+        window.location.href = './finance.html';
+        break;
+      case 'uses':
+        window.location.href = './uses.html';
+        break;
+      case 'lab':
+        window.location.href = './lab.html';
         break;
       case 'whoami':
         appendLine(
@@ -2143,3 +2190,5 @@ initGitHubStats();
 initContactForm();
 initPixelField();
 initClock();
+initSfx();
+registerPwa();

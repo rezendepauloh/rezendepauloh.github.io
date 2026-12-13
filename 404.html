@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tokyo-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var lightThemes = { 'flexoki-light': true };
+      var validThemes = {
+        'tokyo-night': true, 'hackerman': true, 'catppuccin': true,
+        'everforest': true, 'kanagawa': true, 'flexoki-light': true
+      };
+      try {
+        var lang = localStorage.getItem('phr-lang') === 'en' ? 'en' : 'pt';
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        document.documentElement.dataset.lang = lang;
+
+        var savedTheme = localStorage.getItem('phr-theme');
+        if (savedTheme && validThemes[savedTheme]) {
+          document.documentElement.dataset.theme = savedTheme;
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = lightThemes[savedTheme] ? 'light' : 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <title>404 — Caminho não encontrado | Paulo Henrique Rezende</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="page-404">
+  <main class="notfound-shell">
+    <div class="terminal-window notfound-card">
+      <div class="terminal-bar">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="t-sq t-sq-1"></span>
+          <span class="t-sq t-sq-2"></span>
+          <span class="t-sq t-sq-3"></span>
+        </div>
+        <span class="terminal-title">zsh — paulo@rezendepauloh</span>
+        <span class="terminal-mode">ERR 404</span>
+      </div>
+
+      <div class="notfound-body">
+        <span class="pixel-tag">ERROR 404 // NOT FOUND</span>
+        <h1 class="notfound-code">404</h1>
+        <p class="notfound-cmd">
+          <span class="prompt-symbol">$</span>
+          <code>cd <span id="nf-path">/unknown</span></code><br>
+          <span id="nf-msg" class="notfound-err">zsh: no such file or directory</span>
+        </p>
+        <p id="nf-desc" class="notfound-desc">
+          O endereço que você tentou acessar não existe ou foi movido. Volte para o portfólio ou abra a suíte de ferramentas.
+        </p>
+        <div class="hero-cta-row">
+          <a href="./index.html" class="btn btn-primary" id="nf-home">← Ir para ~/home</a>
+          <a href="./tools.html" class="btn btn-secondary" id="nf-tools">⚙ Abrir ~/tools</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var pathEl = document.getElementById('nf-path');
+      if (pathEl) pathEl.textContent = window.location.pathname || '/404';
+      if (document.documentElement.dataset.lang === 'en') {
+        document.title = '404 — Path not found | Paulo Henrique Rezende';
+        document.getElementById('nf-desc').textContent = 'The path you tried to access does not exist or has moved. Return to the portfolio or open the web tools suite.';
+        document.getElementById('nf-home').textContent = '← Go to ~/home';
+        document.getElementById('nf-tools').textContent = '⚙ Open ~/tools';
+      }
+    })();
+  </script>
+</body>
+</html>
