@@ -161,6 +161,9 @@ const TRANSLATIONS = {
     credPostType: 'PÓS-GRADUAÇÃO',
     credPostTitle: 'Especialização em Redes de Computadores — ESAB',
     credPostDesc: 'Arquitetura de redes, segurança operacional, conectividade corporativa e alta disponibilidade.',
+    credAccType: 'GRADUAÇÃO · EM ANDAMENTO',
+    credAccTitle: 'Ciências Contábeis — Unigran Capital',
+    credAccDesc: '6º semestre (previsão de conclusão: meados de 2028). Base em contabilidade, gestão financeira e governança aplicada à automação de processos administrativos, BI e sistemas corporativos.',
     credCertType: 'CERTIFICAÇÕES',
     credCertDesc: 'Governança de serviços de TI, boas práticas operacionais e fundamentos de arquitetura em nuvem.',
 
@@ -376,6 +379,9 @@ const TRANSLATIONS = {
     credPostType: 'POSTGRADUATE',
     credPostTitle: 'Specialization in Computer Networks — ESAB',
     credPostDesc: 'Network architecture, operational security, enterprise connectivity, and high availability.',
+    credAccType: 'BACHELOR’S · IN PROGRESS',
+    credAccTitle: 'Accounting — Unigran Capital',
+    credAccDesc: '6th semester (expected graduation: mid-2028). Financial management, accounting, and governance foundation applied to administrative automation, BI, and enterprise software.',
     credCertType: 'CERTIFICATIONS',
     credCertDesc: 'IT service governance, operational best practices, and cloud architecture fundamentals.',
 
