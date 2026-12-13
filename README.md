@@ -26,6 +26,16 @@
   - **Mapa de Contribuições 8-bit (Heatmap)** que acompanha dinamicamente as cores de todos os 6 temas Omarchy.
   - **Feed de Atividade Pública Recente** (pushes, PRs, issues e novos repositórios), tudo em cache no `sessionStorage` (TTL de 30 min).
 - **Publicações & Notas Técnicas (`~/papers`):** destaque para o artigo publicado na *Brazilian Journal of Development*, apresentação na 71ª SBPC e notas de engenharia expansíveis (`<details>`).
+- **Ferramentas Web (`tools.html` / `~/tools`):** página dedicada 100% client-side (zero upload, herdando temas Omarchy e PT/EN) com:
+  - **Gerador de Senhas & Passphrases** (`crypto.getRandomValues()` + cálculo de entropia em bits).
+  - **Compressor & Conversor de Imagens** (WebP / JPG / PNG + redimensionamento via Canvas API).
+  - **Calculadora de Sub-redes IPv4 / CIDR** (rede, broadcast, máscara, wildcard, hosts e binário).
+  - **Kit Dev Rápido** (Formatador/Validador JSON, Base64/URL UTF-8 e Gerador de UUID v4).
+  - **Hash & Comparador de Checksum** (MD5, SHA-1, SHA-256, SHA-384 e SHA-512 para textos e arquivos locais + verificação automática e comparador direto de dois hashes).
+  - **Criptografar & Descriptografar Texto** (`AES-256-GCM`, `AES-128-GCM` e `AES-256-CBC` nativo via Web Crypto API + `PBKDF2-SHA256` com salt e IV aleatórios).
+  - **Conversor Universal** (`JSON ↔ YAML ↔ TOML ↔ XML` em todas as combinações + `Markdown ↔ HTML` com prévia renderizada).
+  - **Conversor de Data & Hora** (Local, ISO 8601, ISO 9075/SQL, RFC 3339, UTC, Unix, ms, Mongo ObjectID e Excel Serial + relógio ao vivo).
+  - **Conversor de Cores** (seletor visual + conversão bidirecional HEX, RGB, HSL, HWB, OKLCH, CMYK, nome CSS e razão de contraste WCAG).
 - **Currículo Colorido em PDF (`@media print`):** botão **CV / PDF** que formata o portfólio em layout limpo para papel branco, preservando cores, barras 8-bit de skills, heatmap e links completos em linhas separadas.
 - **Formulário de Contato Direto:** integrado ao **Web3Forms** com validação acessível (`:user-invalid` + `aria-invalid`), proteção anti-spam (*honeypot*) e fallback automático para `mailto:`.
 - **SEO & Compartilhamento Social:** imagem Open Graph (`og-image.png`), Twitter Card (`summary_large_image`) e dados estruturados `Person` em `JSON-LD`.
@@ -36,9 +46,11 @@
 
 ```text
 .
-├── index.html      # Estrutura semântica, SEO, JSON-LD, seções e dialogs nativos
-├── styles.css      # Design tokens dos 6 temas, layout responsivo e @media print
-├── app.js          # i18n, temas, sidebar, paleta Ctrl+K, shell, GitHub stats e formulário
+├── index.html      # Portfólio principal: SEO, JSON-LD, seções e dialogs nativos
+├── tools.html      # Página dedicada de ferramentas web client-side (~/tools)
+├── styles.css      # Design tokens dos 6 temas, layout responsivo, tools e @media print
+├── app.js          # i18n, temas, sidebar, Ctrl+K, shell, GitHub stats e formulário
+├── tools.js        # Lógica das ferramentas (Passgen, ImgConv, CIDR, JSON/Base64/UUID)
 ├── favicon.svg     # Ícone vetorial 8-bit
 ├── og-image.png    # Cartão de prévia para redes sociais (1200×630)
 ├── .nojekyll       # Desativa processamento Jekyll no GitHub Pages

@@ -50,6 +50,7 @@ const TRANSLATIONS = {
     navExperience: 'Trajetória',
     navPublications: 'Publicações',
     navContact: 'Contato',
+    navTools: 'Ferramentas',
     langLabel: 'IDIOMA // LANG',
     themeLabel: 'TEMA // OMARCHY',
 
@@ -102,7 +103,7 @@ const TRANSLATIONS = {
 
     projectsTitle: 'Projetos em Destaque',
     projectsSubtitle: 'Sistemas reais construídos para automação de TI, produtividade nativa, análise financeira e pesquisa aplicada.',
-    filterAll: 'Todos (8)',
+    filterAll: 'Todos',
     filterAutomation: 'Automação',
     filterWebData: 'Web & Dados',
     filterDesktop: 'Desktop & Linux',
@@ -268,6 +269,7 @@ const TRANSLATIONS = {
     navExperience: 'Experience',
     navPublications: 'Publications',
     navContact: 'Contact',
+    navTools: 'Tools',
     langLabel: 'LANGUAGE // LANG',
     themeLabel: 'THEME // OMARCHY',
 
@@ -320,7 +322,7 @@ const TRANSLATIONS = {
 
     projectsTitle: 'Featured Projects',
     projectsSubtitle: 'Production software built for IT automation, native productivity, financial intelligence, and applied research.',
-    filterAll: 'All (8)',
+    filterAll: 'All',
     filterAutomation: 'Automation',
     filterWebData: 'Web & Data',
     filterDesktop: 'Desktop & Linux',
@@ -755,6 +757,19 @@ function formatRepoDate(iso) {
   }
 }
 
+function updateFilterButtonCounts() {
+  const dict = TRANSLATIONS[currentLang];
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    const key = btn.dataset.i18n;
+    const filter = btn.dataset.filter;
+    if (!key || !dict[key]) return;
+    const count = filter === 'all'
+      ? PROJECTS.length
+      : PROJECTS.filter((p) => p.categories.includes(filter)).length;
+    btn.textContent = `${dict[key]} (${count})`;
+  });
+}
+
 function renderProjects() {
   if (!projectsGrid) return;
   const dict = TRANSLATIONS[currentLang];
@@ -854,6 +869,7 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
   });
 
   syncSidebarToggleUi();
+  updateFilterButtonCounts();
   renderProjects();
   renderGitHubTelemetry();
 
@@ -1154,6 +1170,7 @@ function initCommandPalette() {
       { label: `06 · ${d.navExperience}`, tag: d.cmdGroupNav, keywords: 'experience carreira trajetoria mestrado embrapa', run: () => jumpTo('#experience') },
       { label: `07 · ${d.navPublications}`, tag: d.cmdGroupNav, keywords: 'publications publicacoes papers artigo sbpc notas', run: () => jumpTo('#publications') },
       { label: `08 · ${d.navContact}`, tag: d.cmdGroupNav, keywords: 'contact contato email linkedin formulario', run: () => jumpTo('#contact') },
+      { label: `⚙ · ${d.navTools} (~/tools)`, tag: d.cmdGroupNav, keywords: 'tools ferramentas passgen cidr json base64 uuid image', run: () => { window.location.href = './tools.html'; } },
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues pt en', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
       { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir collapse toggle', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
       { label: d.cmdPrintCv, tag: d.cmdGroupAction, keywords: 'cv curriculo resume pdf print imprimir', run: () => window.print() },
@@ -1867,10 +1884,14 @@ function initHeroTerminal() {
       case 'help':
         appendLine(
           currentLang === 'pt'
-            ? 'Comandos: help, whoami, projects, skills, papers, theme <nome>, lang <pt|en>, cv, contact, fastfetch, clear'
-            : 'Commands: help, whoami, projects, skills, papers, theme <name>, lang <pt|en>, cv, contact, fastfetch, clear',
+            ? 'Comandos: help, whoami, projects, skills, papers, tools, theme <nome>, lang <pt|en>, cv, contact, fastfetch, clear'
+            : 'Commands: help, whoami, projects, skills, papers, tools, theme <name>, lang <pt|en>, cv, contact, fastfetch, clear',
           'accent'
         );
+        break;
+      case 'tools':
+        appendLine(currentLang === 'pt' ? 'Abrindo ~/tools...' : 'Opening ~/tools...', 'accent');
+        window.location.href = './tools.html';
         break;
       case 'whoami':
         appendLine(

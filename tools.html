@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tokyo-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var lightThemes = { 'flexoki-light': true };
+      var validThemes = {
+        'tokyo-night': true,
+        'hackerman': true,
+        'catppuccin': true,
+        'everforest': true,
+        'kanagawa': true,
+        'flexoki-light': true
+      };
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var savedLang = urlLang === 'en' || urlLang === 'pt'
+          ? urlLang
+          : localStorage.getItem('phr-lang');
+        if (savedLang === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dataset.lang = 'en';
+        } else {
+          document.documentElement.lang = 'pt-BR';
+          document.documentElement.dataset.lang = 'pt';
+        }
+
+        var savedTheme = localStorage.getItem('phr-theme');
+        if (savedTheme && validThemes[savedTheme]) {
+          document.documentElement.dataset.theme = savedTheme;
+          var scheme = lightThemes[savedTheme] ? 'light' : 'dark';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = scheme;
+        } else {
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var initialTheme = prefersLight ? 'flexoki-light' : 'tokyo-night';
+          document.documentElement.dataset.theme = initialTheme;
+        }
+
+        if (localStorage.getItem('phr-sidebar') === 'collapsed') {
+          document.documentElement.dataset.sidebar = 'collapsed';
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'tokyo-night';
+      }
+    })();
+  </script>
+
+  <title>Ferramentas Web — Paulo Henrique Rezende | ~/tools</title>
+  <meta name="description" content="Utilitários web 100% client-side criados por Paulo Henrique Rezende: gerador de senhas seguras, compressor/conversor de imagens, calculadora CIDR IPv4 e kit dev (JSON, Base64, UUID).">
+  <meta name="author" content="Paulo Henrique Gonçalves Rezende">
+  <meta name="theme-color" content="#1a1b26">
+
+  <link rel="canonical" href="https://rezendepauloh.github.io/tools.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden" data-i18n="skipToContent">Pular para o conteúdo principal</a>
+
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <button
+        type="button"
+        id="drawer-open"
+        class="icon-btn"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        data-i18n-aria-label="openMenuLabel"
+      >
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <a href="./index.html" class="mobile-brand">
+        <span class="pixel-led" aria-hidden="true"></span>
+        <span class="mono-brand">~/tools</span>
+      </a>
+
+      <div class="mobile-actions">
+        <button
+          type="button"
+          class="chip-btn lang-quick-toggle"
+          aria-label="Alternar idioma para inglês"
+          data-i18n-aria-label="toggleLangAria"
+        >
+          <span class="lang-quick-text">EN</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn open-cmd-btn"
+          aria-label="Abrir paleta de comandos (Ctrl+K)"
+          data-i18n-aria-label="openCmdAria"
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+            <rect x="3" y="2" width="6" height="2" fill="currentColor"/>
+            <rect x="2" y="4" width="2" height="4" fill="currentColor"/>
+            <rect x="9" y="4" width="2" height="4" fill="currentColor"/>
+            <rect x="3" y="8" width="6" height="2" fill="currentColor"/>
+            <rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+            <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+            <rect x="13" y="13" width="2" height="2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-drawer" class="drawer" aria-label="Menu de navegação" data-i18n-aria-label="navDrawerLabel">
+    <div class="drawer-scroller">
+      <div class="drawer-sheet">
+        <div class="drawer-header">
+          <div class="drawer-identity">
+            <span class="pixel-badge" aria-hidden="true">&gt;_</span>
+            <span class="mono-brand">~/tools</span>
+          </div>
+          <button
+            type="button"
+            id="drawer-close"
+            class="icon-btn"
+            aria-label="Fechar menu"
+            data-i18n-aria-label="closeMenuLabel"
+            autofocus
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+              <rect x="5" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+              <rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+              <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+              <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+              <rect x="9" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="5" y="9" width="2" height="2" fill="currentColor"/>
+              <rect x="3" y="11" width="2" height="2" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav drawer-nav" aria-label="Navegação mobile" data-i18n-aria-label="mobileNavLabel">
+          <p class="nav-group-label" data-i18n="toolsNavLabel">FERRAMENTAS // TOOLS</p>
+          <ul role="list" class="nav-list">
+            <li><a href="./index.html" class="nav-link nav-link-back"><span class="nav-idx">←</span><span class="nav-text" data-i18n="backPortfolio">Portfólio</span><span class="nav-path">~/home</span></a></li>
+            <li><a href="#passgen" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="navPassgen">Senhas</span><span class="nav-path">passgen</span></a></li>
+            <li><a href="#imgtool" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="navImgtool">Imagens</span><span class="nav-path">imgconv</span></a></li>
+            <li><a href="#cidr" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="navCidr">Sub-redes</span><span class="nav-path">cidr</span></a></li>
+            <li><a href="#devkit" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navDevkit">Kit Dev</span><span class="nav-path">devkit</span></a></li>
+            <li><a href="#hashtool" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navHash">Hash</span><span class="nav-path">hash</span></a></li>
+            <li><a href="#crypto" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navCrypto">Criptografia</span><span class="nav-path">crypto</span></a></li>
+            <li><a href="#converter" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navConverter">Conversor</span><span class="nav-path">convert</span></a></li>
+            <li><a href="#datetime" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navDatetime">Data &amp; Hora</span><span class="nav-path">datetime</span></a></li>
+            <li><a href="#color" class="nav-link"><span class="nav-idx">09</span><span class="nav-text" data-i18n="navColor">Cores</span><span class="nav-path">color</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-controls">
+          <div class="control-block">
+            <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+            <div class="segmented-control" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="selectLangAria">
+              <button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+              <button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+            <div class="theme-grid" role="group" aria-label="Selecionar tema de cores" data-i18n-aria-label="selectThemeAria">
+              <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true">
+                <span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span>
+                <span class="swatch-name">Tokyo</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span>
+                <span class="swatch-name">Hacker</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span>
+                <span class="swatch-name">Mocha</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span>
+                <span class="swatch-name">Forest</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span>
+                <span class="swatch-name">Kana</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span>
+                <span class="swatch-name">Light</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="app-shell">
+    <!-- Persistent Desktop Left Sidebar -->
+    <aside id="desktop-sidebar" class="sidebar" aria-label="Painel lateral e navegação" data-i18n-aria-label="sidebarAria">
+      <div class="sidebar-top">
+        <a href="./index.html" class="brand-card">
+          <div class="pixel-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges">
+              <rect width="24" height="24" fill="var(--field-bg)"/>
+              <rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <rect x="5" y="6" width="2" height="2" fill="var(--brand)"/>
+              <rect x="7" y="8" width="2" height="2" fill="var(--brand)"/>
+              <rect x="9" y="10" width="2" height="2" fill="var(--brand)"/>
+              <rect x="7" y="12" width="2" height="2" fill="var(--brand)"/>
+              <rect x="5" y="14" width="2" height="2" fill="var(--brand)"/>
+              <rect x="12" y="14" width="7" height="2" fill="var(--text)"/>
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <span class="brand-handle">rezendepauloh</span>
+            <span class="brand-sub" data-i18n="toolsRoleSub">Toolkit Web · Local-First</span>
+          </div>
+        </a>
+
+        <div class="status-strip">
+          <span class="pixel-led" aria-hidden="true"></span>
+          <span class="status-text" data-i18n="toolsLocalBadge">100% LOCAL NO NAVEGADOR</span>
+        </div>
+
+        <button type="button" class="cmd-trigger open-cmd-btn">
+          <span class="cmd-trigger-left">
+            <span aria-hidden="true">&gt;_</span>
+            <span data-i18n="cmdTriggerText">Menu rápido...</span>
+          </span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav desktop-nav" aria-label="Navegação de ferramentas" data-i18n-aria-label="toolsNavAria">
+        <p class="nav-group-label" data-i18n="toolsNavLabel">FERRAMENTAS // TOOLS</p>
+        <ul role="list" class="nav-list">
+          <li><a href="./index.html" class="nav-link nav-link-back"><span class="nav-idx">←</span><span class="nav-text" data-i18n="backPortfolio">Portfólio</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="#passgen" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="navPassgen">Senhas</span><span class="nav-path">passgen</span></a></li>
+          <li><a href="#imgtool" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="navImgtool">Imagens</span><span class="nav-path">imgconv</span></a></li>
+          <li><a href="#cidr" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="navCidr">Sub-redes</span><span class="nav-path">cidr</span></a></li>
+          <li><a href="#devkit" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navDevkit">Kit Dev</span><span class="nav-path">devkit</span></a></li>
+          <li><a href="#hashtool" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navHash">Hash</span><span class="nav-path">hash</span></a></li>
+          <li><a href="#crypto" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navCrypto">Criptografia</span><span class="nav-path">crypto</span></a></li>
+          <li><a href="#converter" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navConverter">Conversor</span><span class="nav-path">convert</span></a></li>
+          <li><a href="#datetime" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navDatetime">Data &amp; Hora</span><span class="nav-path">datetime</span></a></li>
+          <li><a href="#color" class="nav-link"><span class="nav-idx">09</span><span class="nav-text" data-i18n="navColor">Cores</span><span class="nav-path">color</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-controls">
+        <div class="control-block">
+          <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+          <div class="segmented-control" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="selectLangAria">
+            <button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+            <button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+          <div class="theme-grid" role="group" aria-label="Selecionar tema de cores" data-i18n-aria-label="selectThemeAria">
+            <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true">
+              <span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span>
+              <span class="swatch-name">Tokyo</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span>
+              <span class="swatch-name">Hacker</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span>
+              <span class="swatch-name">Mocha</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span>
+              <span class="swatch-name">Forest</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span>
+              <span class="swatch-name">Kana</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span>
+              <span class="swatch-name">Light</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="./index.html" class="mini-link" data-i18n="backPortfolioFull">← Voltar ao Portfólio</a>
+          <a href="https://github.com/rezendepauloh" target="_blank" rel="noopener noreferrer" class="mini-link">GitHub ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <div class="waybar">
+        <div class="waybar-left">
+          <button
+            type="button"
+            id="sidebar-toggle"
+            class="waybar-toggle-btn"
+            aria-label="Recolher menu lateral"
+            aria-expanded="true"
+            aria-controls="desktop-sidebar"
+            title="Ctrl+B"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+              <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+              <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+            </svg>
+          </button>
+          <span class="waybar-pill waybar-pill-brand" aria-hidden="true">WS 02</span>
+          <span class="waybar-sep" aria-hidden="true">//</span>
+          <span class="waybar-path" id="waybar-cwd" aria-hidden="true">paulo@rezendepauloh:~/tools</span>
+        </div>
+        <div class="waybar-right" aria-hidden="true">
+          <span class="waybar-item">CLIENT-SIDE · ZERO UPLOAD</span>
+          <span class="waybar-sep">|</span>
+          <span class="waybar-item" id="waybar-theme-label">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep">|</span>
+          <span class="waybar-item" id="waybar-clock">20:00</span>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- Tools Hero -->
+        <section id="tools-top" class="tools-hero" tabindex="-1">
+          <div class="tools-hero-inner">
+            <div class="hero-kicker">
+              <span class="pixel-tag" data-i18n="toolsKicker">UTILITY BELT // CLIENT-SIDE</span>
+              <span class="hero-loc" data-i18n="toolsPrivacyNote">Privacidade total (nada sai do seu navegador)</span>
+            </div>
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              <span data-i18n="toolsTitlePrefix">Ferramentas</span> <span class="accent-text">~/tools</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="toolsSubtitle">
+              Utilitários práticos para o dia a dia de engenharia, infraestrutura e produtividade — rodando 100% localmente no navegador com Web Crypto, Canvas e JS puro.
+            </p>
+            <div class="tools-quick-jump">
+              <a href="#passgen" class="btn btn-secondary">01 · <span data-i18n="navPassgen">Senhas</span></a>
+              <a href="#imgtool" class="btn btn-secondary">02 · <span data-i18n="navImgtool">Imagens</span></a>
+              <a href="#cidr" class="btn btn-secondary">03 · <span data-i18n="navCidr">Sub-redes</span></a>
+              <a href="#devkit" class="btn btn-secondary">04 · <span data-i18n="navDevkit">Kit Dev</span></a>
+              <a href="#hashtool" class="btn btn-secondary">05 · <span data-i18n="navHash">Hash</span></a>
+              <a href="#crypto" class="btn btn-secondary">06 · <span data-i18n="navCrypto">Criptografia</span></a>
+              <a href="#converter" class="btn btn-secondary">07 · <span data-i18n="navConverter">Conversor</span></a>
+              <a href="#datetime" class="btn btn-secondary">08 · <span data-i18n="navDatetime">Data &amp; Hora</span></a>
+              <a href="#color" class="btn btn-secondary">09 · <span data-i18n="navColor">Cores</span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 01: PASSWORD & PASSPHRASE GENERATOR -->
+        <section id="passgen" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">01 // ~/tools/passgen</span>
+            <h2 data-i18n="pgTitle">Gerador de Senhas &amp; Passphrases</h2>
+            <p class="section-desc" data-i18n="pgSubtitle">
+              Geração criptograficamente segura via <code>crypto.getRandomValues()</code>, com cálculo real de entropia em bits.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="segmented-control tool-mode-seg" role="group" aria-label="Modo de geração" data-i18n-aria-label="pgModeAria">
+                <button type="button" class="seg-btn" data-pg-mode="password" aria-pressed="true" data-i18n="pgModePassword">Senha Aleatória</button>
+                <button type="button" class="seg-btn" data-pg-mode="passphrase" aria-pressed="false" data-i18n="pgModePassphrase">Passphrase</button>
+              </div>
+              <span class="tool-badge" id="pg-entropy-badge">0 bits</span>
+            </div>
+
+            <div class="tool-body">
+              <div class="pg-output-box">
+                <output id="pg-output" class="pg-output-text" aria-live="polite"></output>
+                <div class="pg-output-actions">
+                  <button type="button" id="pg-regenerate" class="btn btn-secondary" data-i18n="pgRegenerate">Gerar Nova</button>
+                  <button type="button" id="pg-copy" class="btn btn-primary" data-i18n="pgCopy">Copiar</button>
+                </div>
+              </div>
+
+              <div class="pg-strength-row">
+                <span class="pg-strength-label" id="pg-strength-label">Forte</span>
+                <div class="pixel-bar pg-strength-bar" aria-hidden="true"><span id="pg-strength-fill" style="--pct: 80%"></span></div>
+              </div>
+
+              <!-- Password Mode Controls -->
+              <div id="pg-password-opts" class="tool-controls-grid">
+                <div class="range-field">
+                  <div class="range-head">
+                    <label for="pg-length" data-i18n="pgLengthLabel">Tamanho da senha</label>
+                    <output id="pg-length-val" class="mono-val">20</output>
+                  </div>
+                  <input type="range" id="pg-length" min="8" max="64" value="20">
+                </div>
+
+                <div class="check-grid">
+                  <label class="check-item"><input type="checkbox" id="pg-upper" checked> <span data-i18n="pgUpper">Maiúsculas (A-Z)</span></label>
+                  <label class="check-item"><input type="checkbox" id="pg-lower" checked> <span data-i18n="pgLower">Minúsculas (a-z)</span></label>
+                  <label class="check-item"><input type="checkbox" id="pg-digits" checked> <span data-i18n="pgDigits">Números (0-9)</span></label>
+                  <label class="check-item"><input type="checkbox" id="pg-symbols" checked> <span data-i18n="pgSymbols">Símbolos (!@#$...)</span></label>
+                  <label class="check-item"><input type="checkbox" id="pg-no-ambig"> <span data-i18n="pgNoAmbig">Evitar ambíguos (0O1lI)</span></label>
+                </div>
+              </div>
+
+              <!-- Passphrase Mode Controls -->
+              <div id="pg-phrase-opts" class="tool-controls-grid" hidden>
+                <div class="range-field">
+                  <div class="range-head">
+                    <label for="pg-words" data-i18n="pgWordsLabel">Quantidade de palavras</label>
+                    <output id="pg-words-val" class="mono-val">4</output>
+                  </div>
+                  <input type="range" id="pg-words" min="3" max="8" value="4">
+                </div>
+
+                <div class="check-grid">
+                  <div class="inline-select-field">
+                    <label for="pg-sep" data-i18n="pgSepLabel">Separador</label>
+                    <select id="pg-sep" class="tool-select">
+                      <option value="-">- (hífen)</option>
+                      <option value=".">. (ponto)</option>
+                      <option value="_">_ (underline)</option>
+                      <option value=" ">espaço</option>
+                    </select>
+                  </div>
+                  <label class="check-item"><input type="checkbox" id="pg-cap" checked> <span data-i18n="pgCap">Capitalizar</span></label>
+                  <label class="check-item"><input type="checkbox" id="pg-add-num" checked> <span data-i18n="pgAddNum">Incluir número</span></label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 02: IMAGE COMPRESSOR & CONVERTER -->
+        <section id="imgtool" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">02 // ~/tools/imgconv</span>
+            <h2 data-i18n="imgTitle">Compressor &amp; Conversor de Imagens</h2>
+            <p class="section-desc" data-i18n="imgSubtitle">
+              Converta para WebP, JPG ou PNG, redimensione e reduza o tamanho do arquivo via Canvas API.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-body">
+              <label for="img-input" id="img-dropzone" class="dropzone">
+                <input type="file" id="img-input" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp" class="visually-hidden">
+                <span class="dropzone-icon" aria-hidden="true">▣</span>
+                <strong data-i18n="imgDropTitle">Clique para escolher ou arraste uma imagem aqui</strong>
+                <span class="dropzone-hint" data-i18n="imgDropHint">PNG, JPG, WebP · Processado localmente (nenhum arquivo é enviado)</span>
+              </label>
+
+              <div class="tool-controls-row">
+                <div class="inline-select-field">
+                  <label for="img-format" data-i18n="imgFormatLabel">Formato de saída</label>
+                  <select id="img-format" class="tool-select">
+                    <option value="image/webp" selected>WebP (menor tamanho)</option>
+                    <option value="image/jpeg">JPEG (.jpg)</option>
+                    <option value="image/png">PNG (sem perda)</option>
+                  </select>
+                </div>
+
+                <div class="inline-select-field">
+                  <label for="img-maxw" data-i18n="imgMaxWLabel">Largura máxima</label>
+                  <select id="img-maxw" class="tool-select">
+                    <option value="0" data-i18n="imgOrigSize">Original</option>
+                    <option value="1920">1920 px (Full HD)</option>
+                    <option value="1280">1280 px (Web)</option>
+                    <option value="800">800 px (Thumb)</option>
+                  </select>
+                </div>
+
+                <div class="range-field">
+                  <div class="range-head">
+                    <label for="img-quality" data-i18n="imgQualityLabel">Qualidade</label>
+                    <output id="img-quality-val" class="mono-val">82%</output>
+                  </div>
+                  <input type="range" id="img-quality" min="15" max="100" value="82">
+                </div>
+              </div>
+
+              <div id="img-result" class="img-result" hidden>
+                <div class="img-preview-wrap">
+                  <img id="img-preview" alt="Prévia da imagem convertida">
+                </div>
+                <div class="img-stats-panel">
+                  <dl class="tool-spec-list">
+                    <div class="tool-spec-row"><dt data-i18n="imgStatFile">Arquivo</dt><dd id="img-stat-name">—</dd></div>
+                    <div class="tool-spec-row"><dt data-i18n="imgStatDims">Dimensões</dt><dd id="img-stat-dims">—</dd></div>
+                    <div class="tool-spec-row"><dt data-i18n="imgStatOrig">Original</dt><dd id="img-stat-orig">—</dd></div>
+                    <div class="tool-spec-row"><dt data-i18n="imgStatNew">Convertido</dt><dd id="img-stat-new" class="accent-text">—</dd></div>
+                    <div class="tool-spec-row"><dt data-i18n="imgStatSaved">Economia</dt><dd id="img-stat-saved">—</dd></div>
+                  </dl>
+                  <div class="img-result-actions">
+                    <a id="img-download" class="btn btn-primary" download="image.webp" data-i18n="imgDownload">Baixar Imagem ↓</a>
+                    <button type="button" id="img-reset" class="btn btn-secondary" data-i18n="imgReset">Limpar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 03: IPv4 / CIDR SUBNET CALCULATOR -->
+        <section id="cidr" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">03 // ~/tools/cidr</span>
+            <h2 data-i18n="cidrTitle">Calculadora de Sub-redes IPv4 / CIDR</h2>
+            <p class="section-desc" data-i18n="cidrSubtitle">
+              Calcule rede, broadcast, máscara, wildcard, faixa de hosts utilizáveis e representação binária instantaneamente.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="cidr-input-row">
+                <div class="form-field">
+                  <label for="cidr-ip" data-i18n="cidrIpLabel">Endereço IPv4 (ou IP/CIDR)</label>
+                  <input type="text" id="cidr-ip" value="192.168.10.42" spellcheck="false" autocomplete="off">
+                </div>
+                <div class="form-field cidr-prefix-field">
+                  <label for="cidr-prefix" data-i18n="cidrPrefixLabel">Prefixo (/CIDR)</label>
+                  <select id="cidr-prefix" class="tool-select"></select>
+                </div>
+                <button type="button" id="cidr-copy" class="btn btn-primary" data-i18n="cidrCopy">Copiar Resumo</button>
+              </div>
+
+              <div class="shell-quick-cmds" aria-label="Presets CIDR">
+                <button type="button" class="shell-chip" data-cidr-preset="192.168.10.42/24">192.168.10.42/24</button>
+                <button type="button" class="shell-chip" data-cidr-preset="10.0.0.1/16">10.0.0.1/16</button>
+                <button type="button" class="shell-chip" data-cidr-preset="172.16.5.20/26">172.16.5.20/26</button>
+                <button type="button" class="shell-chip" data-cidr-preset="192.168.1.1/30">192.168.1.1/30</button>
+              </div>
+
+              <p id="cidr-error" class="form-status" data-state="error" hidden></p>
+
+              <dl id="cidr-results" class="cidr-grid">
+                <div class="cidr-cell"><dt data-i18n="cidrNet">Endereço de Rede</dt><dd id="cidr-out-net">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrBcast">Broadcast</dt><dd id="cidr-out-bcast">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrMask">Máscara de Sub-rede</dt><dd id="cidr-out-mask">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrWildcard">Wildcard Mask</dt><dd id="cidr-out-wild">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrRange">Faixa de Hosts Úteis</dt><dd id="cidr-out-range">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrHosts">Total de Hosts Úteis</dt><dd id="cidr-out-hosts" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrType">Escopo / Classe</dt><dd id="cidr-out-type">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cidrBin">Máscara (Binário)</dt><dd id="cidr-out-bin" class="mono-small">—</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 04: DEV KIT (JSON / BASE64 / UUID) -->
+        <section id="devkit" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">04 // ~/tools/devkit</span>
+            <h2 data-i18n="dkTitle">Kit Dev Rápido (JSON · Base64 · UUID)</h2>
+            <p class="section-desc" data-i18n="dkSubtitle">
+              Ferramentas essenciais do dia a dia sem anúncios e sem enviar payloads sensíveis para sites de terceiros.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="segmented-control devkit-tabs" role="group" aria-label="Selecionar ferramenta Dev" data-i18n-aria-label="dkTabsAria">
+                <button type="button" class="seg-btn" data-dk-tab="json" aria-pressed="true">JSON</button>
+                <button type="button" class="seg-btn" data-dk-tab="base64" aria-pressed="false">Base64 / URL</button>
+                <button type="button" class="seg-btn" data-dk-tab="uuid" aria-pressed="false">UUID v4</button>
+              </div>
+            </div>
+
+            <div class="tool-body">
+              <!-- JSON Pane -->
+              <div id="dk-pane-json" class="dk-pane">
+                <div class="form-field">
+                  <label for="dk-json-input" data-i18n="dkJsonLabel">Entrada JSON</label>
+                  <textarea id="dk-json-input" rows="8" spellcheck="false" placeholder='{"projeto":"portfolio","stack":["Python","Rust",".NET 8"]}'></textarea>
+                </div>
+                <div class="dk-actions">
+                  <button type="button" id="dk-json-format" class="btn btn-primary" data-i18n="dkJsonFormat">Formatar (2 espaços)</button>
+                  <button type="button" id="dk-json-minify" class="btn btn-secondary" data-i18n="dkJsonMinify">Minificar</button>
+                  <button type="button" id="dk-json-copy" class="btn btn-secondary" data-i18n="dkCopy">Copiar</button>
+                  <button type="button" id="dk-json-clear" class="btn btn-ghost" data-i18n="dkClear">Limpar</button>
+                </div>
+                <p id="dk-json-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Base64 / URL Pane -->
+              <div id="dk-pane-base64" class="dk-pane" hidden>
+                <div class="dk-split">
+                  <div class="form-field">
+                    <label for="dk-b64-in" data-i18n="dkInputLabel">Entrada</label>
+                    <textarea id="dk-b64-in" rows="6" spellcheck="false" placeholder="Texto, JSON ou string codificada..."></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="dk-b64-out" data-i18n="dkOutputLabel">Resultado</label>
+                    <textarea id="dk-b64-out" rows="6" readonly spellcheck="false"></textarea>
+                  </div>
+                </div>
+                <div class="dk-actions">
+                  <button type="button" id="dk-b64-enc" class="btn btn-primary">Base64 Encode</button>
+                  <button type="button" id="dk-b64-dec" class="btn btn-secondary">Base64 Decode</button>
+                  <button type="button" id="dk-url-enc" class="btn btn-secondary">URL Encode</button>
+                  <button type="button" id="dk-url-dec" class="btn btn-secondary">URL Decode</button>
+                  <button type="button" id="dk-b64-copy" class="btn btn-ghost" data-i18n="dkCopy">Copiar</button>
+                </div>
+                <p id="dk-b64-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- UUID v4 Pane -->
+              <div id="dk-pane-uuid" class="dk-pane" hidden>
+                <div class="dk-actions">
+                  <button type="button" class="btn btn-primary" data-uuid-count="1" data-i18n="dkUuid1">Gerar 1 UUID</button>
+                  <button type="button" class="btn btn-secondary" data-uuid-count="5" data-i18n="dkUuid5">Gerar 5</button>
+                  <button type="button" class="btn btn-secondary" data-uuid-count="10" data-i18n="dkUuid10">Gerar 10</button>
+                  <button type="button" id="dk-uuid-copy" class="btn btn-ghost" data-i18n="dkCopyAll">Copiar Todos</button>
+                </div>
+                <textarea id="dk-uuid-out" class="dk-uuid-out" rows="6" readonly spellcheck="false" aria-label="UUIDs gerados"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 05: HASH GENERATOR & CHECKSUM COMPARATOR -->
+        <section id="hashtool" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">05 // ~/tools/hash</span>
+            <h2 data-i18n="hashTitle">Hash &amp; Comparador de Checksum</h2>
+            <p class="section-desc" data-i18n="hashSubtitle">
+              Gere e verifique hashes MD5, SHA-1, SHA-256, SHA-384 e SHA-512 de textos ou arquivos, ou compare dois hashes diretamente.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="segmented-control hash-tabs" role="group" aria-label="Modo da ferramenta de hash" data-i18n-aria-label="hashTabsAria">
+                <button type="button" class="seg-btn" data-hash-tab="text" aria-pressed="true" data-i18n="hashTabText">Texto</button>
+                <button type="button" class="seg-btn" data-hash-tab="file" aria-pressed="false" data-i18n="hashTabFile">Arquivo</button>
+                <button type="button" class="seg-btn" data-hash-tab="compare" aria-pressed="false" data-i18n="hashTabCompare">Comparar 2 Hashes</button>
+              </div>
+              <span class="tool-badge" id="hash-mode-badge">MD5 · SHA-1 · SHA-2</span>
+            </div>
+
+            <div class="tool-body">
+              <!-- Text / File Shared Generator + Verify Pane -->
+              <div id="hash-pane-gen" class="hash-pane">
+                <!-- Text input -->
+                <div id="hash-input-text-wrap" class="form-field">
+                  <label for="hash-text-input" data-i18n="hashTextLabel">Texto para gerar hash</label>
+                  <textarea id="hash-text-input" rows="4" spellcheck="false" placeholder="Digite ou cole seu texto aqui..." data-i18n-placeholder="hashTextPlaceholder"></textarea>
+                </div>
+
+                <!-- File input -->
+                <div id="hash-input-file-wrap" hidden>
+                  <label for="hash-file-input" id="hash-dropzone" class="dropzone">
+                    <input type="file" id="hash-file-input" class="visually-hidden">
+                    <span class="dropzone-icon" aria-hidden="true">#</span>
+                    <strong id="hash-file-label" data-i18n="hashFileDrop">Clique para escolher ou arraste qualquer arquivo aqui</strong>
+                    <span class="dropzone-hint" data-i18n="hashFileHint">Ideal para conferir checksum de ISOs, instaladores, ZIPs e scripts — 100% local</span>
+                  </label>
+                </div>
+
+                <!-- Encoding + Expected Checksum Verifier -->
+                <div class="hash-verify-row">
+                  <div class="inline-select-field">
+                    <label for="hash-encoding" data-i18n="hashEncLabel">Codificação do digest</label>
+                    <select id="hash-encoding" class="tool-select">
+                      <option value="hex" selected>Hexadecimal (minúsculo)</option>
+                      <option value="HEX">Hexadecimal (MAIÚSCULO)</option>
+                      <option value="base64">Base64</option>
+                      <option value="base64url">Base64url</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="hash-expected" data-i18n="hashExpectedLabel">Verificar contra um hash esperado (opcional)</label>
+                    <input
+                      type="text"
+                      id="hash-expected"
+                      spellcheck="false"
+                      autocomplete="off"
+                      placeholder="Cole aqui o MD5 / SHA-256 / SHA-512 esperado..."
+                      data-i18n-placeholder="hashExpectedPlaceholder"
+                    >
+                  </div>
+                </div>
+
+                <div id="hash-verify-banner" class="hash-banner" role="status" aria-live="polite" hidden></div>
+
+                <!-- Results list -->
+                <div class="hash-results" id="hash-results">
+                  <div class="hash-row" data-algo="MD5">
+                    <span class="hash-algo">MD5</span>
+                    <input type="text" id="hash-out-md5" class="hash-val" readonly spellcheck="false" aria-label="MD5">
+                    <button type="button" class="hash-copy-btn" data-copy-target="hash-out-md5" data-i18n="pgCopy">Copiar</button>
+                  </div>
+                  <div class="hash-row" data-algo="SHA-1">
+                    <span class="hash-algo">SHA-1</span>
+                    <input type="text" id="hash-out-sha1" class="hash-val" readonly spellcheck="false" aria-label="SHA-1">
+                    <button type="button" class="hash-copy-btn" data-copy-target="hash-out-sha1" data-i18n="pgCopy">Copiar</button>
+                  </div>
+                  <div class="hash-row" data-algo="SHA-256">
+                    <span class="hash-algo">SHA-256</span>
+                    <input type="text" id="hash-out-sha256" class="hash-val" readonly spellcheck="false" aria-label="SHA-256">
+                    <button type="button" class="hash-copy-btn" data-copy-target="hash-out-sha256" data-i18n="pgCopy">Copiar</button>
+                  </div>
+                  <div class="hash-row" data-algo="SHA-384">
+                    <span class="hash-algo">SHA-384</span>
+                    <input type="text" id="hash-out-sha384" class="hash-val" readonly spellcheck="false" aria-label="SHA-384">
+                    <button type="button" class="hash-copy-btn" data-copy-target="hash-out-sha384" data-i18n="pgCopy">Copiar</button>
+                  </div>
+                  <div class="hash-row" data-algo="SHA-512">
+                    <span class="hash-algo">SHA-512</span>
+                    <input type="text" id="hash-out-sha512" class="hash-val" readonly spellcheck="false" aria-label="SHA-512">
+                    <button type="button" class="hash-copy-btn" data-copy-target="hash-out-sha512" data-i18n="pgCopy">Copiar</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct 2-Hash Comparator Pane -->
+              <div id="hash-pane-compare" class="hash-pane" hidden>
+                <div class="dk-split">
+                  <div class="form-field">
+                    <label for="hash-cmp-a" data-i18n="hashCmpALabel">Hash A (Original / Esperado)</label>
+                    <textarea id="hash-cmp-a" rows="4" spellcheck="false" placeholder="Cole o primeiro hash..." data-i18n-placeholder="hashCmpAPlaceholder"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="hash-cmp-b" data-i18n="hashCmpBLabel">Hash B (Calculado / Recebido)</label>
+                    <textarea id="hash-cmp-b" rows="4" spellcheck="false" placeholder="Cole o segundo hash..." data-i18n-placeholder="hashCmpBPlaceholder"></textarea>
+                  </div>
+                </div>
+
+                <div class="hash-cmp-controls">
+                  <label class="check-item"><input type="checkbox" id="hash-cmp-ci" checked> <span data-i18n="hashCmpIgnoreCase">Ignorar maiúsculas/minúsculas</span></label>
+                  <button type="button" id="hash-cmp-clear" class="btn btn-ghost" data-i18n="dkClear">Limpar</button>
+                </div>
+
+                <div id="hash-cmp-banner" class="hash-banner" role="status" aria-live="polite" hidden></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 06: ENCRYPT / DECRYPT TEXT (WEB CRYPTO AES + PBKDF2) -->
+        <section id="crypto" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">06 // ~/tools/crypto</span>
+            <h2 data-i18n="crTitle">Criptografar &amp; Descriptografar Texto</h2>
+            <p class="section-desc" data-i18n="crSubtitle">
+              Criptografia simétrica moderna no navegador com <code>AES-256-GCM</code> / <code>AES-128-GCM</code> / <code>AES-256-CBC</code> e derivação de chave <code>PBKDF2-SHA256</code> (salt e IV aleatórios).
+            </p>
+          </div>
+
+          <div class="crypto-grid">
+            <!-- Encrypt Panel -->
+            <div class="tool-card">
+              <div class="tool-bar">
+                <span class="gh-telemetry-kicker" data-i18n="crEncHeading">CRIPTOGRAFAR // ENCRYPT</span>
+                <span class="tool-badge">PBKDF2 · 150k</span>
+              </div>
+              <div class="tool-body">
+                <div class="form-field">
+                  <label for="cr-enc-text" data-i18n="crPlainLabel">Seu texto original</label>
+                  <textarea id="cr-enc-text" rows="4" spellcheck="false" placeholder="Digite o texto que deseja proteger..." data-i18n-placeholder="crPlainPlaceholder"></textarea>
+                </div>
+
+                <div class="crypto-key-row">
+                  <div class="form-field">
+                    <label for="cr-enc-key" data-i18n="crKeyLabel">Chave secreta (senha)</label>
+                    <div class="secret-input-wrap">
+                      <input type="password" id="cr-enc-key" autocomplete="off" spellcheck="false" placeholder="Sua senha secreta..." data-i18n-placeholder="crKeyPlaceholder">
+                      <button type="button" class="secret-toggle-btn" data-toggle-secret="cr-enc-key" aria-label="Mostrar senha" data-i18n="crShow">Ver</button>
+                    </div>
+                  </div>
+
+                  <div class="inline-select-field">
+                    <label for="cr-enc-algo" data-i18n="crAlgoLabel">Algoritmo</label>
+                    <select id="cr-enc-algo" class="tool-select">
+                      <option value="AES-256-GCM" selected>AES-256-GCM</option>
+                      <option value="AES-128-GCM">AES-128-GCM</option>
+                      <option value="AES-256-CBC">AES-256-CBC</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="dk-actions">
+                  <button type="button" id="cr-enc-btn" class="btn btn-primary" data-i18n="crEncBtn">Criptografar →</button>
+                  <button type="button" id="cr-enc-copy" class="btn btn-secondary" data-i18n="dkCopy">Copiar</button>
+                </div>
+
+                <div class="form-field">
+                  <label for="cr-enc-out" data-i18n="crCipherOutLabel">Texto criptografado (Base64)</label>
+                  <textarea id="cr-enc-out" rows="4" readonly spellcheck="false"></textarea>
+                </div>
+
+                <p id="cr-enc-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- Decrypt Panel -->
+            <div class="tool-card">
+              <div class="tool-bar">
+                <span class="gh-telemetry-kicker" data-i18n="crDecHeading">DESCRIPTOGRAFAR // DECRYPT</span>
+                <span class="tool-badge">WEB CRYPTO</span>
+              </div>
+              <div class="tool-body">
+                <div class="form-field">
+                  <label for="cr-dec-text" data-i18n="crCipherInLabel">Texto criptografado (Base64)</label>
+                  <textarea id="cr-dec-text" rows="4" spellcheck="false" placeholder="Cole aqui o texto criptografado..." data-i18n-placeholder="crCipherInPlaceholder"></textarea>
+                </div>
+
+                <div class="crypto-key-row">
+                  <div class="form-field">
+                    <label for="cr-dec-key" data-i18n="crKeyLabel">Chave secreta (senha)</label>
+                    <div class="secret-input-wrap">
+                      <input type="password" id="cr-dec-key" autocomplete="off" spellcheck="false" placeholder="Sua senha secreta..." data-i18n-placeholder="crKeyPlaceholder">
+                      <button type="button" class="secret-toggle-btn" data-toggle-secret="cr-dec-key" aria-label="Mostrar senha" data-i18n="crShow">Ver</button>
+                    </div>
+                  </div>
+
+                  <div class="inline-select-field">
+                    <label for="cr-dec-algo" data-i18n="crAlgoLabel">Algoritmo</label>
+                    <select id="cr-dec-algo" class="tool-select">
+                      <option value="AUTO" selected data-i18n="crAlgoAuto">Auto (detectar)</option>
+                      <option value="AES-256-GCM">AES-256-GCM</option>
+                      <option value="AES-128-GCM">AES-128-GCM</option>
+                      <option value="AES-256-CBC">AES-256-CBC</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="dk-actions">
+                  <button type="button" id="cr-dec-btn" class="btn btn-primary" data-i18n="crDecBtn">Descriptografar</button>
+                  <button type="button" id="cr-dec-copy" class="btn btn-secondary" data-i18n="dkCopy">Copiar</button>
+                </div>
+
+                <div class="form-field">
+                  <label for="cr-dec-out" data-i18n="crPlainOutLabel">Texto descriptografado</label>
+                  <textarea id="cr-dec-out" rows="4" readonly spellcheck="false"></textarea>
+                </div>
+
+                <p id="cr-dec-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 07: UNIVERSAL DATA & MARKUP CONVERTER -->
+        <section id="converter" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">07 // ~/tools/convert</span>
+            <h2 data-i18n="cvTitle">Conversor Universal (JSON · YAML · TOML · XML · MD/HTML)</h2>
+            <p class="section-desc" data-i18n="cvSubtitle">
+              Converta livremente entre JSON, YAML, TOML e XML (todas as combinações) ou entre Markdown e HTML.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="segmented-control tool-mode-seg" role="group" aria-label="Tipo de conversão" data-i18n-aria-label="cvTabsAria">
+                <button type="button" class="seg-btn" data-cv-tab="data" aria-pressed="true">JSON / YAML / TOML / XML</button>
+                <button type="button" class="seg-btn" data-cv-tab="markup" aria-pressed="false">Markdown ↔ HTML</button>
+              </div>
+              <span class="tool-badge" id="cv-badge">12+ FORMATOS</span>
+            </div>
+
+            <div class="tool-body">
+              <!-- Structured Data Converter (JSON / YAML / TOML / XML) -->
+              <div id="cv-pane-data" class="hash-pane">
+                <div class="conv-controls-bar">
+                  <div class="inline-select-field">
+                    <label for="cv-from" data-i18n="cvFromLabel">De (Entrada)</label>
+                    <select id="cv-from" class="tool-select">
+                      <option value="json" selected>JSON</option>
+                      <option value="yaml">YAML</option>
+                      <option value="toml">TOML</option>
+                      <option value="xml">XML</option>
+                    </select>
+                  </div>
+
+                  <button type="button" id="cv-swap" class="btn btn-secondary conv-swap-btn" aria-label="Inverter formatos" data-i18n-aria-label="cvSwapAria">⇄</button>
+
+                  <div class="inline-select-field">
+                    <label for="cv-to" data-i18n="cvToLabel">Para (Saída)</label>
+                    <select id="cv-to" class="tool-select">
+                      <option value="json">JSON</option>
+                      <option value="yaml" selected>YAML</option>
+                      <option value="toml">TOML</option>
+                      <option value="xml">XML</option>
+                    </select>
+                  </div>
+
+                  <button type="button" id="cv-sample" class="btn btn-ghost" data-i18n="cvSample">Exemplo</button>
+                </div>
+
+                <div class="dk-split">
+                  <div class="form-field">
+                    <label for="cv-data-in" id="cv-in-label">JSON</label>
+                    <textarea id="cv-data-in" rows="10" spellcheck="false"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="cv-data-out" id="cv-out-label">YAML</label>
+                    <textarea id="cv-data-out" rows="10" readonly spellcheck="false"></textarea>
+                  </div>
+                </div>
+
+                <div class="dk-actions">
+                  <button type="button" id="cv-convert-btn" class="btn btn-primary" data-i18n="cvConvertBtn">Converter →</button>
+                  <button type="button" id="cv-copy-btn" class="btn btn-secondary" data-i18n="dkCopy">Copiar</button>
+                  <button type="button" id="cv-clear-btn" class="btn btn-ghost" data-i18n="dkClear">Limpar</button>
+                </div>
+
+                <p id="cv-data-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+
+              <!-- Markdown <-> HTML Converter -->
+              <div id="cv-pane-markup" class="hash-pane" hidden>
+                <div class="conv-markup-bar">
+                  <div class="segmented-control tool-mode-seg" role="group" aria-label="Direção Markdown HTML" data-i18n-aria-label="cvMdDirAria">
+                    <button type="button" class="seg-btn" data-md-dir="md2html" aria-pressed="true">Markdown → HTML</button>
+                    <button type="button" class="seg-btn" data-md-dir="html2md" aria-pressed="false">HTML → Markdown</button>
+                  </div>
+                  <button type="button" id="cv-md-sample" class="btn btn-ghost" data-i18n="cvSample">Exemplo</button>
+                </div>
+
+                <div class="dk-split">
+                  <div class="form-field">
+                    <label for="cv-md-in" id="cv-md-in-label">Markdown</label>
+                    <textarea id="cv-md-in" rows="10" spellcheck="false"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="cv-md-out" id="cv-md-out-label">HTML</label>
+                    <textarea id="cv-md-out" rows="10" readonly spellcheck="false"></textarea>
+                  </div>
+                </div>
+
+                <div class="dk-actions">
+                  <button type="button" id="cv-md-copy" class="btn btn-primary" data-i18n="dkCopy">Copiar</button>
+                  <button type="button" id="cv-md-clear" class="btn btn-ghost" data-i18n="dkClear">Limpar</button>
+                </div>
+
+                <div id="cv-md-preview-wrap" class="md-preview-wrap">
+                  <span class="gh-sub-label" data-i18n="cvPreviewLabel">PRÉVIA RENDERIZADA</span>
+                  <div id="cv-md-preview" class="md-preview-box"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 08: DATE-TIME CONVERTER -->
+        <section id="datetime" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">08 // ~/tools/datetime</span>
+            <h2 data-i18n="dtTitle">Conversor de Data &amp; Hora</h2>
+            <p class="section-desc" data-i18n="dtSubtitle">
+              Converta datas e timestamps entre ISO 8601, SQL (ISO 9075), RFC 3339, UTC, Unix, milissegundos, Mongo ObjectID e Excel.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="dt-input-row">
+                <div class="form-field">
+                  <label for="dt-input" data-i18n="dtInputLabel">Data, timestamp ou ObjectID (vazio = relógio ao vivo)</label>
+                  <input type="text" id="dt-input" spellcheck="false" autocomplete="off" placeholder="Ex.: 2026-12-13T10:45:00-04:00 ou 1797173028" data-i18n-placeholder="dtInputPlaceholder">
+                </div>
+                <div class="inline-select-field">
+                  <label for="dt-format" data-i18n="dtFormatLabel">Formato de entrada</label>
+                  <select id="dt-format" class="tool-select">
+                    <option value="auto" selected data-i18n="dtFmtAuto">Auto (detectar)</option>
+                    <option value="iso">ISO / String</option>
+                    <option value="unix">Unix (s)</option>
+                    <option value="ms">Timestamp (ms)</option>
+                    <option value="mongo">Mongo ObjectID</option>
+                    <option value="excel">Excel Serial</option>
+                  </select>
+                </div>
+                <button type="button" id="dt-now" class="btn btn-primary" data-i18n="dtNowBtn">Agora</button>
+              </div>
+
+              <p id="dt-error" class="form-status" data-state="error" hidden></p>
+
+              <div class="hash-results dt-results">
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">Local</span><input type="text" id="dt-out-local" class="hash-val" readonly aria-label="Local date string"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-local" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">ISO 8601</span><input type="text" id="dt-out-iso" class="hash-val" readonly aria-label="ISO 8601"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-iso" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">ISO 9075</span><input type="text" id="dt-out-sql" class="hash-val" readonly aria-label="ISO 9075 SQL"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-sql" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">RFC 3339</span><input type="text" id="dt-out-rfc3339" class="hash-val" readonly aria-label="RFC 3339"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-rfc3339" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">UTC / RFC 7231</span><input type="text" id="dt-out-utc" class="hash-val" readonly aria-label="UTC format"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-utc" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">Unix (s)</span><input type="text" id="dt-out-unix" class="hash-val" readonly aria-label="Unix timestamp"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-unix" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">Timestamp (ms)</span><input type="text" id="dt-out-ms" class="hash-val" readonly aria-label="Millisecond timestamp"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-ms" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">Mongo ObjectID</span><input type="text" id="dt-out-mongo" class="hash-val" readonly aria-label="Mongo ObjectID"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-mongo" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">Excel Serial</span><input type="text" id="dt-out-excel" class="hash-val" readonly aria-label="Excel date/time"><button type="button" class="hash-copy-btn" data-copy-target="dt-out-excel" data-i18n="pgCopy">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOL 09: COLOR CONVERTER -->
+        <section id="color" class="page-section contact-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">09 // ~/tools/color</span>
+            <h2 data-i18n="clTitle">Conversor de Cores</h2>
+            <p class="section-desc" data-i18n="clSubtitle">
+              Converta cores em tempo real entre HEX, RGB, HSL, HWB, OKLCH, CMYK e nome CSS mais próximo, com contraste WCAG.
+            </p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="color-picker-banner">
+                <div class="color-picker-anchor" id="cl-picker-wrap">
+                  <button
+                    type="button"
+                    class="color-swatch-bar"
+                    id="cl-swatch-bar"
+                    aria-expanded="false"
+                    aria-controls="cl-dropdown"
+                  >
+                    <span class="color-swatch-fill" id="cl-swatch-fill" aria-hidden="true"></span>
+                    <span class="color-swatch-label" id="cl-swatch-hex">#9ece6a</span>
+                  </button>
+
+                  <div id="cl-dropdown" class="cp-dropdown" role="dialog" aria-label="Seletor de cor HSV" hidden>
+                    <div class="cp-sv-area" id="cl-sv-area" tabindex="0" role="slider" aria-label="Saturação e brilho">
+                      <span class="cp-sv-thumb" id="cl-sv-thumb" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="cp-slider-bar cp-hue-bar" id="cl-hue-bar" tabindex="0" role="slider" aria-label="Matiz (Hue)" aria-valuemin="0" aria-valuemax="360">
+                      <span class="cp-slider-thumb" id="cl-hue-thumb" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="cp-slider-bar cp-alpha-bar" id="cl-alpha-bar" tabindex="0" role="slider" aria-label="Opacidade (Alpha)" aria-valuemin="0" aria-valuemax="100">
+                      <span class="cp-alpha-grad" id="cl-alpha-grad" aria-hidden="true"></span>
+                      <span class="cp-slider-thumb" id="cl-alpha-thumb" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="cp-hexa-row">
+                      <label for="cl-hexa" class="cp-hexa-label">HEXA</label>
+                      <input type="text" id="cl-hexa" class="cp-hexa-input" spellcheck="false" autocomplete="off" value="#9ECE6AFF">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="color-contrast-badges" id="cl-contrast-badges">
+                  <span class="tool-badge" id="cl-contrast-white">vs #fff: —</span>
+                  <span class="tool-badge" id="cl-contrast-black">vs #000: —</span>
+                </div>
+              </div>
+
+              <div class="hash-results">
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">HEX</span><input type="text" id="cl-hex" class="hash-val" spellcheck="false" aria-label="HEX"><button type="button" class="hash-copy-btn" data-copy-target="cl-hex" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">RGB</span><input type="text" id="cl-rgb" class="hash-val" spellcheck="false" aria-label="RGB"><button type="button" class="hash-copy-btn" data-copy-target="cl-rgb" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">HSL</span><input type="text" id="cl-hsl" class="hash-val" spellcheck="false" aria-label="HSL"><button type="button" class="hash-copy-btn" data-copy-target="cl-hsl" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">HWB</span><input type="text" id="cl-hwb" class="hash-val" spellcheck="false" aria-label="HWB"><button type="button" class="hash-copy-btn" data-copy-target="cl-hwb" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">OKLCH</span><input type="text" id="cl-oklch" class="hash-val" readonly spellcheck="false" aria-label="OKLCH"><button type="button" class="hash-copy-btn" data-copy-target="cl-oklch" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo">CMYK</span><input type="text" id="cl-cmyk" class="hash-val" readonly spellcheck="false" aria-label="CMYK"><button type="button" class="hash-copy-btn" data-copy-target="cl-cmyk" data-i18n="pgCopy">Copiar</button></div>
+                <div class="hash-row dt-row"><span class="hash-algo dt-algo" data-i18n="clNameAlgo">Nome CSS</span><input type="text" id="cl-name" class="hash-val" spellcheck="false" aria-label="CSS Color Name"><button type="button" class="hash-copy-btn" data-copy-target="cl-name" data-i18n="pgCopy">Copiar</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy">
+            <span class="mono-muted">&gt;_</span>
+            <span data-i18n="footerCopy">Paulo Henrique Gonçalves Rezende · Campo Grande, MS</span>
+          </p>
+          <div class="footer-meta">
+            <a href="./index.html" class="back-top-link" data-i18n="backPortfolioFull">← Voltar ao Portfólio</a>
+            <a href="#tools-top" class="back-top-link" data-i18n="backToTop">↑ Topo</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Command Palette Dialog -->
+  <dialog id="command-palette" class="cmd-dialog" aria-labelledby="cmd-title">
+    <div class="cmd-surface">
+      <div class="cmd-header">
+        <label for="cmd-input" id="cmd-title" class="visually-hidden" data-i18n="cmdDialogTitle">Paleta de comandos</label>
+        <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+        <input
+          type="search"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Ir para ferramenta, portfólio ou trocar tema..."
+          data-i18n-placeholder="cmdPlaceholder"
+          autocomplete="off"
+          autofocus
+        >
+        <form method="dialog">
+          <button type="submit" class="cmd-close-btn" aria-label="Fechar paleta de comandos" data-i18n-aria-label="closeCmdAria">ESC</button>
+        </form>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="list"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdHintNav">navegar</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="cmdHintRun">executar</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="cmdHintClose">fechar</span></span>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./tools.js"></script>
+</body>
+</html>
