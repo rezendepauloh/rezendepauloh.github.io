@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="tokyo-night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var lightThemes = { 'flexoki-light': true };
+      var validThemes = {
+        'tokyo-night': true,
+        'hackerman': true,
+        'catppuccin': true,
+        'everforest': true,
+        'kanagawa': true,
+        'flexoki-light': true
+      };
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var urlLang = params.get('lang');
+        var savedLang = urlLang === 'en' || urlLang === 'pt'
+          ? urlLang
+          : localStorage.getItem('phr-lang');
+        if (savedLang === 'en') {
+          document.documentElement.lang = 'en';
+          document.documentElement.dataset.lang = 'en';
+        } else {
+          document.documentElement.lang = 'pt-BR';
+          document.documentElement.dataset.lang = 'pt';
+        }
+
+        var savedTheme = localStorage.getItem('phr-theme');
+        if (savedTheme && validThemes[savedTheme]) {
+          document.documentElement.dataset.theme = savedTheme;
+          var scheme = lightThemes[savedTheme] ? 'light' : 'dark';
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) meta.content = scheme;
+        } else {
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var initialTheme = prefersLight ? 'flexoki-light' : 'tokyo-night';
+          document.documentElement.dataset.theme = initialTheme;
+        }
+      } catch (e) {
+        document.documentElement.dataset.theme = 'tokyo-night';
+      }
+    })();
+  </script>
+
+  <title>Paulo Henrique Rezende — Engenheiro de Software | Automação &amp; Full-Stack</title>
+  <meta name="description" content="Portfólio de Paulo Henrique Gonçalves Rezende — Engenheiro de Software, Especialista em Infraestrutura e Mestre em Computação Aplicada (UFMS). Automação corporativa, Full-Stack, Desktop Nativo e ML.">
+  <meta name="author" content="Paulo Henrique Gonçalves Rezende">
+  <meta name="theme-color" content="#1a1b26">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://rezendepauloh.github.io/">
+  <meta property="og:title" content="Paulo Henrique Rezende — Software Engineer | Automation &amp; Full-Stack">
+  <meta property="og:description" content="+13 anos transformando processos operacionais em sistemas rápidos, confiáveis e elegantes. Python, TypeScript, C#/.NET 8, Rust, Docker e IA.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+
+  <link rel="canonical" href="https://rezendepauloh.github.io/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden" data-i18n="skipToContent">Pular para o conteúdo principal</a>
+
+  <!-- Centralized screen-reader live region -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Mobile top bar (shown below desktop breakpoint) -->
+  <header class="mobile-header">
+    <div class="mobile-header-inner">
+      <button
+        type="button"
+        id="drawer-open"
+        class="icon-btn"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+        data-i18n-aria-label="openMenuLabel"
+      >
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+          <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+        </svg>
+      </button>
+
+      <a href="#home" class="mobile-brand">
+        <span class="pixel-led" aria-hidden="true"></span>
+        <span class="mono-brand">rezendepauloh</span>
+      </a>
+
+      <div class="mobile-actions">
+        <button
+          type="button"
+          class="chip-btn lang-quick-toggle"
+          aria-label="Alternar idioma para inglês"
+          data-i18n-aria-label="toggleLangAria"
+        >
+          <span class="lang-quick-text">EN</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn open-cmd-btn"
+          aria-label="Abrir paleta de comandos (Ctrl+K)"
+          data-i18n-aria-label="openCmdAria"
+        >
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+            <rect x="3" y="2" width="6" height="2" fill="currentColor"/>
+            <rect x="2" y="4" width="2" height="4" fill="currentColor"/>
+            <rect x="9" y="4" width="2" height="4" fill="currentColor"/>
+            <rect x="3" y="8" width="6" height="2" fill="currentColor"/>
+            <rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+            <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+            <rect x="13" y="13" width="2" height="2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (Native modal <dialog> with scroll-snap swipe) -->
+  <dialog id="mobile-drawer" class="drawer" aria-label="Menu de navegação" data-i18n-aria-label="navDrawerLabel">
+    <div class="drawer-scroller">
+      <div class="drawer-sheet">
+        <div class="drawer-header">
+          <div class="drawer-identity">
+            <span class="pixel-badge" aria-hidden="true">&gt;_</span>
+            <span class="mono-brand">rezendepauloh</span>
+          </div>
+          <button
+            type="button"
+            id="drawer-close"
+            class="icon-btn"
+            aria-label="Fechar menu"
+            data-i18n-aria-label="closeMenuLabel"
+            autofocus
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="3" y="3" width="2" height="2" fill="currentColor"/>
+              <rect x="5" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="7" y="7" width="2" height="2" fill="currentColor"/>
+              <rect x="9" y="9" width="2" height="2" fill="currentColor"/>
+              <rect x="11" y="11" width="2" height="2" fill="currentColor"/>
+              <rect x="11" y="3" width="2" height="2" fill="currentColor"/>
+              <rect x="9" y="5" width="2" height="2" fill="currentColor"/>
+              <rect x="5" y="9" width="2" height="2" fill="currentColor"/>
+              <rect x="3" y="11" width="2" height="2" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav drawer-nav" aria-label="Navegação mobile" data-i18n-aria-label="mobileNavLabel">
+          <p class="nav-group-label" data-i18n="navIndexLabel">ÍNDICE // WORKSPACE</p>
+          <ul role="list" class="nav-list">
+            <li><a href="#home" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="navHome">Início</span><span class="nav-path">~/home</span></a></li>
+            <li><a href="#about" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="navAbout">Sobre Mim</span><span class="nav-path">~/sobre</span></a></li>
+            <li><a href="#services" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="navServices">Especialidades</span><span class="nav-path">~/servicos</span></a></li>
+            <li><a href="#projects" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navProjects">Projetos</span><span class="nav-path">~/projetos</span></a></li>
+            <li><a href="#stack" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navStack">Stack Técnica</span><span class="nav-path">~/stack</span></a></li>
+            <li><a href="#experience" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navExperience">Trajetória</span><span class="nav-path">~/carreira</span></a></li>
+            <li><a href="#contact" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
+          </ul>
+        </nav>
+
+        <div class="sidebar-controls">
+          <div class="control-block">
+            <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+            <div class="segmented-control" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="selectLangAria">
+              <button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+              <button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button>
+            </div>
+          </div>
+
+          <div class="control-block">
+            <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+            <div class="theme-grid" role="group" aria-label="Selecionar tema de cores" data-i18n-aria-label="selectThemeAria">
+              <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true">
+                <span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span>
+                <span class="swatch-name">Tokyo</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span>
+                <span class="swatch-name">Hacker</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span>
+                <span class="swatch-name">Mocha</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span>
+                <span class="swatch-name">Forest</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span>
+                <span class="swatch-name">Kana</span>
+              </button>
+              <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false">
+                <span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span>
+                <span class="swatch-name">Light</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="app-shell">
+    <!-- Persistent Desktop Left Sidebar -->
+    <aside class="sidebar" aria-label="Painel lateral e navegação" data-i18n-aria-label="sidebarAria">
+      <div class="sidebar-top">
+        <a href="#home" class="brand-card">
+          <div class="pixel-avatar" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="36" height="36" shape-rendering="crispEdges">
+              <rect width="24" height="24" fill="var(--field-bg)"/>
+              <rect x="2" y="2" width="20" height="20" fill="none" stroke="var(--border-strong)" stroke-width="2"/>
+              <rect x="5" y="6" width="2" height="2" fill="var(--brand)"/>
+              <rect x="7" y="8" width="2" height="2" fill="var(--brand)"/>
+              <rect x="9" y="10" width="2" height="2" fill="var(--brand)"/>
+              <rect x="7" y="12" width="2" height="2" fill="var(--brand)"/>
+              <rect x="5" y="14" width="2" height="2" fill="var(--brand)"/>
+              <rect x="12" y="14" width="7" height="2" fill="var(--text)"/>
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <span class="brand-handle">rezendepauloh</span>
+            <span class="brand-sub" data-i18n="sidebarRole">Eng. de Software • M.Sc.</span>
+          </div>
+        </a>
+
+        <div class="status-strip">
+          <span class="pixel-led" aria-hidden="true"></span>
+          <span class="status-text" data-i18n="availabilityShort">DISPONÍVEL P/ PROJETOS</span>
+        </div>
+
+        <button type="button" class="cmd-trigger open-cmd-btn">
+          <span class="cmd-trigger-left">
+            <span aria-hidden="true">&gt;_</span>
+            <span data-i18n="cmdTriggerText">Menu rápido...</span>
+          </span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav desktop-nav" aria-label="Navegação principal" data-i18n-aria-label="primaryNavLabel">
+        <p class="nav-group-label" data-i18n="navIndexLabel">ÍNDICE // WORKSPACE</p>
+        <ul role="list" class="nav-list">
+          <li><a href="#home" class="nav-link"><span class="nav-idx">01</span><span class="nav-text" data-i18n="navHome">Início</span><span class="nav-path">~/home</span></a></li>
+          <li><a href="#about" class="nav-link"><span class="nav-idx">02</span><span class="nav-text" data-i18n="navAbout">Sobre Mim</span><span class="nav-path">~/sobre</span></a></li>
+          <li><a href="#services" class="nav-link"><span class="nav-idx">03</span><span class="nav-text" data-i18n="navServices">Especialidades</span><span class="nav-path">~/servicos</span></a></li>
+          <li><a href="#projects" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navProjects">Projetos</span><span class="nav-path">~/projetos</span></a></li>
+          <li><a href="#stack" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navStack">Stack Técnica</span><span class="nav-path">~/stack</span></a></li>
+          <li><a href="#experience" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navExperience">Trajetória</span><span class="nav-path">~/carreira</span></a></li>
+          <li><a href="#contact" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="sidebar-controls">
+        <div class="control-block">
+          <span class="control-label" data-i18n="langLabel">IDIOMA // LANG</span>
+          <div class="segmented-control" role="group" aria-label="Selecionar idioma" data-i18n-aria-label="selectLangAria">
+            <button type="button" class="seg-btn" data-set-lang="pt" aria-pressed="true">PT-BR</button>
+            <button type="button" class="seg-btn" data-set-lang="en" aria-pressed="false">EN-US</button>
+          </div>
+        </div>
+
+        <div class="control-block">
+          <span class="control-label" data-i18n="themeLabel">TEMA // OMARCHY</span>
+          <div class="theme-grid" role="group" aria-label="Selecionar tema de cores" data-i18n-aria-label="selectThemeAria">
+            <button type="button" class="theme-swatch" data-set-theme="tokyo-night" aria-pressed="true">
+              <span class="swatch-dot" style="--sw-bg:#1a1b26;--sw-fg:#9ece6a" aria-hidden="true"></span>
+              <span class="swatch-name">Tokyo</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="hackerman" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#0b0c16;--sw-fg:#82fb9c" aria-hidden="true"></span>
+              <span class="swatch-name">Hacker</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="catppuccin" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#1e1e2e;--sw-fg:#89b4fa" aria-hidden="true"></span>
+              <span class="swatch-name">Mocha</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="everforest" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#2d353b;--sw-fg:#7fbbb3" aria-hidden="true"></span>
+              <span class="swatch-name">Forest</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="kanagawa" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#1f1f28;--sw-fg:#dca561" aria-hidden="true"></span>
+              <span class="swatch-name">Kana</span>
+            </button>
+            <button type="button" class="theme-swatch" data-set-theme="flexoki-light" aria-pressed="false">
+              <span class="swatch-dot" style="--sw-bg:#fffcf0;--sw-fg:#205ea6" aria-hidden="true"></span>
+              <span class="swatch-name">Light</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/rezendepauloh" target="_blank" rel="noopener noreferrer" class="mini-link">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/rezendepaulo/" target="_blank" rel="noopener noreferrer" class="mini-link">LinkedIn ↗</a>
+          <a href="https://x.com/dash_01" target="_blank" rel="noopener noreferrer" class="mini-link">X ↗</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <!-- Waybar-inspired top status bar (Desktop) -->
+      <div class="waybar" aria-hidden="true">
+        <div class="waybar-left">
+          <span class="waybar-pill waybar-pill-brand">WS 01</span>
+          <span class="waybar-sep">//</span>
+          <span class="waybar-path" id="waybar-cwd">paulo@rezendepauloh:~/home</span>
+        </div>
+        <div class="waybar-right">
+          <span class="waybar-item">CAMPO GRANDE, MS (BR)</span>
+          <span class="waybar-sep">|</span>
+          <span class="waybar-item" id="waybar-theme-label">THEME: TOKYO-NIGHT</span>
+          <span class="waybar-sep">|</span>
+          <span class="waybar-item" id="waybar-clock">20:00</span>
+        </div>
+      </div>
+
+      <main class="content">
+        <!-- SECTION 01: HERO -->
+        <section id="home" class="hero-section" tabindex="-1">
+          <canvas id="pixel-field" class="pixel-field" aria-hidden="true"></canvas>
+          <div class="hero-inner">
+            <div class="hero-kicker">
+              <span class="pixel-tag" data-i18n="heroBadge">8-BIT // TERMINAL EDITION</span>
+              <span class="hero-loc" data-i18n="heroLocation">Campo Grande, MS · Brasil</span>
+            </div>
+
+            <h1 id="main-heading" class="hero-title" tabindex="-1">
+              Paulo Henrique<br>
+              <span class="accent-text">Gonçalves Rezende</span>
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="heroSubtitle">
+              Engenheiro de Software, Especialista em Infraestrutura e Mestre em Computação Aplicada (UFMS). Transformo processos manuais e gargalos operacionais em sistemas rápidos, confiáveis e fáceis de usar.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#projects" class="btn btn-primary" data-i18n="ctaProjects">Ver Projetos →</a>
+              <a href="#contact" class="btn btn-secondary" data-i18n="ctaContact">Entrar em Contato</a>
+              <button type="button" class="btn btn-ghost copy-email-btn" data-email="rezendepauloh@gmail.com">
+                <span aria-hidden="true">$</span>
+                <span data-i18n="ctaCopyEmail">Copiar E-mail</span>
+              </button>
+            </div>
+
+            <!-- Fastfetch / Terminal System Card -->
+            <div class="terminal-window" role="region" aria-label="Resumo técnico em formato de terminal" data-i18n-aria-label="terminalCardAria">
+              <div class="terminal-bar">
+                <div class="terminal-dots" aria-hidden="true">
+                  <span class="t-sq t-sq-1"></span>
+                  <span class="t-sq t-sq-2"></span>
+                  <span class="t-sq t-sq-3"></span>
+                </div>
+                <span class="terminal-title">fastfetch — paulo@rezendepauloh</span>
+                <span class="terminal-mode">TTY1</span>
+              </div>
+              <div class="terminal-body">
+                <pre class="ascii-art" aria-hidden="true">
+ ██████╗ ██╗  ██╗██████╗
+ ██╔══██╗██║  ██║██╔══██╗
+ ██████╔╝███████║██████╔╝
+ ██╔═══╝ ██╔══██║██╔══██╗
+ ██║     ██║  ██║██║  ██║
+ ╚═╝     ╚═╝  ╚═╝╚═╝  ╚═╝
+                </pre>
+                <dl class="fetch-specs">
+                  <div class="fetch-row">
+                    <dt data-i18n="specRoleKey">CARGO</dt>
+                    <dd data-i18n="specRoleVal">Engenheiro de Software &amp; Especialista em Automação</dd>
+                  </div>
+                  <div class="fetch-row">
+                    <dt data-i18n="specExpKey">EXPERIÊNCIA</dt>
+                    <dd data-i18n="specExpVal">+13 anos em TI, infraestrutura crítica e sistemas em produção</dd>
+                  </div>
+                  <div class="fetch-row">
+                    <dt data-i18n="specDegreeKey">FORMAÇÃO</dt>
+                    <dd data-i18n="specDegreeVal">Mestre em Computação Aplicada (UFMS) · Pós Redes (ESAB)</dd>
+                  </div>
+                  <div class="fetch-row">
+                    <dt data-i18n="specStackKey">STACK CORE</dt>
+                    <dd>Python · TypeScript · C# (.NET 8) · Rust · Docker · PostgreSQL</dd>
+                  </div>
+                  <div class="fetch-row">
+                    <dt data-i18n="specEnvKey">AMBIENTES</dt>
+                    <dd>Linux (Pop!_OS COSMIC / Wayland) · Windows 11 · Azure (AZ-900)</dd>
+                  </div>
+                  <div class="fetch-row">
+                    <dt data-i18n="specStatusKey">STATUS</dt>
+                    <dd class="status-online" data-i18n="specStatusVal">● Aberto a projetos sob medida e consultoria técnica</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <!-- Key metrics strip -->
+            <div class="metrics-strip">
+              <div class="metric-cell">
+                <span class="metric-value">13+</span>
+                <span class="metric-label" data-i18n="metricYears">Anos em TI &amp; Engenharia</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-value">M.Sc.</span>
+                <span class="metric-label" data-i18n="metricMaster">Computação Aplicada (UFMS)</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-value">4</span>
+                <span class="metric-label" data-i18n="metricOrgs">Instituições Críticas (MPMS, UFMS, TJMS, Enersul)</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-value">Win + Tux</span>
+                <span class="metric-label" data-i18n="metricCross">Desktop Nativo, Web &amp; Infra</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 02: ABOUT -->
+        <section id="about" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">02 // ~/sobre</span>
+            <h2 data-i18n="aboutTitle">Sobre Mim</h2>
+          </div>
+
+          <div class="about-grid">
+            <div class="about-prose">
+              <p class="lead-paragraph" data-i18n="aboutLead">
+                Sou <strong>Paulo Henrique Gonçalves Rezende</strong>, engenheiro de software, especialista em infraestrutura e <strong>Mestre em Computação Aplicada pela UFMS</strong>, com mais de 13 anos conectando a base sólida de redes e operações à engenharia de software moderna.
+              </p>
+              <p data-i18n="aboutBody">
+                Meu trabalho nasce no mundo real: identificar gargalos repetitivos, fluxos manuais lentos e integrações frágeis — e substituí-los por ferramentas rápidas, observáveis e agradáveis de operar, tanto em ambientes Linux quanto Windows corporativo.
+              </p>
+            </div>
+
+            <div class="about-highlights">
+              <ul role="list" class="highlight-list">
+                <li class="highlight-card">
+                  <span class="hl-tag" data-i18n="hl1Tag">01 // SETOR PÚBLICO &amp; DATA CENTER</span>
+                  <p data-i18n="hl1">Trajetória consolidada em ambientes críticos: atuação no <strong>MPMS</strong>, <strong>UFMS</strong>, <strong>CGI/Enersul</strong> (Data Center) e <strong>TJMS</strong>.</p>
+                </li>
+                <li class="highlight-card">
+                  <span class="hl-tag" data-i18n="hl2Tag">02 // PESQUISA &amp; MACHINE LEARNING</span>
+                  <p data-i18n="hl2">Mestrado em Computação Aplicada (UFMS) com pesquisa em IoT e ML na <strong>Embrapa Gado de Corte</strong>, artigo publicado na <em>Brazilian Journal of Development</em> e apresentação na 71ª SBPC.</p>
+                </li>
+                <li class="highlight-card">
+                  <span class="hl-tag" data-i18n="hl3Tag">03 // CERTIFICAÇÕES &amp; BASE SÓLIDA</span>
+                  <p data-i18n="hl3">Pós-graduação em Redes de Computadores (ESAB), <strong>Microsoft Azure Fundamentals (AZ-900)</strong> e <strong>ITIL Foundations</strong>.</p>
+                </li>
+                <li class="highlight-card">
+                  <span class="hl-tag" data-i18n="hl4Tag">04 // ENTREGAS EM PRODUÇÃO</span>
+                  <p data-i18n="hl4">Automação de provisionamento e Active Directory (PowerShell) no MPMS, mapeamento de fibra óptica da UFMS (<code>fibras.ufms.br</code>) e automação de relatórios de backup em Data Center.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 03: SERVICES / HOW I CAN HELP -->
+        <section id="services" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">03 // ~/servicos</span>
+            <h2 data-i18n="servicesTitle">Como Posso Ajudar Seu Projeto</h2>
+            <p class="section-desc" data-i18n="servicesSubtitle">
+              Engenharia pragmática ponta a ponta: da arquitetura ao deploy em produção.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="card-top-bar">
+                <span class="card-code">MOD_01</span>
+                <span class="card-pixel-icon" aria-hidden="true">⚡</span>
+              </div>
+              <h3 data-i18n="svc1Title">Automação Corporativa &amp; Produtividade</h3>
+              <p data-i18n="svc1Desc">Eliminação de tarefas repetitivas, classificação inteligente de chamados, integração de sistemas, bots de monitoramento (ex.: diários oficiais) e suítes de produtividade para Windows e Linux.</p>
+              <ul role="list" class="tag-list">
+                <li>Python</li>
+                <li>PowerShell</li>
+                <li>Espanso</li>
+                <li>Active Directory</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <div class="card-top-bar">
+                <span class="card-code">MOD_02</span>
+                <span class="card-pixel-icon" aria-hidden="true">⌘</span>
+              </div>
+              <h3 data-i18n="svc2Title">Aplicações Web &amp; Dashboards de Dados</h3>
+              <p data-i18n="svc2Desc">Desenvolvimento de sistemas web completos, painéis analíticos e plataformas financeiras/operacionais com Python (Streamlit, Django), TypeScript / React / Next.js e bancos relacionais.</p>
+              <ul role="list" class="tag-list">
+                <li>TypeScript</li>
+                <li>React / Next.js</li>
+                <li>Streamlit</li>
+                <li>Django</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <div class="card-top-bar">
+                <span class="card-code">MOD_03</span>
+                <span class="card-pixel-icon" aria-hidden="true">▣</span>
+              </div>
+              <h3 data-i18n="svc3Title">Software Desktop Nativo &amp; Multiplataforma</h3>
+              <p data-i18n="svc3Desc">Ferramentas corporativas modernas e responsivas construídas com C# / .NET 8 (WPF-UI Fluent Mica) para Windows 11 e Rust (libcosmic) para Linux.</p>
+              <ul role="list" class="tag-list">
+                <li>C# / .NET 8</li>
+                <li>WPF-UI</li>
+                <li>Rust</li>
+                <li>libcosmic</li>
+              </ul>
+            </article>
+
+            <article class="service-card">
+              <div class="card-top-bar">
+                <span class="card-code">MOD_04</span>
+                <span class="card-pixel-icon" aria-hidden="true">◈</span>
+              </div>
+              <h3 data-i18n="svc4Title">Machine Learning, NLP &amp; Infraestrutura</h3>
+              <p data-i18n="svc4Desc">Modelos preditivos com scikit-learn, automações com processamento de linguagem natural, containerização com Docker e provisionamento automatizado de workstations e servidores.</p>
+              <ul role="list" class="tag-list">
+                <li>scikit-learn</li>
+                <li>NLP</li>
+                <li>Docker</li>
+                <li>Azure / Linux</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION 04: PROJECTS -->
+        <section id="projects" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">04 // ~/projetos</span>
+            <h2 data-i18n="projectsTitle">Projetos em Destaque</h2>
+            <p class="section-desc" data-i18n="projectsSubtitle">
+              Sistemas reais construídos para automação de TI, produtividade nativa, análise financeira e pesquisa aplicada.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filtrar projetos por categoria" data-i18n-aria-label="filterProjectsAria">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todos (7)</button>
+            <button type="button" class="filter-btn" data-filter="automation" aria-pressed="false" data-i18n="filterAutomation">Automação</button>
+            <button type="button" class="filter-btn" data-filter="web-data" aria-pressed="false" data-i18n="filterWebData">Web &amp; Dados</button>
+            <button type="button" class="filter-btn" data-filter="desktop-linux" aria-pressed="false" data-i18n="filterDesktop">Desktop &amp; Linux</button>
+            <button type="button" class="filter-btn" data-filter="ml" aria-pressed="false" data-i18n="filterML">ML &amp; Pesquisa</button>
+          </div>
+
+          <div id="projects-grid" class="projects-grid">
+            <!-- Rendered by app.js with full PT-BR / EN-US localization, with static fallback below for no-JS -->
+            <noscript>
+              <p>Ative o JavaScript para filtrar os projetos interativamente, ou acesse diretamente <a href="https://github.com/rezendepauloh">github.com/rezendepauloh</a>.</p>
+            </noscript>
+          </div>
+        </section>
+
+        <!-- SECTION 05: TECH STACK -->
+        <section id="stack" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">05 // ~/stack</span>
+            <h2 data-i18n="stackTitle">Stack Tecnológica</h2>
+            <p class="section-desc" data-i18n="stackSubtitle">
+              Ferramentas escolhidas pela confiabilidade, performance e facilidade de manutenção em produção.
+            </p>
+          </div>
+
+          <div class="stack-grid">
+            <div class="stack-panel">
+              <div class="panel-header">
+                <span class="panel-dot" aria-hidden="true">■</span>
+                <h3 data-i18n="stackLangsTitle">Linguagens</h3>
+              </div>
+              <ul role="list" class="skill-bars">
+                <li>
+                  <div class="skill-meta"><span>Python</span><span class="skill-level">CORE</span></div>
+                  <div class="pixel-bar" style="--pct:95%" aria-hidden="true"><span></span></div>
+                </li>
+                <li>
+                  <div class="skill-meta"><span>TypeScript / JavaScript</span><span class="skill-level">PROD</span></div>
+                  <div class="pixel-bar" style="--pct:88%" aria-hidden="true"><span></span></div>
+                </li>
+                <li>
+                  <div class="skill-meta"><span>C# (.NET 8)</span><span class="skill-level">PROD</span></div>
+                  <div class="pixel-bar" style="--pct:85%" aria-hidden="true"><span></span></div>
+                </li>
+                <li>
+                  <div class="skill-meta"><span>PowerShell / Bash</span><span class="skill-level">CORE</span></div>
+                  <div class="pixel-bar" style="--pct:92%" aria-hidden="true"><span></span></div>
+                </li>
+                <li>
+                  <div class="skill-meta"><span>Rust</span><span class="skill-level">NATIVE</span></div>
+                  <div class="pixel-bar" style="--pct:76%" aria-hidden="true"><span></span></div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="stack-panel">
+              <div class="panel-header">
+                <span class="panel-dot" aria-hidden="true">■</span>
+                <h3 data-i18n="stackFrameworksTitle">Frameworks, Dados &amp; UI</h3>
+              </div>
+              <ul role="list" class="stack-matrix">
+                <li><span class="mtx-name">.NET 8 / WPF-UI</span><span class="mtx-note">Windows 11 Fluent</span></li>
+                <li><span class="mtx-name">Streamlit</span><span class="mtx-note">Data Apps &amp; Ops</span></li>
+                <li><span class="mtx-name">Django</span><span class="mtx-note">Web Backends</span></li>
+                <li><span class="mtx-name">React / Next.js</span><span class="mtx-note">Modern Web UI</span></li>
+                <li><span class="mtx-name">scikit-learn</span><span class="mtx-note">Predictive ML</span></li>
+                <li><span class="mtx-name">libcosmic / Espanso</span><span class="mtx-note">Linux &amp; Workflow</span></li>
+              </ul>
+            </div>
+
+            <div class="stack-panel">
+              <div class="panel-header">
+                <span class="panel-dot" aria-hidden="true">■</span>
+                <h3 data-i18n="stackInfraTitle">Dados, Cloud &amp; Infraestrutura</h3>
+              </div>
+              <ul role="list" class="stack-matrix">
+                <li><span class="mtx-name">PostgreSQL / SQLite</span><span class="mtx-note">Relational Data</span></li>
+                <li><span class="mtx-name">Docker</span><span class="mtx-note">Containers &amp; CI</span></li>
+                <li><span class="mtx-name">Microsoft Azure</span><span class="mtx-note">AZ-900 Certified</span></li>
+                <li><span class="mtx-name">Linux (Pop!_OS / Wayland)</span><span class="mtx-note">Workstation &amp; Server</span></li>
+                <li><span class="mtx-name">Windows 11 / Active Directory</span><span class="mtx-note">Enterprise Ops</span></li>
+                <li><span class="mtx-name">Git / GitHub</span><span class="mtx-note">Version Control</span></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 06: EXPERIENCE & EDUCATION -->
+        <section id="experience" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">06 // ~/carreira</span>
+            <h2 data-i18n="expTitle">Trajetória, Pesquisa &amp; Credenciais</h2>
+            <p class="section-desc" data-i18n="expSubtitle">
+              Combinação prática de ambientes públicos de alta criticidade, Data Center e pesquisa acadêmica aplicada.
+            </p>
+          </div>
+
+          <div class="timeline-grid">
+            <div class="timeline-col">
+              <h3 class="col-heading" data-i18n="expWorkHeading">Atuação &amp; Entregas</h3>
+              <ol class="timeline-list">
+                <li class="timeline-item">
+                  <span class="tl-badge">MPMS</span>
+                  <h4 data-i18n="tlMpmsTitle">Ministério Público de MS — Automação &amp; Engenharia de TI</h4>
+                  <p data-i18n="tlMpmsDesc">Desenvolvimento de plataformas internas (Sistema Bancada STI, Ambientes Hub, suítes Espanso com NLP), automação de Active Directory e provisionamento de estações em escala via PowerShell, Python e .NET 8.</p>
+                </li>
+                <li class="timeline-item">
+                  <span class="tl-badge">UFMS</span>
+                  <h4 data-i18n="tlUfmsTitle">Universidade Federal de MS — Infraestrutura &amp; Sistemas</h4>
+                  <p data-i18n="tlUfmsDesc">Atuação em infraestrutura crítica e desenvolvimento do mapeamento da rede de fibra óptica institucional (<code>fibras.ufms.br</code>), além de pesquisa aplicada em computação.</p>
+                </li>
+                <li class="timeline-item">
+                  <span class="tl-badge">DATA CENTER</span>
+                  <h4 data-i18n="tlCgiTitle">CGI / Enersul &amp; TJMS — Operações e Confiabilidade</h4>
+                  <p data-i18n="tlCgiDesc">Experiência em operação de Data Center e setor judiciário (TJMS), incluindo automação de relatórios de backup, rotinas de suporte especializado e continuidade de serviços.</p>
+                </li>
+              </ol>
+            </div>
+
+            <div class="timeline-col">
+              <h3 class="col-heading" data-i18n="expEduHeading">Formação &amp; Certificações</h3>
+              <ul role="list" class="credential-list">
+                <li class="credential-card">
+                  <span class="cred-type" data-i18n="credMasterType">MESTRADO</span>
+                  <h4 data-i18n="credMasterTitle">Mestre em Computação Aplicada — UFMS</h4>
+                  <p data-i18n="credMasterDesc">Pesquisa em IoT e Machine Learning aplicada na Embrapa Gado de Corte. Artigo publicado na <em>Brazilian Journal of Development</em> e trabalho apresentado na 71ª SBPC.</p>
+                </li>
+                <li class="credential-card">
+                  <span class="cred-type" data-i18n="credPostType">PÓS-GRADUAÇÃO</span>
+                  <h4 data-i18n="credPostTitle">Especialização em Redes de Computadores — ESAB</h4>
+                  <p data-i18n="credPostDesc">Arquitetura de redes, segurança operacional, conectividade corporativa e alta disponibilidade.</p>
+                </li>
+                <li class="credential-card">
+                  <span class="cred-type" data-i18n="credCertType">CERTIFICAÇÕES</span>
+                  <h4>Microsoft Azure Fundamentals (AZ-900) · ITIL Foundations</h4>
+                  <p data-i18n="credCertDesc">Governança de serviços de TI, boas práticas operacionais e fundamentos de arquitetura em nuvem.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 07: CONTACT -->
+        <section id="contact" class="page-section contact-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">07 // ~/contato</span>
+            <h2 data-i18n="contactTitle">Vamos Conversar?</h2>
+            <p class="section-desc" data-i18n="contactSubtitle">
+              Tem um processo que precisa ser automatizado, um sistema sob medida para tirar do papel ou busca um engenheiro versátil para o seu time?
+            </p>
+          </div>
+
+          <div class="contact-box">
+            <div class="contact-prompt-bar">
+              <span class="prompt-symbol" aria-hidden="true">$</span>
+              <code>connect --to rezendepauloh --mode consulting,projects</code>
+            </div>
+
+            <div class="contact-grid">
+              <a href="mailto:rezendepauloh@gmail.com" class="contact-card">
+                <span class="contact-kicker">EMAIL</span>
+                <span class="contact-val">rezendepauloh@gmail.com</span>
+                <span class="contact-hint" data-i18n="contactEmailHint">Enviar e-mail direto →</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/rezendepaulo/" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <span class="contact-kicker">LINKEDIN</span>
+                <span class="contact-val">in/rezendepaulo</span>
+                <span class="contact-hint" data-i18n="contactLinkedinHint">Conectar profissionalmente ↗</span>
+              </a>
+
+              <a href="https://github.com/rezendepauloh" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <span class="contact-kicker">GITHUB</span>
+                <span class="contact-val">@rezendepauloh</span>
+                <span class="contact-hint" data-i18n="contactGithubHint">Explorar repositórios ↗</span>
+              </a>
+
+              <a href="https://x.com/dash_01" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <span class="contact-kicker">X / TWITTER</span>
+                <span class="contact-val">@dash_01</span>
+                <span class="contact-hint" data-i18n="contactXHint">Acompanhar atualizações ↗</span>
+              </a>
+            </div>
+
+            <div class="contact-footer-bar">
+              <div class="availability-pill">
+                <span class="pixel-led" aria-hidden="true"></span>
+                <span data-i18n="contactAvailability">Disponível para projetos remotos, consultoria em automação e oportunidades estratégicas.</span>
+              </div>
+              <button type="button" class="btn btn-primary copy-email-btn" data-email="rezendepauloh@gmail.com">
+                <span data-i18n="copyEmailLong">Copiar rezendepauloh@gmail.com</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <p class="footer-copy">
+            <span class="mono-muted">&gt;_</span>
+            <span data-i18n="footerCopy">Paulo Henrique Gonçalves Rezende · Campo Grande, MS</span>
+          </p>
+          <div class="footer-meta">
+            <span class="mono-muted" data-i18n="footerStyle">Estética inspirada em Omarchy &amp; terminais 8-bit</span>
+            <a href="#home" class="back-top-link" data-i18n="backToTop">↑ Topo</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Command Palette Dialog (Omarchy Walker-style Launcher) -->
+  <dialog id="command-palette" class="cmd-dialog" aria-labelledby="cmd-title">
+    <div class="cmd-surface">
+      <div class="cmd-header">
+        <label for="cmd-input" id="cmd-title" class="visually-hidden" data-i18n="cmdDialogTitle">Paleta de comandos</label>
+        <span class="cmd-prompt" aria-hidden="true">&gt;</span>
+        <input
+          type="search"
+          id="cmd-input"
+          class="cmd-input"
+          placeholder="Ir para seção, trocar tema ou idioma..."
+          data-i18n-placeholder="cmdPlaceholder"
+          autocomplete="off"
+          autofocus
+        >
+        <form method="dialog">
+          <button type="submit" class="cmd-close-btn" aria-label="Fechar paleta de comandos" data-i18n-aria-label="closeCmdAria">ESC</button>
+        </form>
+      </div>
+      <ul id="cmd-results" class="cmd-results" role="list"></ul>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdHintNav">navegar</span></span>
+        <span><kbd>Enter</kbd> <span data-i18n="cmdHintRun">executar</span></span>
+        <span><kbd>Esc</kbd> <span data-i18n="cmdHintClose">fechar</span></span>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Visual toast notification -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
