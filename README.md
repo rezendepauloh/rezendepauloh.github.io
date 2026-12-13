@@ -16,13 +16,17 @@
   - Botão hambúrguer na barra superior (`.waybar`) + atalho **`Ctrl+B`** (`Cmd+B`) para recolher/expandir a sidebar.
   - Drawer mobile em `<dialog>` nativo com suporte a deslize (*scroll-snap*).
 - **Paleta de Comandos (`Ctrl+K`):** navegação rápida entre seções, troca de tema/idioma, alternância da sidebar, impressão de CV e cópia de e-mail.
-- **Hero com Canvas 8-bit & Terminal Interativo:** alternância entre o card `fastfetch` e um `shell` funcional (`help`, `whoami`, `projects`, `skills`, `papers`, `theme`, `lang`, `cv`, `contact`, `clear`).
-- **Projetos com Filtro, *Case Studies* e Estatísticas do GitHub:**
-  - Filtro por categoria (*Automação*, *Web & Dados*, *Desktop & Linux*, *ML & Pesquisa*).
+- **Hero com Canvas 8-bit & Terminal Interativo:** alternância entre o card `fastfetch` e um `shell` funcional e redimensionável verticalmente (`help`, `whoami`, `projects`, `skills`, `papers`, `theme`, `lang`, `cv`, `contact`, `clear` + chips de comandos rápidos).
+- **Projetos (8), *Case Studies* e Contribuições Open Source:**
+  - Filtro por categoria (*Automação*, *Web & Dados*, *Desktop & Linux*, *ML & Pesquisa*), incluindo projetos corporativos, `Pop!_OS Workstation Setup` e `UmbrelOS Scripts`.
   - Modais nativos (`<dialog>`) detalhando *Problema*, *Arquitetura* e *Impacto* de cada projeto.
-  - Consumo em cache (`sessionStorage`, TTL de 30 min) da API pública do GitHub para exibir estrelas, linguagem e última atualização.
+  - Bloco dedicado de **Contribuições Open Source** em Rust (ecossistema Artcraft / Storytold): **WordCraft** (*Issues & Pull Requests*) e **PdfCraft** (*Issues & QA*).
+- **GitHub Telemetria ao Vivo:**
+  - 6 indicadores em tempo real (contribuições nos últimos 12 meses, commits recentes, repositórios públicos, Pull Requests, Issues e total de estrelas).
+  - **Mapa de Contribuições 8-bit (Heatmap)** que acompanha dinamicamente as cores de todos os 6 temas Omarchy.
+  - **Feed de Atividade Pública Recente** (pushes, PRs, issues e novos repositórios), tudo em cache no `sessionStorage` (TTL de 30 min).
 - **Publicações & Notas Técnicas (`~/papers`):** destaque para o artigo publicado na *Brazilian Journal of Development*, apresentação na 71ª SBPC e notas de engenharia expansíveis (`<details>`).
-- **Currículo em PDF (`@media print`):** botão **CV / PDF** que formata o portfólio em layout limpo e de alto contraste pronto para impressão ou salvamento em PDF.
+- **Currículo Colorido em PDF (`@media print`):** botão **CV / PDF** que formata o portfólio em layout limpo para papel branco, preservando cores, barras 8-bit de skills, heatmap e links completos em linhas separadas.
 - **Formulário de Contato Direto:** integrado ao **Web3Forms** com validação acessível (`:user-invalid` + `aria-invalid`), proteção anti-spam (*honeypot*) e fallback automático para `mailto:`.
 - **SEO & Compartilhamento Social:** imagem Open Graph (`og-image.png`), Twitter Card (`summary_large_image`) e dados estruturados `Person` em `JSON-LD`.
 
