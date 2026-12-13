@@ -4958,3 +4958,111 @@ input[type="range"] {
   color: var(--text-muted);
   text-align: center;
 }
+
+/* Arcade Expansion: Breakout, 2048 Pixel, Memory Match */
+.breakout-wrap {
+  display: flex;
+  justify-content: center;
+}
+.breakout-canvas {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+  border: 2px solid var(--border-strong);
+  background: var(--field-bg);
+  touch-action: none;
+  cursor: crosshair;
+}
+.g2048-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  background: var(--field-bg);
+  border: 2px solid var(--border-strong);
+  touch-action: none;
+}
+.g2048-grid:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.g2048-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-pixel);
+  font-size: clamp(0.85rem, 2.8vw, 1.25rem);
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  user-select: none;
+  transition: transform 0.08s ease;
+}
+.g2048-tile[data-val="0"] {
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  color: transparent;
+}
+.g2048-tile[data-val="2"], .g2048-tile[data-val="4"] {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+.g2048-tile[data-val="8"], .g2048-tile[data-val="16"] {
+  background: color-mix(in srgb, var(--accent-2) 28%, var(--surface));
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+.g2048-tile[data-val="32"], .g2048-tile[data-val="64"] {
+  background: color-mix(in srgb, var(--brand) 30%, var(--surface));
+  border-color: var(--brand);
+  color: var(--text);
+}
+.g2048-tile[data-val="128"], .g2048-tile[data-val="256"], .g2048-tile[data-val="512"],
+.g2048-tile[data-val="1024"], .g2048-tile[data-val="2048"] {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--bg);
+}
+.mem-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.mem-card {
+  width: 100%;
+  min-height: 76px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid var(--border-strong);
+  background: var(--field-bg);
+  color: var(--text-muted);
+  font-family: var(--font-pixel);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.mem-card:hover:not(:disabled) {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+.mem-card.is-open {
+  background: var(--surface-alt);
+  border-color: var(--accent-2);
+  color: var(--text);
+}
+.mem-card.is-matched {
+  background: color-mix(in srgb, var(--brand) 22%, var(--surface));
+  border-color: var(--brand);
+  color: var(--text);
+  cursor: default;
+}

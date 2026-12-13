@@ -164,15 +164,27 @@
               <span data-i18n="arcTitlePrefix">Arcade</span> <span class="accent-text">~/arcade</span>
             </h1>
             <p class="hero-subtitle" data-i18n="arcSubtitle">
-              Uma pausa retrô em Canvas puro e JavaScript vanilla: clássico Snake 8-bit e teste de velocidade de digitação com código real em Python, Rust, C# e Bash.
+              Uma pausa retrô em Canvas puro e JavaScript vanilla: Snake 8-bit, Code Typing Test, Breakout 8-bit, 2048 Pixel e Memory Match — com recordes locais e favoritos.
             </p>
+            <div class="tools-toolbar">
+              <div class="tools-search-wrap">
+                <label for="arcade-search" class="visually-hidden" data-i18n="arcSearchLabel">Filtrar jogos</label>
+                <span class="tools-search-icon" aria-hidden="true">&gt;_</span>
+                <input type="search" id="arcade-search" class="tools-search-input" placeholder="Buscar jogo (ex.: snake, breakout, 2048, memory)..." data-i18n-placeholder="arcSearchPlaceholder" autocomplete="off">
+              </div>
+              <button type="button" id="arcade-fav-filter" class="filter-btn" aria-pressed="false">★ <span data-i18n="arcFavsOnly">Favoritos</span> (<span id="arcade-fav-count">0</span>)</button>
+            </div>
+            <p id="arcade-empty" class="mono-muted" hidden data-i18n="arcEmpty">Nenhum jogo encontrado com esse filtro.</p>
           </div>
         </section>
 
         <!-- GAME 01: SNAKE 8-BIT -->
-        <section id="snake" class="page-section" tabindex="-1">
+        <section id="snake" class="page-section arcade-game-section" data-game-id="snake" data-game-tags="snake cobrinha 8-bit canvas retro" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">01 // ~/arcade/snake</span>
+            <div class="tool-head-row">
+              <span class="section-index">01 // ~/arcade/snake</span>
+              <button type="button" class="tool-fav-btn" data-fav-game="snake" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
             <h2 data-i18n="snkTitle">Snake 8-bit</h2>
             <p class="section-desc" data-i18n="snkSubtitle">Use as setas / WASD no teclado ou o direcional abaixo no celular. A cor acompanha o tema Omarchy ativo.</p>
           </div>
@@ -210,9 +222,12 @@
         </section>
 
         <!-- GAME 02: CODE TYPING TEST -->
-        <section id="typing" class="page-section contact-section" tabindex="-1">
+        <section id="typing" class="page-section arcade-game-section" data-game-id="typing" data-game-tags="typing code wpm python rust csharp bash" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">02 // ~/arcade/code-typing</span>
+            <div class="tool-head-row">
+              <span class="section-index">02 // ~/arcade/code-typing</span>
+              <button type="button" class="tool-fav-btn" data-fav-game="typing" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
             <h2 data-i18n="typTitle">Code Typing Test (WPM)</h2>
             <p class="section-desc" data-i18n="typSubtitle">Meça sua velocidade (WPM) e precisão digitando snippets reais de Python, Rust, C# e Bash.</p>
           </div>
@@ -242,6 +257,104 @@
                 <textarea id="typ-input" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Comece a digitar o código acima..." data-i18n-placeholder="typPlaceholder"></textarea>
               </div>
               <p id="typ-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME 03: BREAKOUT 8-BIT -->
+        <section id="breakout" class="page-section arcade-game-section" data-game-id="breakout" data-game-tags="breakout arkanoid tijolos brick canvas retro" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">03 // ~/arcade/breakout</span>
+              <button type="button" class="tool-fav-btn" data-fav-game="breakout" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="brkTitle">Breakout 8-bit</h2>
+            <p class="section-desc" data-i18n="brkSubtitle">Quebre todos os blocos neon! Mova a barra com o mouse/toque sobre o tabuleiro ou com as teclas ← → / A D.</p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="arcade-hud">
+                <span><span data-i18n="snkScore">PONTOS</span>: <strong id="brk-score" class="accent-text">0</strong></span>
+                <span><span data-i18n="brkLives">VIDAS</span>: <strong id="brk-lives">3</strong></span>
+                <span><span data-i18n="snkBest">RECORDE</span>: <strong id="brk-best">0</strong></span>
+                <span id="brk-status" class="tool-badge">READY</span>
+              </div>
+              <div class="dk-actions">
+                <button type="button" id="brk-start" class="btn btn-primary" data-i18n="snkStart">Iniciar / Pausar</button>
+                <button type="button" id="brk-reset" class="btn btn-secondary" data-i18n="snkReset">Reiniciar</button>
+              </div>
+            </div>
+            <div class="tool-body breakout-wrap">
+              <canvas id="breakout-canvas" width="520" height="340" class="breakout-canvas" aria-label="Tabuleiro do jogo Breakout 8-bit"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME 04: 2048 PIXEL -->
+        <section id="game2048" class="page-section arcade-game-section" data-game-id="game2048" data-game-tags="2048 puzzle numeros tiles logica" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">04 // ~/arcade/2048</span>
+              <button type="button" class="tool-fav-btn" data-fav-game="game2048" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="g2048Title">2048 Pixel</h2>
+            <p class="section-desc" data-i18n="g2048Subtitle">Combine blocos iguais até chegar em 2048! Clique no tabuleiro para usar as setas/WASD ou use o direcional ao lado.</p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="arcade-hud">
+                <span><span data-i18n="snkScore">PONTOS</span>: <strong id="g2048-score" class="accent-text">0</strong></span>
+                <span><span data-i18n="snkBest">RECORDE</span>: <strong id="g2048-best">0</strong></span>
+                <span id="g2048-status" class="tool-badge">READY</span>
+              </div>
+              <div class="dk-actions">
+                <button type="button" id="g2048-reset" class="btn btn-secondary" data-i18n="snkReset">Reiniciar</button>
+              </div>
+            </div>
+            <div class="tool-body snake-layout">
+              <div id="g2048-board" class="g2048-grid" tabindex="0" aria-label="Tabuleiro 2048 Pixel"></div>
+              <div class="snake-controls">
+                <div class="dpad" role="group" aria-label="Controles 2048">
+                  <span></span>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-2048-dir="up" aria-label="Cima">▲</button>
+                  <span></span>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-2048-dir="left" aria-label="Esquerda">◀</button>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-2048-dir="down" aria-label="Baixo">▼</button>
+                  <button type="button" class="btn btn-secondary dpad-btn" data-2048-dir="right" aria-label="Direita">▶</button>
+                </div>
+                <p class="mono-muted snake-tip" data-i18n="g2048Tip">Clique no grid e use ↑ ↓ ← → ou deslize no celular</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME 05: MEMORY MATCH 8-BIT -->
+        <section id="memory" class="page-section contact-section arcade-game-section" data-game-id="memory" data-game-tags="memory memoria cartas pares tech icons" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">05 // ~/arcade/memory</span>
+              <button type="button" class="tool-fav-btn" data-fav-game="memory" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="memTitle">Memory Match (Dev Icons)</h2>
+            <p class="section-desc" data-i18n="memSubtitle">Encontre todos os 8 pares de ícones dev com o menor número de jogadas possível.</p>
+          </div>
+
+          <div class="tool-card">
+            <div class="tool-bar">
+              <div class="arcade-hud">
+                <span><span data-i18n="memMoves">JOGADAS</span>: <strong id="mem-moves" class="accent-text">0</strong></span>
+                <span><span data-i18n="memPairs">PARES</span>: <strong id="mem-pairs">0/8</strong></span>
+                <span><span data-i18n="snkBest">RECORDE</span>: <strong id="mem-best">—</strong></span>
+              </div>
+              <div class="dk-actions">
+                <button type="button" id="mem-reset" class="btn btn-primary" data-i18n="memNew">Novo Jogo</button>
+              </div>
+            </div>
+            <div class="tool-body">
+              <div id="mem-board" class="mem-grid" role="grid" aria-label="Tabuleiro Memory Match"></div>
+              <p id="mem-status" class="form-status" role="status" aria-live="polite"></p>
             </div>
           </div>
         </section>
