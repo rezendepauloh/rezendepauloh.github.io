@@ -13,7 +13,12 @@ const shell = createWorkspaceShell({
     sections: [
       { id: 'compound', path: 'juros', label: { pt: 'Juros Compostos', en: 'Compound Interest' } },
       { id: 'amort', path: 'sac-price', label: { pt: 'SAC vs Price', en: 'SAC vs Price' } },
-      { id: 'real-return', path: 'fisher', label: { pt: 'Rentab. Real', en: 'Real Return' } }
+      { id: 'real-return', path: 'fisher', label: { pt: 'Rentab. Real', en: 'Real Return' } },
+      { id: 'cdb-lci', path: 'cdb-lci', label: { pt: 'CDB vs LCI/LCA', en: 'CDB vs LCI/LCA' } },
+      { id: 'clt', path: 'clt', label: { pt: 'Salário CLT', en: 'CLT Net Salary' } },
+      { id: 'fire', path: 'fire', label: { pt: 'Reserva & FIRE', en: 'Emergency & FIRE' } },
+      { id: 'markup', path: 'markup', label: { pt: 'Markup & Equil.', en: 'Markup & B/E' } },
+      { id: 'rates', path: 'taxas', label: { pt: 'Conversor Taxas', en: 'Rate Converter' } }
     ]
   },
   translations: {
@@ -61,7 +66,67 @@ const shell = createWorkspaceShell({
       rrNetNom: 'Retorno Líquido (pós-IR)',
       rrReal: 'Ganho Real Anual (Fisher)',
       rrReal10y: 'Poder de Compra em 10 Anos',
-      rrFormula: 'Fórmula Aplicada'
+      rrFormula: 'Fórmula Aplicada',
+      finSearchLabel: 'Filtrar simuladores',
+      finSearchPlaceholder: 'Buscar simulador (ex.: juros, cdb, clt, fire, markup, taxas)...',
+      finFavsOnly: 'Favoritos',
+      finEmpty: 'Nenhum simulador encontrado com esse filtro.',
+      cdbTitle: 'Comparador CDB vs LCI / LCA (Equivalência de IR)',
+      cdbSubtitle: 'Descubra qual título rende mais líquido aplicando a tabela regressiva de IR da renda fixa brasileira.',
+      cdbCdi: 'CDI Atual (% a.a.)',
+      cdbPct: 'Taxa do CDB (% do CDI)',
+      lciPct: 'Taxa da LCI/LCA (% do CDI)',
+      cdbDays: 'Prazo do Resgate',
+      cdbOutNet: 'CDB Líquido (% a.a.)',
+      lciOutNet: 'LCI/LCA Isenta (% a.a.)',
+      cdbEquiv: 'LCI Equivalente ao CDB',
+      lciEquiv: 'CDB Equivalente à LCI',
+      cdbWinCdb: (diff) => `✓ O CDB vence por +${diff} p.p. ao ano (líquido de IR).`,
+      cdbWinLci: (diff) => `✓ A LCI/LCA vence por +${diff} p.p. ao ano (isenta de IR).`,
+      cdbTie: '≈ Empate técnico entre o CDB líquido e a LCI/LCA.',
+      cltTitle: 'Salário Líquido CLT (INSS + IRRF Progressivo)',
+      cltSubtitle: 'Cálculo por faixas progressivas de INSS e IRRF, escolhendo automaticamente a opção mais vantajosa entre deduções legais e desconto simplificado.',
+      cltGross: 'Salário Bruto (R$)',
+      cltDeps: 'Dependentes',
+      cltOther: 'Outros Descontos (R$)',
+      cltOutNet: 'Salário Líquido',
+      cltOutInss: 'INSS Progressivo',
+      cltOutIrrf: 'IRRF Retido',
+      cltOutEff: 'Alíquota Efetiva Total',
+      cltModeSimp: 'Regime IRRF aplicado: Desconto Simplificado mensal (mais vantajoso).',
+      cltModeLegal: 'Regime IRRF aplicado: Deduções Legais (INSS + dependentes).',
+      fireTitle: 'Reserva de Emergência & Meta FIRE',
+      fireSubtitle: 'Dimensione sua reserva de liquidez (6 a 12 meses) e o patrimônio necessário para independência financeira pela taxa segura de retirada (SWR).',
+      fireCost: 'Custo de Vida Mensal (R$)',
+      fireMonths: 'Meses de Reserva',
+      fireSwr: 'Taxa Retirada Anual (% SWR)',
+      fireSave: 'Aporte Mensal (R$)',
+      fireOutRes: 'Reserva Ideal',
+      fireOutResTime: 'Tempo p/ Reserva',
+      fireOutNum: 'Patrimônio FIRE',
+      fireOutMult: 'Multiplicador Anual',
+      fireMonthsUnit: (m) => `${m} meses`,
+      mkTitle: 'Margem, Markup & Ponto de Equilíbrio (Contábil)',
+      mkSubtitle: 'Forme o preço de venda corretamente a partir do custo unitário, impostos/comissões, margem desejada e custos fixos mensais.',
+      mkCost: 'Custo Variável Unit. (R$)',
+      mkTax: 'Impostos + Taxas (%)',
+      mkMargin: 'Margem de Lucro Alvo (%)',
+      mkFixed: 'Custos Fixos Mensais (R$)',
+      mkOutPrice: 'Preço de Venda Sugerido',
+      mkOutMult: 'Markup Multiplicador',
+      mkOutMc: 'Margem de Contribuição',
+      mkOutBe: 'Ponto de Equilíbrio',
+      mkInvalid: 'Impostos + Margem ≥ 100%',
+      mkUnits: (u) => `${u} unid./mês`,
+      rtTitle: 'Conversor de Taxas Equivalentes',
+      rtSubtitle: 'Converta taxas compostas entre anual (% a.a.), mensal (% a.m.) e diária útil (252 dias úteis / ano) instantaneamente.',
+      rtVal: 'Taxa (%)',
+      rtUnit: 'Período da Taxa',
+      rtDays: 'Base Dias Úteis / Ano',
+      rtOutYear: 'Taxa Anual (% a.a.)',
+      rtOutMonth: 'Taxa Mensal (% a.m.)',
+      rtOutDay: 'Taxa Diária (% a.d.)',
+      rtOutSemi: 'Taxa Semestral (% a.s.)'
     },
     en: {
       docTitle: 'Finance & Accounting — Paulo Henrique Rezende | ~/financas',
@@ -107,7 +172,67 @@ const shell = createWorkspaceShell({
       rrNetNom: 'Net Nominal Return',
       rrReal: 'Annual Real Return (Fisher)',
       rrReal10y: '10-Year Purchasing Power',
-      rrFormula: 'Formula Used'
+      rrFormula: 'Formula Used',
+      finSearchLabel: 'Filter simulators',
+      finSearchPlaceholder: 'Search simulator (e.g., compound, cdb, clt, fire, markup, rates)...',
+      finFavsOnly: 'Favorites',
+      finEmpty: 'No simulators match that filter.',
+      cdbTitle: 'CDB vs LCI / LCA Comparator (Tax Equivalence)',
+      cdbSubtitle: 'Compare taxable fixed-income (progressive Brazilian IR table) against tax-exempt LCI/LCA.',
+      cdbCdi: 'Current CDI (% p.a.)',
+      cdbPct: 'CDB Rate (% of CDI)',
+      lciPct: 'LCI/LCA Rate (% of CDI)',
+      cdbDays: 'Holding Period',
+      cdbOutNet: 'Net CDB (% p.a.)',
+      lciOutNet: 'Tax-Free LCI/LCA (% p.a.)',
+      cdbEquiv: 'Equivalent LCI for CDB',
+      lciEquiv: 'Equivalent CDB for LCI',
+      cdbWinCdb: (diff) => `✓ CDB wins by +${diff} p.p. per year (after tax).`,
+      cdbWinLci: (diff) => `✓ LCI/LCA wins by +${diff} p.p. per year (tax-free).`,
+      cdbTie: '≈ Tie between net CDB and LCI/LCA.',
+      cltTitle: 'Brazil CLT Net Salary (INSS + IRRF)',
+      cltSubtitle: 'Progressive INSS & IRRF brackets, automatically picking the lower tax between legal deductions and simplified discount.',
+      cltGross: 'Gross Salary (R$)',
+      cltDeps: 'Dependents',
+      cltOther: 'Other Deductions (R$)',
+      cltOutNet: 'Net Salary',
+      cltOutInss: 'Progressive INSS',
+      cltOutIrrf: 'Withheld IRRF',
+      cltOutEff: 'Total Effective Rate',
+      cltModeSimp: 'IRRF regime used: Monthly Simplified Discount (lower tax).',
+      cltModeLegal: 'IRRF regime used: Legal Deductions (INSS + dependents).',
+      fireTitle: 'Emergency Fund & FIRE Target',
+      fireSubtitle: 'Size your liquid emergency fund (6–12 months) and financial independence portfolio using your Safe Withdrawal Rate.',
+      fireCost: 'Monthly Living Cost',
+      fireMonths: 'Reserve Months',
+      fireSwr: 'Safe Withdrawal Rate (% SWR)',
+      fireSave: 'Monthly Savings',
+      fireOutRes: 'Target Reserve',
+      fireOutResTime: 'Time to Reserve',
+      fireOutNum: 'FIRE Portfolio',
+      fireOutMult: 'Annual Multiplier',
+      fireMonthsUnit: (m) => `${m} months`,
+      mkTitle: 'Margin, Markup & Break-Even (Accounting)',
+      mkSubtitle: 'Calculate selling price from unit variable cost, taxes/fees, target profit margin, and monthly fixed costs.',
+      mkCost: 'Unit Variable Cost',
+      mkTax: 'Taxes + Fees (%)',
+      mkMargin: 'Target Profit Margin (%)',
+      mkFixed: 'Monthly Fixed Costs',
+      mkOutPrice: 'Suggested Selling Price',
+      mkOutMult: 'Markup Multiplier',
+      mkOutMc: 'Contribution Margin',
+      mkOutBe: 'Break-Even Point',
+      mkInvalid: 'Taxes + Margin ≥ 100%',
+      mkUnits: (u) => `${u} units/mo`,
+      rtTitle: 'Equivalent Interest Rate Converter',
+      rtSubtitle: 'Convert compound interest rates between annual, monthly, semi-annual, and business-day (252 d/yr) rates instantly.',
+      rtVal: 'Rate (%)',
+      rtUnit: 'Rate Period',
+      rtDays: 'Business Days / Year',
+      rtOutYear: 'Annual Rate (% p.a.)',
+      rtOutMonth: 'Monthly Rate (% p.m.)',
+      rtOutDay: 'Daily Rate (% p.d.)',
+      rtOutSemi: 'Semi-Annual (% p.s.)'
     }
   },
   onLangChange: () => { if (typeof rerenderAll === 'function') rerenderAll(); },
@@ -330,7 +455,287 @@ function initRealReturn() {
   return update;
 }
 
+// ============================================================================
+// 04: CDB vs LCI/LCA (Tax Equivalence)
+// ============================================================================
+
+function initCdbVsLci() {
+  const cdiEl = document.getElementById('cdb-cdi');
+  const cdbEl = document.getElementById('cdb-pct');
+  const lciEl = document.getElementById('lci-pct');
+  const irEl = document.getElementById('cdb-days');
+  if (!cdiEl) return () => {};
+
+  function update() {
+    const cdi = Math.max(0, Number(cdiEl.value) || 0);
+    const cdbPct = Math.max(0, Number(cdbEl.value) || 0);
+    const lciPct = Math.max(0, Number(lciEl.value) || 0);
+    const ir = (Number(irEl.value) || 15) / 100;
+
+    const cdbGross = cdi * (cdbPct / 100);
+    const cdbNet = cdbGross * (1 - ir);
+    const lciNet = cdi * (lciPct / 100);
+    const equivLciPct = cdbPct * (1 - ir);
+    const equivCdbPct = lciPct / (1 - ir);
+
+    document.getElementById('cdb-out-net').textContent = `${cdbNet.toFixed(2)}%`;
+    document.getElementById('lci-out-net').textContent = `${lciNet.toFixed(2)}%`;
+    document.getElementById('cdb-out-equiv').textContent = `${equivLciPct.toFixed(1)}% CDI`;
+    document.getElementById('lci-out-equiv').textContent = `${equivCdbPct.toFixed(1)}% CDI`;
+
+    const verdict = document.getElementById('cdb-verdict');
+    const diff = cdbNet - lciNet;
+    const d = shell.getDict();
+    if (Math.abs(diff) < 0.01) verdict.textContent = d.cdbTie;
+    else if (diff > 0) verdict.textContent = d.cdbWinCdb(diff.toFixed(2));
+    else verdict.textContent = d.cdbWinLci(Math.abs(diff).toFixed(2));
+  }
+
+  [cdiEl, cdbEl, lciEl, irEl].forEach((el) => el.addEventListener('input', update));
+  irEl.addEventListener('change', update);
+  update();
+  return update;
+}
+
+// ============================================================================
+// 05: Salário Líquido CLT (INSS + IRRF Progressivo)
+// ============================================================================
+
+function calcInss(gross) {
+  const brackets = [
+    [1518.00, 0.075],
+    [2793.88, 0.09],
+    [4190.83, 0.12],
+    [8157.41, 0.14]
+  ];
+  let total = 0;
+  let prev = 0;
+  for (const [limit, rate] of brackets) {
+    if (gross <= prev) break;
+    total += (Math.min(gross, limit) - prev) * rate;
+    prev = limit;
+  }
+  return total;
+}
+
+function calcIrrfFromBase(base) {
+  if (base <= 2259.20) return 0;
+  if (base <= 2826.65) return Math.max(0, base * 0.075 - 169.44);
+  if (base <= 3751.05) return Math.max(0, base * 0.15 - 381.44);
+  if (base <= 4664.68) return Math.max(0, base * 0.225 - 662.77);
+  return Math.max(0, base * 0.275 - 896.00);
+}
+
+function initCltNet() {
+  const grossEl = document.getElementById('clt-gross');
+  const depsEl = document.getElementById('clt-deps');
+  const otherEl = document.getElementById('clt-other');
+  if (!grossEl) return () => {};
+
+  function update() {
+    const gross = Math.max(0, Number(grossEl.value) || 0);
+    const deps = Math.max(0, Math.floor(Number(depsEl.value) || 0));
+    const other = Math.max(0, Number(otherEl.value) || 0);
+
+    const inss = calcInss(gross);
+    const baseLegal = Math.max(0, gross - inss - deps * 189.59);
+    const baseSimp = Math.max(0, gross - 564.80);
+    const irrfLegal = calcIrrfFromBase(baseLegal);
+    const irrfSimp = calcIrrfFromBase(baseSimp);
+    const useSimp = irrfSimp < irrfLegal;
+    const irrf = useSimp ? irrfSimp : irrfLegal;
+
+    const net = Math.max(0, gross - inss - irrf - other);
+    const eff = gross > 0 ? ((inss + irrf) / gross) * 100 : 0;
+
+    document.getElementById('clt-out-net').textContent = fmtMoney(net);
+    document.getElementById('clt-out-inss').textContent = fmtMoney(inss);
+    document.getElementById('clt-out-irrf').textContent = fmtMoney(irrf);
+    document.getElementById('clt-out-eff').textContent = `${eff.toFixed(1)}%`;
+    document.getElementById('clt-note').textContent = useSimp ? shell.getDict().cltModeSimp : shell.getDict().cltModeLegal;
+  }
+
+  [grossEl, depsEl, otherEl].forEach((el) => el.addEventListener('input', update));
+  update();
+  return update;
+}
+
+// ============================================================================
+// 06: Reserva de Emergência & Meta FIRE
+// ============================================================================
+
+function initFire() {
+  const costEl = document.getElementById('fire-cost');
+  const monthsEl = document.getElementById('fire-months');
+  const swrEl = document.getElementById('fire-swr');
+  const saveEl = document.getElementById('fire-save');
+  if (!costEl) return () => {};
+
+  function update() {
+    const cost = Math.max(0, Number(costEl.value) || 0);
+    const months = Math.max(1, Number(monthsEl.value) || 6);
+    const swr = Math.max(0.5, Number(swrEl.value) || 4) / 100;
+    const save = Math.max(1, Number(saveEl.value) || 1);
+
+    const reserve = cost * months;
+    const resMonths = Math.ceil(reserve / save);
+    const fireNum = (cost * 12) / swr;
+    const mult = 1 / swr;
+
+    document.getElementById('fire-out-res').textContent = fmtMoney(reserve);
+    document.getElementById('fire-out-restime').textContent = shell.getDict().fireMonthsUnit(resMonths);
+    document.getElementById('fire-out-num').textContent = fmtMoney(fireNum);
+    document.getElementById('fire-out-mult').textContent = `${mult.toFixed(1)}×`;
+  }
+
+  [costEl, monthsEl, swrEl, saveEl].forEach((el) => el.addEventListener('input', update));
+  update();
+  return update;
+}
+
+// ============================================================================
+// 07: Margem, Markup & Ponto de Equilíbrio (Contábil)
+// ============================================================================
+
+function initMarkup() {
+  const costEl = document.getElementById('mk-cost');
+  const taxEl = document.getElementById('mk-tax');
+  const marginEl = document.getElementById('mk-margin');
+  const fixedEl = document.getElementById('mk-fixed');
+  if (!costEl) return () => {};
+
+  function update() {
+    const cost = Math.max(0, Number(costEl.value) || 0);
+    const tax = Math.max(0, Number(taxEl.value) || 0) / 100;
+    const margin = Math.max(0, Number(marginEl.value) || 0) / 100;
+    const fixed = Math.max(0, Number(fixedEl.value) || 0);
+
+    const denom = 1 - tax - margin;
+    if (denom <= 0.001) {
+      document.getElementById('mk-out-price').textContent = shell.getDict().mkInvalid;
+      document.getElementById('mk-out-mult').textContent = '—';
+      document.getElementById('mk-out-mc').textContent = '—';
+      document.getElementById('mk-out-be').textContent = '—';
+      return;
+    }
+
+    const mult = 1 / denom;
+    const price = cost * mult;
+    const mcUnit = price * (1 - tax) - cost;
+    const beUnits = mcUnit > 0 ? Math.ceil(fixed / mcUnit) : 0;
+
+    document.getElementById('mk-out-price').textContent = fmtMoney(price);
+    document.getElementById('mk-out-mult').textContent = `${mult.toFixed(2)}×`;
+    document.getElementById('mk-out-mc').textContent = fmtMoney(mcUnit);
+    document.getElementById('mk-out-be').textContent = shell.getDict().mkUnits(beUnits);
+  }
+
+  [costEl, taxEl, marginEl, fixedEl].forEach((el) => el.addEventListener('input', update));
+  update();
+  return update;
+}
+
+// ============================================================================
+// 08: Conversor de Taxas Equivalentes
+// ============================================================================
+
+function initRateConverter() {
+  const valEl = document.getElementById('rt-val');
+  const unitEl = document.getElementById('rt-unit');
+  const daysEl = document.getElementById('rt-days');
+  if (!valEl) return () => {};
+
+  function update() {
+    const val = Math.max(0, Number(valEl.value) || 0) / 100;
+    const unit = unitEl.value;
+    const days = Math.max(200, Math.min(365, Number(daysEl.value) || 252));
+
+    let annual = val;
+    if (unit === 'month') annual = Math.pow(1 + val, 12) - 1;
+    else if (unit === 'day') annual = Math.pow(1 + val, days) - 1;
+
+    const monthly = Math.pow(1 + annual, 1 / 12) - 1;
+    const daily = Math.pow(1 + annual, 1 / days) - 1;
+    const semi = Math.pow(1 + annual, 1 / 2) - 1;
+
+    document.getElementById('rt-out-year').textContent = `${(annual * 100).toFixed(3)}%`;
+    document.getElementById('rt-out-month').textContent = `${(monthly * 100).toFixed(4)}%`;
+    document.getElementById('rt-out-day').textContent = `${(daily * 100).toFixed(5)}%`;
+    document.getElementById('rt-out-semi').textContent = `${(semi * 100).toFixed(3)}%`;
+  }
+
+  [valEl, unitEl, daysEl].forEach((el) => el.addEventListener('input', update));
+  unitEl.addEventListener('change', update);
+  update();
+  return update;
+}
+
+// ============================================================================
+// Search & Favorites (localStorage: phr-fin-favs)
+// ============================================================================
+
+function initFinanceFavorites() {
+  const FAV_KEY = 'phr-fin-favs';
+  const searchInput = document.getElementById('fin-search');
+  const favFilterBtn = document.getElementById('fin-fav-filter');
+  const favCountEl = document.getElementById('fin-fav-count');
+  const emptyEl = document.getElementById('fin-empty');
+  const sections = [...document.querySelectorAll('.fin-tool-section')];
+  const favBtns = [...document.querySelectorAll('[data-fav-fin]')];
+
+  let favs = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    if (Array.isArray(saved)) favs = new Set(saved);
+  } catch (_) {}
+
+  let onlyFavs = false;
+  const saveFavs = () => { try { localStorage.setItem(FAV_KEY, JSON.stringify([...favs])); } catch (_) {} };
+
+  function applyFilter() {
+    const q = (searchInput?.value || '').trim().toLowerCase();
+    let visible = 0;
+    favBtns.forEach((btn) => {
+      const isFav = favs.has(btn.dataset.favFin);
+      btn.setAttribute('aria-pressed', String(isFav));
+      btn.textContent = isFav ? '★' : '☆';
+    });
+    if (favCountEl) favCountEl.textContent = String(favs.size);
+    if (favFilterBtn) favFilterBtn.setAttribute('aria-pressed', String(onlyFavs));
+
+    sections.forEach((sec) => {
+      const id = sec.dataset.finId;
+      const hay = `${sec.textContent} ${sec.dataset.finTags || ''}`.toLowerCase();
+      const show = (!onlyFavs || favs.has(id)) && (!q || hay.includes(q));
+      sec.hidden = !show;
+      if (show) visible++;
+    });
+    if (emptyEl) emptyEl.hidden = visible > 0;
+  }
+
+  favBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.favFin;
+      if (favs.has(id)) favs.delete(id);
+      else favs.add(id);
+      shell.sfx.click();
+      saveFavs();
+      applyFilter();
+    });
+  });
+
+  favFilterBtn?.addEventListener('click', () => { onlyFavs = !onlyFavs; shell.sfx.click(); applyFilter(); });
+  searchInput?.addEventListener('input', applyFilter);
+  applyFilter();
+}
+
+initFinanceFavorites();
 const u1 = initCompound();
 const u2 = initAmort();
 const u3 = initRealReturn();
-rerenderAll = () => { u1(); u2(); u3(); };
+const u4 = initCdbVsLci();
+const u5 = initCltNet();
+const u6 = initFire();
+const u7 = initMarkup();
+const u8 = initRateConverter();
+rerenderAll = () => { u1(); u2(); u3(); u4(); u5(); u6(); u7(); u8(); };

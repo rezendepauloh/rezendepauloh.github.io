@@ -140,13 +140,25 @@
             <p class="hero-subtitle" data-i18n="finSubtitle">
               Simuladores financeiros e contábeis desenvolvidos na interseção entre Engenharia de Software e Ciências Contábeis.
             </p>
+            <div class="tools-toolbar">
+              <div class="tools-search-wrap">
+                <label for="fin-search" class="visually-hidden" data-i18n="finSearchLabel">Filtrar simuladores</label>
+                <span class="tools-search-icon" aria-hidden="true">&gt;_</span>
+                <input type="search" id="fin-search" class="tools-search-input" placeholder="Buscar simulador (ex.: juros, cdb, clt, fire, markup, taxas)..." data-i18n-placeholder="finSearchPlaceholder" autocomplete="off">
+              </div>
+              <button type="button" id="fin-fav-filter" class="filter-btn" aria-pressed="false">★ <span data-i18n="finFavsOnly">Favoritos</span> (<span id="fin-fav-count">0</span>)</button>
+            </div>
+            <p id="fin-empty" class="mono-muted" hidden data-i18n="finEmpty">Nenhum simulador encontrado com esse filtro.</p>
           </div>
         </section>
 
         <!-- SIM 01: COMPOUND INTEREST -->
-        <section id="compound" class="page-section" tabindex="-1">
+        <section id="compound" class="page-section fin-tool-section" data-fin-id="compound" data-fin-tags="juros compostos patrimonio aportes investimento" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">01 // ~/financas/juros-compostos</span>
+            <div class="tool-head-row">
+              <span class="section-index">01 // ~/financas/juros-compostos</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="compound" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
             <h2 data-i18n="cmpTitle">Juros Compostos &amp; Evolução Patrimonial</h2>
             <p class="section-desc" data-i18n="cmpSubtitle">Simule aportes mensais e visualize ano a ano o poder dos juros compostos sobre o capital investido.</p>
           </div>
@@ -182,9 +194,12 @@
         </section>
 
         <!-- SIM 02: SAC vs PRICE -->
-        <section id="amort" class="page-section" tabindex="-1">
+        <section id="amort" class="page-section fin-tool-section" data-fin-id="amort" data-fin-tags="financiamento sac price amortizacao imovel parcela" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">02 // ~/financas/sac-vs-price</span>
+            <div class="tool-head-row">
+              <span class="section-index">02 // ~/financas/sac-vs-price</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="amort" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
             <h2 data-i18n="amTitle">Simulador de Financiamento: SAC vs Price</h2>
             <p class="section-desc" data-i18n="amSubtitle">Compare parcela inicial, parcela final, total de juros e economia real entre os sistemas SAC e Tabela Price.</p>
           </div>
@@ -243,9 +258,12 @@
         </section>
 
         <!-- SIM 03: REAL RETURN (FISHER EQUATION) -->
-        <section id="real-return" class="page-section contact-section" tabindex="-1">
+        <section id="real-return" class="page-section fin-tool-section" data-fin-id="real-return" data-fin-tags="rentabilidade real fisher inflacao ipca poder de compra" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">03 // ~/financas/rentabilidade-real</span>
+            <div class="tool-head-row">
+              <span class="section-index">03 // ~/financas/rentabilidade-real</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="real-return" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
             <h2 data-i18n="rrTitle">Rentabilidade Real (Equação de Fisher)</h2>
             <p class="section-desc" data-i18n="rrSubtitle">Calcule o ganho real acima da inflação (IPCA) sem cair na armadilha da subtração simples.</p>
           </div>
@@ -263,6 +281,161 @@
                 <div class="cidr-cell"><dt data-i18n="rrReal">Ganho Real Anual (Fisher)</dt><dd id="rr-out-real" class="accent-text">—</dd></div>
                 <div class="cidr-cell"><dt data-i18n="rrReal10y">Poder de Compra em 10 Anos</dt><dd id="rr-out-10y">—</dd></div>
                 <div class="cidr-cell"><dt data-i18n="rrFormula">Fórmula Aplicada</dt><dd class="mono-small">(1 + r_liq) / (1 + IPCA) − 1</dd></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 04: CDB vs LCI/LCA -->
+        <section id="cdb-lci" class="page-section fin-tool-section" data-fin-id="cdb-lci" data-fin-tags="cdb lci lca renda fixa cdi imposto de renda equivalencia" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">04 // ~/financas/cdb-vs-lci</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="cdb-lci" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="cdbTitle">Comparador CDB vs LCI / LCA (Equivalência de IR)</h2>
+            <p class="section-desc" data-i18n="cdbSubtitle">Descubra qual título rende mais líquido aplicando a tabela regressiva de IR da renda fixa brasileira.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid">
+                <div class="form-field"><label for="cdb-cdi" data-i18n="cdbCdi">CDI Atual (% a.a.)</label><input type="number" id="cdb-cdi" min="0.1" max="50" step="0.25" value="13.15"></div>
+                <div class="form-field"><label for="cdb-pct" data-i18n="cdbPct">Taxa do CDB (% do CDI)</label><input type="number" id="cdb-pct" min="10" max="250" step="1" value="110"></div>
+                <div class="form-field"><label for="lci-pct" data-i18n="lciPct">Taxa da LCI/LCA (% do CDI)</label><input type="number" id="lci-pct" min="10" max="200" step="1" value="93"></div>
+                <div class="form-field">
+                  <label for="cdb-days" data-i18n="cdbDays">Prazo do Resgate</label>
+                  <select id="cdb-days" class="tool-select">
+                    <option value="22.5">Até 180 dias (IR 22,5%)</option>
+                    <option value="20">181 a 360 dias (IR 20,0%)</option>
+                    <option value="17.5">361 a 720 dias (IR 17,5%)</option>
+                    <option value="15" selected>Acima de 720 dias (IR 15,0%)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="cdbOutNet">CDB Líquido (% a.a.)</dt><dd id="cdb-out-net">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="lciOutNet">LCI/LCA Isenta (% a.a.)</dt><dd id="lci-out-net">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cdbEquiv">LCI Equivalente ao CDB</dt><dd id="cdb-out-equiv" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="lciEquiv">CDB Equivalente à LCI</dt><dd id="lci-out-equiv">—</dd></div>
+              </div>
+              <div id="cdb-verdict" class="hash-banner" data-state="match"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 05: SALÁRIO LÍQUIDO CLT -->
+        <section id="clt" class="page-section fin-tool-section" data-fin-id="clt" data-fin-tags="salario liquido clt inss irrf imposto folha contabilidade" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">05 // ~/financas/salario-clt</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="clt" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="cltTitle">Salário Líquido CLT (INSS + IRRF Progressivo)</h2>
+            <p class="section-desc" data-i18n="cltSubtitle">Cálculo por faixas progressivas de INSS e IRRF, escolhendo automaticamente a opção mais vantajosa entre deduções legais e desconto simplificado.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid fin-inputs-3">
+                <div class="form-field"><label for="clt-gross" data-i18n="cltGross">Salário Bruto (R$)</label><input type="number" id="clt-gross" min="0" step="250" value="6500"></div>
+                <div class="form-field"><label for="clt-deps" data-i18n="cltDeps">Dependentes</label><input type="number" id="clt-deps" min="0" max="15" step="1" value="0"></div>
+                <div class="form-field"><label for="clt-other" data-i18n="cltOther">Outros Descontos (R$)</label><input type="number" id="clt-other" min="0" step="50" value="0"></div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="cltOutNet">Salário Líquido</dt><dd id="clt-out-net" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cltOutInss">INSS Progressivo</dt><dd id="clt-out-inss">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cltOutIrrf">IRRF Retido</dt><dd id="clt-out-irrf">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="cltOutEff">Alíquota Efetiva Total</dt><dd id="clt-out-eff">—</dd></div>
+              </div>
+              <p id="clt-note" class="mono-muted" style="margin:0;font-size:0.8rem"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 06: RESERVA DE EMERGÊNCIA & META FIRE -->
+        <section id="fire" class="page-section fin-tool-section" data-fin-id="fire" data-fin-tags="reserva emergencia fire independencia financeira renda passiva 4%" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">06 // ~/financas/reserva-fire</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="fire" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="fireTitle">Reserva de Emergência &amp; Meta FIRE</h2>
+            <p class="section-desc" data-i18n="fireSubtitle">Dimensione sua reserva de liquidez (6 a 12 meses) e o patrimônio necessário para independência financeira pela taxa segura de retirada (SWR).</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid">
+                <div class="form-field"><label for="fire-cost" data-i18n="fireCost">Custo de Vida Mensal (R$)</label><input type="number" id="fire-cost" min="500" step="250" value="4500"></div>
+                <div class="form-field"><label for="fire-months" data-i18n="fireMonths">Meses de Reserva</label><input type="number" id="fire-months" min="3" max="24" step="1" value="6"></div>
+                <div class="form-field"><label for="fire-swr" data-i18n="fireSwr">Taxa Retirada Anual (% SWR)</label><input type="number" id="fire-swr" min="2" max="10" step="0.25" value="4"></div>
+                <div class="form-field"><label for="fire-save" data-i18n="fireSave">Aporte Mensal (R$)</label><input type="number" id="fire-save" min="100" step="100" value="1500"></div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="fireOutRes">Reserva Ideal</dt><dd id="fire-out-res">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fireOutResTime">Tempo p/ Reserva</dt><dd id="fire-out-restime">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fireOutNum">Patrimônio FIRE</dt><dd id="fire-out-num" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fireOutMult">Multiplicador Anual</dt><dd id="fire-out-mult">—</dd></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 07: MARGEM, MARKUP & PONTO DE EQUILÍBRIO -->
+        <section id="markup" class="page-section fin-tool-section" data-fin-id="markup" data-fin-tags="markup margem contribuicao ponto de equilibrio breakeven contabilidade precificacao" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">07 // ~/financas/markup-breakeven</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="markup" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="mkTitle">Margem, Markup &amp; Ponto de Equilíbrio (Contábil)</h2>
+            <p class="section-desc" data-i18n="mkSubtitle">Forme o preço de venda corretamente a partir do custo unitário, impostos/comissões, margem desejada e custos fixos mensais.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid">
+                <div class="form-field"><label for="mk-cost" data-i18n="mkCost">Custo Variável Unit. (R$)</label><input type="number" id="mk-cost" min="0" step="5" value="80"></div>
+                <div class="form-field"><label for="mk-tax" data-i18n="mkTax">Impostos + Taxas (%)</label><input type="number" id="mk-tax" min="0" max="80" step="0.5" value="12"></div>
+                <div class="form-field"><label for="mk-margin" data-i18n="mkMargin">Margem de Lucro Alvo (%)</label><input type="number" id="mk-margin" min="1" max="85" step="1" value="25"></div>
+                <div class="form-field"><label for="mk-fixed" data-i18n="mkFixed">Custos Fixos Mensais (R$)</label><input type="number" id="mk-fixed" min="0" step="250" value="6000"></div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="mkOutPrice">Preço de Venda Sugerido</dt><dd id="mk-out-price" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="mkOutMult">Markup Multiplicador</dt><dd id="mk-out-mult">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="mkOutMc">Margem de Contribuição</dt><dd id="mk-out-mc">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="mkOutBe">Ponto de Equilíbrio</dt><dd id="mk-out-be">—</dd></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 08: CONVERSOR DE TAXAS EQUIVALENTES -->
+        <section id="rates" class="page-section contact-section fin-tool-section" data-fin-id="rates" data-fin-tags="conversor taxas equivalente mensal anual diaria cdi juros" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">08 // ~/financas/conversor-taxas</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="rates" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="rtTitle">Conversor de Taxas Equivalentes</h2>
+            <p class="section-desc" data-i18n="rtSubtitle">Converta taxas compostas entre anual (% a.a.), mensal (% a.m.) e diária útil (252 dias úteis / ano) instantaneamente.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid fin-inputs-3">
+                <div class="form-field"><label for="rt-val" data-i18n="rtVal">Taxa (%)</label><input type="number" id="rt-val" min="0" max="1000" step="0.1" value="12"></div>
+                <div class="form-field">
+                  <label for="rt-unit" data-i18n="rtUnit">Período da Taxa</label>
+                  <select id="rt-unit" class="tool-select">
+                    <option value="year" selected>Anual (% a.a.)</option>
+                    <option value="month">Mensal (% a.m.)</option>
+                    <option value="day">Diária (% a.d. · 252 d.u.)</option>
+                  </select>
+                </div>
+                <div class="form-field"><label for="rt-days" data-i18n="rtDays">Base Dias Úteis / Ano</label><input type="number" id="rt-days" min="200" max="365" step="1" value="252"></div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="rtOutYear">Taxa Anual (% a.a.)</dt><dd id="rt-out-year" class="accent-text">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="rtOutMonth">Taxa Mensal (% a.m.)</dt><dd id="rt-out-month">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="rtOutDay">Taxa Diária (% a.d.)</dt><dd id="rt-out-day">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="rtOutSemi">Taxa Semestral (% a.s.)</dt><dd id="rt-out-semi">—</dd></div>
               </div>
             </div>
           </div>
