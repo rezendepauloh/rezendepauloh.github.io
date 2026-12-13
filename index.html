@@ -40,6 +40,10 @@
           var initialTheme = prefersLight ? 'flexoki-light' : 'tokyo-night';
           document.documentElement.dataset.theme = initialTheme;
         }
+
+        if (localStorage.getItem('phr-sidebar') === 'collapsed') {
+          document.documentElement.dataset.sidebar = 'collapsed';
+        }
       } catch (e) {
         document.documentElement.dataset.theme = 'tokyo-night';
       }
@@ -55,8 +59,63 @@
   <meta property="og:url" content="https://rezendepauloh.github.io/">
   <meta property="og:title" content="Paulo Henrique Rezende — Software Engineer | Automation &amp; Full-Stack">
   <meta property="og:description" content="+13 anos transformando processos operacionais em sistemas rápidos, confiáveis e elegantes. Python, TypeScript, C#/.NET 8, Rust, Docker e IA.">
+  <meta property="og:image" content="https://rezendepauloh.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Paulo Henrique Gonçalves Rezende — Engenheiro de Software, Automação &amp; Full-Stack">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:locale:alternate" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@dash_01">
+  <meta name="twitter:title" content="Paulo Henrique Rezende — Software Engineer | Automation &amp; Full-Stack">
+  <meta name="twitter:description" content="+13 anos transformando processos operacionais em sistemas rápidos, confiáveis e elegantes. Python, TypeScript, C#/.NET 8, Rust, Docker e IA.">
+  <meta name="twitter:image" content="https://rezendepauloh.github.io/og-image.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Paulo Henrique Gonçalves Rezende",
+      "url": "https://rezendepauloh.github.io/",
+      "image": "https://rezendepauloh.github.io/og-image.png",
+      "jobTitle": "Engenheiro de Software & Especialista em Automação",
+      "email": "mailto:rezendepauloh@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Campo Grande",
+        "addressRegion": "MS",
+        "addressCountry": "BR"
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidade Federal de Mato Grosso do Sul (UFMS)"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Escola Superior Aberta do Brasil (ESAB)"
+        }
+      ],
+      "knowsAbout": [
+        "Python",
+        "TypeScript",
+        "C#",
+        ".NET 8",
+        "Rust",
+        "PowerShell",
+        "Docker",
+        "Machine Learning",
+        "Enterprise Automation",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://github.com/rezendepauloh",
+        "https://www.linkedin.com/in/rezendepaulo/",
+        "https://x.com/dash_01"
+      ]
+    }
+  </script>
 
   <link rel="canonical" href="https://rezendepauloh.github.io/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
@@ -164,7 +223,8 @@
             <li><a href="#projects" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navProjects">Projetos</span><span class="nav-path">~/projetos</span></a></li>
             <li><a href="#stack" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navStack">Stack Técnica</span><span class="nav-path">~/stack</span></a></li>
             <li><a href="#experience" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navExperience">Trajetória</span><span class="nav-path">~/carreira</span></a></li>
-            <li><a href="#contact" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
+            <li><a href="#publications" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navPublications">Publicações</span><span class="nav-path">~/papers</span></a></li>
+            <li><a href="#contact" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
           </ul>
         </nav>
 
@@ -213,7 +273,7 @@
 
   <div class="app-shell">
     <!-- Persistent Desktop Left Sidebar -->
-    <aside class="sidebar" aria-label="Painel lateral e navegação" data-i18n-aria-label="sidebarAria">
+    <aside id="desktop-sidebar" class="sidebar" aria-label="Painel lateral e navegação" data-i18n-aria-label="sidebarAria">
       <div class="sidebar-top">
         <a href="#home" class="brand-card">
           <div class="pixel-avatar" aria-hidden="true">
@@ -257,7 +317,8 @@
           <li><a href="#projects" class="nav-link"><span class="nav-idx">04</span><span class="nav-text" data-i18n="navProjects">Projetos</span><span class="nav-path">~/projetos</span></a></li>
           <li><a href="#stack" class="nav-link"><span class="nav-idx">05</span><span class="nav-text" data-i18n="navStack">Stack Técnica</span><span class="nav-path">~/stack</span></a></li>
           <li><a href="#experience" class="nav-link"><span class="nav-idx">06</span><span class="nav-text" data-i18n="navExperience">Trajetória</span><span class="nav-path">~/carreira</span></a></li>
-          <li><a href="#contact" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
+          <li><a href="#publications" class="nav-link"><span class="nav-idx">07</span><span class="nav-text" data-i18n="navPublications">Publicações</span><span class="nav-path">~/papers</span></a></li>
+          <li><a href="#contact" class="nav-link"><span class="nav-idx">08</span><span class="nav-text" data-i18n="navContact">Contato</span><span class="nav-path">~/contato</span></a></li>
         </ul>
       </nav>
 
@@ -304,6 +365,7 @@
           <a href="https://github.com/rezendepauloh" target="_blank" rel="noopener noreferrer" class="mini-link">GitHub ↗</a>
           <a href="https://www.linkedin.com/in/rezendepaulo/" target="_blank" rel="noopener noreferrer" class="mini-link">LinkedIn ↗</a>
           <a href="https://x.com/dash_01" target="_blank" rel="noopener noreferrer" class="mini-link">X ↗</a>
+          <button type="button" class="mini-link mini-link-btn print-cv-btn" data-i18n="sidebarPrintCv">CV (PDF) ⎙</button>
         </div>
       </div>
     </aside>
@@ -311,13 +373,28 @@
     <!-- Main Content Column -->
     <div class="main-column">
       <!-- Waybar-inspired top status bar (Desktop) -->
-      <div class="waybar" aria-hidden="true">
+      <div class="waybar">
         <div class="waybar-left">
-          <span class="waybar-pill waybar-pill-brand">WS 01</span>
-          <span class="waybar-sep">//</span>
-          <span class="waybar-path" id="waybar-cwd">paulo@rezendepauloh:~/home</span>
+          <button
+            type="button"
+            id="sidebar-toggle"
+            class="waybar-toggle-btn"
+            aria-label="Recolher menu lateral"
+            aria-expanded="true"
+            aria-controls="desktop-sidebar"
+            title="Ctrl+B"
+          >
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="2" y="3" width="12" height="2" fill="currentColor"/>
+              <rect x="2" y="7" width="12" height="2" fill="currentColor"/>
+              <rect x="2" y="11" width="12" height="2" fill="currentColor"/>
+            </svg>
+          </button>
+          <span class="waybar-pill waybar-pill-brand" aria-hidden="true">WS 01</span>
+          <span class="waybar-sep" aria-hidden="true">//</span>
+          <span class="waybar-path" id="waybar-cwd" aria-hidden="true">paulo@rezendepauloh:~/home</span>
         </div>
-        <div class="waybar-right">
+        <div class="waybar-right" aria-hidden="true">
           <span class="waybar-item">CAMPO GRANDE, MS (BR)</span>
           <span class="waybar-sep">|</span>
           <span class="waybar-item" id="waybar-theme-label">THEME: TOKYO-NIGHT</span>
@@ -352,9 +429,13 @@
                 <span aria-hidden="true">$</span>
                 <span data-i18n="ctaCopyEmail">Copiar E-mail</span>
               </button>
+              <button type="button" class="btn btn-ghost print-cv-btn">
+                <span aria-hidden="true">⎙</span>
+                <span data-i18n="ctaPrintCv">CV / PDF</span>
+              </button>
             </div>
 
-            <!-- Fastfetch / Terminal System Card -->
+            <!-- Fastfetch / Interactive Terminal System Card -->
             <div class="terminal-window" role="region" aria-label="Resumo técnico em formato de terminal" data-i18n-aria-label="terminalCardAria">
               <div class="terminal-bar">
                 <div class="terminal-dots" aria-hidden="true">
@@ -362,10 +443,13 @@
                   <span class="t-sq t-sq-2"></span>
                   <span class="t-sq t-sq-3"></span>
                 </div>
-                <span class="terminal-title">fastfetch — paulo@rezendepauloh</span>
-                <span class="terminal-mode">TTY1</span>
+                <span class="terminal-title" id="terminal-bar-title">fastfetch — paulo@rezendepauloh</span>
+                <div class="terminal-mode-switch" role="group" aria-label="Modo do terminal" data-i18n-aria-label="terminalModeAria">
+                  <button type="button" class="term-tab-btn" data-term-mode="fetch" aria-pressed="true">fastfetch</button>
+                  <button type="button" class="term-tab-btn" data-term-mode="shell" aria-pressed="false">&gt;_ shell</button>
+                </div>
               </div>
-              <div class="terminal-body">
+              <div class="terminal-body" id="terminal-fetch-pane">
                 <pre class="ascii-art" aria-hidden="true">
  ██████╗ ██╗  ██╗██████╗
  ██╔══██╗██║  ██║██╔══██╗
@@ -400,6 +484,33 @@
                     <dd class="status-online" data-i18n="specStatusVal">● Aberto a projetos sob medida e consultoria técnica</dd>
                   </div>
                 </dl>
+              </div>
+
+              <!-- Interactive Shell Pane -->
+              <div class="terminal-shell" id="terminal-shell-pane" hidden>
+                <div class="shell-output" id="shell-output" role="log" aria-live="polite" aria-relevant="additions"></div>
+                <div class="shell-quick-cmds" aria-label="Comandos rápidos" data-i18n-aria-label="shellQuickAria">
+                  <button type="button" class="shell-chip" data-shell-cmd="help">help</button>
+                  <button type="button" class="shell-chip" data-shell-cmd="whoami">whoami</button>
+                  <button type="button" class="shell-chip" data-shell-cmd="projects">projects</button>
+                  <button type="button" class="shell-chip" data-shell-cmd="skills">skills</button>
+                  <button type="button" class="shell-chip" data-shell-cmd="theme hackerman">theme hackerman</button>
+                  <button type="button" class="shell-chip" data-shell-cmd="cv">cv</button>
+                </div>
+                <form class="shell-form" id="shell-form" autocomplete="off">
+                  <label for="shell-input" class="shell-prompt">
+                    <span class="shell-user">paulo@portfolio</span><span class="shell-sep">:</span><span class="shell-dir">~</span><span class="shell-dollar">$</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="shell-input"
+                    class="shell-input"
+                    placeholder="Digite 'help' e pressione Enter..."
+                    data-i18n-placeholder="shellPlaceholder"
+                    spellcheck="false"
+                    autocapitalize="off"
+                  >
+                </form>
               </div>
             </div>
 
@@ -562,6 +673,67 @@
               <p>Ative o JavaScript para filtrar os projetos interativamente, ou acesse diretamente <a href="https://github.com/rezendepauloh">github.com/rezendepauloh</a>.</p>
             </noscript>
           </div>
+
+          <!-- GitHub Live Telemetry Panel -->
+          <div id="gh-telemetry" class="gh-telemetry" aria-label="Atividade e métricas ao vivo do GitHub" data-i18n-aria-label="ghTelemetryAria">
+            <div class="gh-telemetry-bar">
+              <div class="gh-telemetry-title-wrap">
+                <span class="pixel-led" aria-hidden="true"></span>
+                <span class="gh-telemetry-kicker" data-i18n="ghTelemetryTitle">GITHUB // TELEMETRIA AO VIVO</span>
+              </div>
+              <a href="https://github.com/rezendepauloh" target="_blank" rel="noopener noreferrer" class="mini-link">@rezendepauloh ↗</a>
+            </div>
+
+            <div class="gh-metrics-grid" id="gh-metrics-grid">
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-contribs">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatContribs">Contribuições (12m)</span>
+              </div>
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-commits">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatCommits">Commits (90d)</span>
+              </div>
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-repos">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatRepos">Repositórios</span>
+              </div>
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-prs">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatPrs">Pull Requests</span>
+              </div>
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-issues">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatIssues">Issues</span>
+              </div>
+              <div class="gh-metric-card">
+                <span class="gh-metric-val" id="gh-stat-stars">--</span>
+                <span class="gh-metric-lbl" data-i18n="ghStatStars">Estrelas (★)</span>
+              </div>
+            </div>
+
+            <div class="gh-heatmap-block" id="gh-heatmap-block" hidden>
+              <div class="gh-subhead">
+                <span class="gh-sub-label" data-i18n="ghHeatmapLabel">MAPA DE CONTRIBUIÇÕES (ÚLTIMO ANO)</span>
+                <div class="gh-legend" aria-hidden="true">
+                  <span data-i18n="ghLegendLess">Menos</span>
+                  <span class="gh-cell" data-level="0"></span>
+                  <span class="gh-cell" data-level="1"></span>
+                  <span class="gh-cell" data-level="2"></span>
+                  <span class="gh-cell" data-level="3"></span>
+                  <span class="gh-cell" data-level="4"></span>
+                  <span data-i18n="ghLegendMore">Mais</span>
+                </div>
+              </div>
+              <div class="gh-heatmap-scroll">
+                <div class="gh-heatmap-grid" id="gh-heatmap-grid" role="img" aria-label="Gráfico de contribuições no GitHub nos últimos 12 meses"></div>
+              </div>
+            </div>
+
+            <div class="gh-activity-block" id="gh-activity-block" hidden>
+              <span class="gh-sub-label" data-i18n="ghRecentLabel">ATIVIDADE PÚBLICA RECENTE</span>
+              <ul role="list" class="gh-activity-list" id="gh-activity-list"></ul>
+            </div>
+          </div>
         </section>
 
         <!-- SECTION 05: TECH STACK -->
@@ -691,10 +863,66 @@
           </div>
         </section>
 
-        <!-- SECTION 07: CONTACT -->
+        <!-- SECTION 07: PUBLICATIONS & TECHNICAL NOTES -->
+        <section id="publications" class="page-section" tabindex="-1">
+          <div class="section-head">
+            <span class="section-index">07 // ~/papers</span>
+            <h2 data-i18n="pubTitle">Publicações &amp; Notas Técnicas</h2>
+            <p class="section-desc" data-i18n="pubSubtitle">
+              Produção acadêmica em computação aplicada e notas práticas de engenharia em produção.
+            </p>
+          </div>
+
+          <div class="pub-grid">
+            <article class="pub-card">
+              <div class="pub-meta">
+                <span class="cred-type" data-i18n="pub1Type">ARTIGO // PERIÓDICO</span>
+                <span class="pub-venue">Brazilian Journal of Development</span>
+              </div>
+              <h3 data-i18n="pub1Title">Monitoramento e Predição em Pecuária de Precisão com IoT e Machine Learning</h3>
+              <p data-i18n="pub1Desc">Pesquisa aplicada do Mestrado em Computação Aplicada (UFMS) em parceria com a Embrapa Gado de Corte, combinando sensores IoT, pré-processamento de séries e modelos preditivos em Python/scikit-learn.</p>
+              <div class="pub-footer">
+                <a href="https://github.com/rezendepauloh/monitoramento-e-predicao-bovina" target="_blank" rel="noopener noreferrer" class="project-link" data-i18n="pub1Link">Ver código &amp; pesquisa ↗</a>
+                <span class="pub-tag">UFMS · EMBRAPA</span>
+              </div>
+            </article>
+
+            <article class="pub-card">
+              <div class="pub-meta">
+                <span class="cred-type" data-i18n="pub2Type">CONGRESSO // SBPC</span>
+                <span class="pub-venue">71ª Reunião Anual da SBPC</span>
+              </div>
+              <h3 data-i18n="pub2Title">Apresentação Científica — Inteligência Aplicada ao Monitoramento Bovino</h3>
+              <p data-i18n="pub2Desc">Apresentação dos resultados experimentais e arquitetura web/Django para visualização de dados coletados em campo durante a 71ª Reunião Anual da Sociedade Brasileira para o Progresso da Ciência.</p>
+              <div class="pub-footer">
+                <span class="pub-tag">71ª SBPC · CAMPO GRANDE, MS</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="notes-block">
+            <h3 class="col-heading" data-i18n="notesHeading">Notas de Engenharia (Expandir)</h3>
+            <div class="notes-list">
+              <details class="note-details">
+                <summary data-i18n="note1Summary">01 · Automação de Active Directory &amp; Provisionamento de Estações em Escala</summary>
+                <p data-i18n="note1Body">Padronização de imagens, scripts idempotentes em PowerShell e interfaces .NET 8 (WPF-UI) para reduzir o tempo de entrega de estações Windows corporativas de horas para minutos, com logs auditáveis e menor taxa de erro humano.</p>
+              </details>
+              <details class="note-details">
+                <summary data-i18n="note2Summary">02 · Produtividade Híbrida Windows + Linux com Espanso, Rust e NLP</summary>
+                <p data-i18n="note2Body">Como manter uma única base de snippets, formulários dinâmicos e assistência textual em equipes que operam tanto em Windows 11 quanto em Linux Wayland (Pop!_OS COSMIC), unindo Espanso, módulos nativos e scripts Python.</p>
+              </details>
+              <details class="note-details">
+                <summary data-i18n="note3Summary">03 · Do Data Center à Engenharia de Software: Observabilidade Pragmática</summary>
+                <p data-i18n="note3Body">Lições práticas trazidas de infraestrutura crítica (MPMS, UFMS, CGI/Enersul, TJMS): containers reproduzíveis com Docker, rotinas de backup verificáveis e ferramentas internas desenhadas para quem realmente opera o dia a dia.</p>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 08: CONTACT -->
         <section id="contact" class="page-section contact-section" tabindex="-1">
           <div class="section-head">
-            <span class="section-index">07 // ~/contato</span>
+            <span class="section-index">08 // ~/contato</span>
             <h2 data-i18n="contactTitle">Vamos Conversar?</h2>
             <p class="section-desc" data-i18n="contactSubtitle">
               Tem um processo que precisa ser automatizado, um sistema sob medida para tirar do papel ou busca um engenheiro versátil para o seu time?
@@ -733,12 +961,79 @@
               </a>
             </div>
 
+            <!-- Direct Contact Form (Web3Forms ready + graceful mailto fallback) -->
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-head">
+                <span class="form-kicker" data-i18n="formKicker">MENSAGEM DIRETA // SEND_MSG</span>
+                <span class="form-sub" data-i18n="formSub">Respondo geralmente em até 24h úteis.</span>
+              </div>
+
+              <!-- Honeypot anti-spam -->
+              <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <div class="field-label-row">
+                    <label for="cf-name" data-i18n="formNameLabel">Nome</label>
+                  </div>
+                  <input
+                    type="text"
+                    id="cf-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    autocomplete="name"
+                    aria-invalid="false"
+                    data-error="cf-name-error"
+                  >
+                  <div id="cf-name-error" class="field-error" data-i18n="formNameError">Informe seu nome (mínimo 2 caracteres).</div>
+                </div>
+
+                <div class="form-field">
+                  <div class="field-label-row">
+                    <label for="cf-email" data-i18n="formEmailLabel">E-mail</label>
+                    <span id="cf-email-hint" class="field-hint" data-i18n="formEmailHint">Ex.: voce@empresa.com</span>
+                  </div>
+                  <input
+                    type="email"
+                    id="cf-email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    aria-describedby="cf-email-hint"
+                    aria-invalid="false"
+                    data-error="cf-email-error"
+                  >
+                  <div id="cf-email-error" class="field-error" data-i18n="formEmailError">Informe um e-mail válido (ex.: voce@empresa.com).</div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="cf-message" data-i18n="formMsgLabel">Mensagem / Projeto</label>
+                <textarea
+                  id="cf-message"
+                  name="message"
+                  rows="4"
+                  required
+                  minlength="10"
+                  aria-invalid="false"
+                  data-error="cf-message-error"
+                ></textarea>
+                <div id="cf-message-error" class="field-error" data-i18n="formMsgError">Escreva uma mensagem com pelo menos 10 caracteres.</div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="cf-submit" class="btn btn-primary" data-i18n="formSubmit">Enviar Mensagem →</button>
+                <p id="cf-status" class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+
             <div class="contact-footer-bar">
               <div class="availability-pill">
                 <span class="pixel-led" aria-hidden="true"></span>
                 <span data-i18n="contactAvailability">Disponível para projetos remotos, consultoria em automação e oportunidades estratégicas.</span>
               </div>
-              <button type="button" class="btn btn-primary copy-email-btn" data-email="rezendepauloh@gmail.com">
+              <button type="button" class="btn btn-secondary copy-email-btn" data-email="rezendepauloh@gmail.com">
                 <span data-i18n="copyEmailLong">Copiar rezendepauloh@gmail.com</span>
               </button>
             </div>
@@ -786,6 +1081,24 @@
         <span><kbd>Enter</kbd> <span data-i18n="cmdHintRun">executar</span></span>
         <span><kbd>Esc</kbd> <span data-i18n="cmdHintClose">fechar</span></span>
       </div>
+    </div>
+  </dialog>
+
+  <!-- Project Case Study Dialog -->
+  <dialog id="project-modal" class="case-dialog" aria-labelledby="case-title">
+    <div class="case-surface">
+      <div class="case-bar">
+        <div class="terminal-dots" aria-hidden="true">
+          <span class="t-sq t-sq-1"></span>
+          <span class="t-sq t-sq-2"></span>
+          <span class="t-sq t-sq-3"></span>
+        </div>
+        <span class="terminal-title" id="case-slug">case-study.md</span>
+        <form method="dialog">
+          <button type="submit" class="cmd-close-btn" aria-label="Fechar detalhes do projeto" data-i18n-aria-label="closeCaseAria">ESC</button>
+        </form>
+      </div>
+      <div class="case-body" id="case-body"></div>
     </div>
   </dialog>
 

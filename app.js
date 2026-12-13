@@ -2,6 +2,16 @@
 // Paulo Henrique Rezende — Portfolio Interactive Engine (Omarchy × 8-bit)
 // ============================================================================
 
+const CONTACT_FORM_CONFIG = {
+  // Obtenha sua Access Key gratuita em https://web3forms.com e cole abaixo.
+  // Enquanto estiver vazia, o formulário usa fallback automático via mailto:.
+  web3formsAccessKey: 'f2641b60-8af8-4d7d-acc3-2fbfe7f931b4'
+};
+
+const GITHUB_USERNAME = 'rezendepauloh';
+const GITHUB_CACHE_KEY = 'phr-gh-stats-v1';
+const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000;
+
 const TRANSLATIONS = {
   pt: {
     docTitle: 'Paulo Henrique Rezende — Engenheiro de Software | Automação & Full-Stack',
@@ -9,6 +19,8 @@ const TRANSLATIONS = {
     skipToContent: 'Pular para o conteúdo principal',
     openMenuLabel: 'Abrir menu de navegação',
     closeMenuLabel: 'Fechar menu',
+    collapseSidebarLabel: 'Recolher menu lateral',
+    expandSidebarLabel: 'Expandir menu lateral',
     navDrawerLabel: 'Menu de navegação',
     mobileNavLabel: 'Navegação mobile',
     primaryNavLabel: 'Navegação principal',
@@ -16,12 +28,17 @@ const TRANSLATIONS = {
     toggleLangAria: 'Alternar idioma para inglês',
     openCmdAria: 'Abrir paleta de comandos (Ctrl+K)',
     closeCmdAria: 'Fechar paleta de comandos',
+    closeCaseAria: 'Fechar detalhes do projeto',
     selectLangAria: 'Selecionar idioma',
     selectThemeAria: 'Selecionar tema de cores',
     terminalCardAria: 'Resumo técnico em formato de terminal',
+    terminalModeAria: 'Alternar modo do terminal',
+    shellQuickAria: 'Comandos rápidos do terminal',
+    shellPlaceholder: "Digite 'help' e pressione Enter...",
     filterProjectsAria: 'Filtrar projetos por categoria',
 
     sidebarRole: 'Eng. de Software • M.Sc.',
+    sidebarPrintCv: 'CV (PDF) ⎙',
     availabilityShort: 'DISPONÍVEL P/ PROJETOS',
     cmdTriggerText: 'Menu rápido...',
     navIndexLabel: 'ÍNDICE // WORKSPACE',
@@ -31,6 +48,7 @@ const TRANSLATIONS = {
     navProjects: 'Projetos',
     navStack: 'Stack Técnica',
     navExperience: 'Trajetória',
+    navPublications: 'Publicações',
     navContact: 'Contato',
     langLabel: 'IDIOMA // LANG',
     themeLabel: 'TEMA // OMARCHY',
@@ -41,6 +59,7 @@ const TRANSLATIONS = {
     ctaProjects: 'Ver Projetos →',
     ctaContact: 'Entrar em Contato',
     ctaCopyEmail: 'Copiar E-mail',
+    ctaPrintCv: 'CV / PDF',
 
     specRoleKey: 'CARGO',
     specRoleVal: 'Engenheiro de Software & Especialista em Automação',
@@ -89,6 +108,28 @@ const TRANSLATIONS = {
     filterDesktop: 'Desktop & Linux',
     filterML: 'ML & Pesquisa',
     repoLinkLabel: 'Ver no GitHub ↗',
+    projectDetailsBtn: 'Case Study',
+    caseProblemLabel: '01 // PROBLEMA & CONTEXTO',
+    caseArchLabel: '02 // ARQUITETURA & SOLUÇÃO',
+    caseImpactLabel: '03 // IMPACTO & RESULTADOS',
+    caseTechLabel: 'STACK UTILIZADA',
+    updatedPrefix: 'Atualizado',
+    ghTelemetryAria: 'Atividade e métricas ao vivo do GitHub',
+    ghTelemetryTitle: 'GITHUB // TELEMETRIA AO VIVO',
+    ghStatContribs: 'Contribuições (12m)',
+    ghStatCommits: 'Commits (90d)',
+    ghStatRepos: 'Repositórios',
+    ghStatPrs: 'Pull Requests',
+    ghStatIssues: 'Issues',
+    ghStatStars: 'Estrelas (★)',
+    ghHeatmapLabel: 'MAPA DE CONTRIBUIÇÕES (ÚLTIMO ANO)',
+    ghLegendLess: 'Menos',
+    ghLegendMore: 'Mais',
+    ghRecentLabel: 'ATIVIDADE PÚBLICA RECENTE',
+    ghEvPush: 'PUSH',
+    ghEvPr: 'PR',
+    ghEvIssue: 'ISSUE',
+    ghEvCreate: 'REPO',
 
     stackTitle: 'Stack Tecnológica',
     stackSubtitle: 'Ferramentas escolhidas pela confiabilidade, performance e facilidade de manutenção em produção.',
@@ -115,12 +156,43 @@ const TRANSLATIONS = {
     credCertType: 'CERTIFICAÇÕES',
     credCertDesc: 'Governança de serviços de TI, boas práticas operacionais e fundamentos de arquitetura em nuvem.',
 
+    pubTitle: 'Publicações & Notas Técnicas',
+    pubSubtitle: 'Produção acadêmica em computação aplicada e notas práticas de engenharia em produção.',
+    pub1Type: 'ARTIGO // PERIÓDICO',
+    pub1Title: 'Monitoramento e Predição em Pecuária de Precisão com IoT e Machine Learning',
+    pub1Desc: 'Pesquisa aplicada do Mestrado em Computação Aplicada (UFMS) em parceria com a Embrapa Gado de Corte, combinando sensores IoT, pré-processamento de séries e modelos preditivos em Python/scikit-learn.',
+    pub1Link: 'Ver código & pesquisa ↗',
+    pub2Type: 'CONGRESSO // SBPC',
+    pub2Title: 'Apresentação Científica — Inteligência Aplicada ao Monitoramento Bovino',
+    pub2Desc: 'Apresentação dos resultados experimentais e arquitetura web/Django para visualização de dados coletados em campo durante a 71ª Reunião Anual da Sociedade Brasileira para o Progresso da Ciência.',
+    notesHeading: 'Notas de Engenharia (Expandir)',
+    note1Summary: '01 · Automação de Active Directory & Provisionamento de Estações em Escala',
+    note1Body: 'Padronização de imagens, scripts idempotentes em PowerShell e interfaces .NET 8 (WPF-UI) para reduzir o tempo de entrega de estações Windows corporativas de horas para minutos, com logs auditáveis e menor taxa de erro humano.',
+    note2Summary: '02 · Produtividade Híbrida Windows + Linux com Espanso, Rust e NLP',
+    note2Body: 'Como manter uma única base de snippets, formulários dinâmicos e assistência textual em equipes que operam tanto em Windows 11 quanto em Linux Wayland (Pop!_OS COSMIC), unindo Espanso, módulos nativos e scripts Python.',
+    note3Summary: '03 · Do Data Center à Engenharia de Software: Observabilidade Pragmática',
+    note3Body: 'Lições práticas trazidas de infraestrutura crítica (MPMS, UFMS, CGI/Enersul, TJMS): containers reproduzíveis com Docker, rotinas de backup verificáveis e ferramentas internas desenhadas para quem realmente opera o dia a dia.',
+
     contactTitle: 'Vamos Conversar?',
     contactSubtitle: 'Tem um processo que precisa ser automatizado, um sistema sob medida para tirar do papel ou busca um engenheiro versátil para o seu time?',
     contactEmailHint: 'Enviar e-mail direto →',
     contactLinkedinHint: 'Conectar profissionalmente ↗',
     contactGithubHint: 'Explorar repositórios ↗',
     contactXHint: 'Acompanhar atualizações ↗',
+    formKicker: 'MENSAGEM DIRETA // SEND_MSG',
+    formSub: 'Respondo geralmente em até 24h úteis.',
+    formNameLabel: 'Nome',
+    formNameError: 'Informe seu nome (mínimo 2 caracteres).',
+    formEmailLabel: 'E-mail',
+    formEmailHint: 'Ex.: voce@empresa.com',
+    formEmailError: 'Informe um e-mail válido (ex.: voce@empresa.com).',
+    formMsgLabel: 'Mensagem / Projeto',
+    formMsgError: 'Escreva uma mensagem com pelo menos 10 caracteres.',
+    formSubmit: 'Enviar Mensagem →',
+    formSending: 'Enviando...',
+    formSent: 'Mensagem enviada com sucesso! Obrigado pelo contato.',
+    formMailtoFallback: 'Abrindo seu aplicativo de e-mail com a mensagem preenchida...',
+    formError: 'Não foi possível enviar agora. Use o e-mail direto ou tente novamente.',
     contactAvailability: 'Disponível para projetos remotos, consultoria em automação e oportunidades estratégicas.',
     copyEmailLong: 'Copiar rezendepauloh@gmail.com',
 
@@ -137,10 +209,14 @@ const TRANSLATIONS = {
     cmdGroupNav: 'IR PARA',
     cmdGroupTheme: 'TEMA',
     cmdGroupAction: 'AÇÃO',
+    cmdToggleSidebar: 'Alternar menu lateral (Ctrl+B)',
+    cmdPrintCv: 'Imprimir / Salvar CV em PDF',
 
     toastCopied: 'E-mail copiado: rezendepauloh@gmail.com',
     toastLangSwitched: 'Idioma alterado para Português (BR)',
     toastThemeSwitched: 'Tema aplicado:',
+    announceSidebarCollapsed: 'Menu lateral recolhido',
+    announceSidebarExpanded: 'Menu lateral expandido',
     announceFilterCount: (n) => `Exibindo ${n} projetos`
   },
 
@@ -150,6 +226,8 @@ const TRANSLATIONS = {
     skipToContent: 'Skip to main content',
     openMenuLabel: 'Open navigation menu',
     closeMenuLabel: 'Close menu',
+    collapseSidebarLabel: 'Collapse sidebar',
+    expandSidebarLabel: 'Expand sidebar',
     navDrawerLabel: 'Navigation menu',
     mobileNavLabel: 'Mobile navigation',
     primaryNavLabel: 'Primary navigation',
@@ -157,12 +235,17 @@ const TRANSLATIONS = {
     toggleLangAria: 'Switch language to Portuguese',
     openCmdAria: 'Open command palette (Ctrl+K)',
     closeCmdAria: 'Close command palette',
+    closeCaseAria: 'Close project details',
     selectLangAria: 'Select language',
     selectThemeAria: 'Select color theme',
     terminalCardAria: 'Technical overview in terminal format',
+    terminalModeAria: 'Switch terminal mode',
+    shellQuickAria: 'Quick terminal commands',
+    shellPlaceholder: "Type 'help' and press Enter...",
     filterProjectsAria: 'Filter projects by category',
 
     sidebarRole: 'Software Eng. • M.Sc.',
+    sidebarPrintCv: 'CV (PDF) ⎙',
     availabilityShort: 'OPEN TO PROJECTS',
     cmdTriggerText: 'Quick menu...',
     navIndexLabel: 'INDEX // WORKSPACE',
@@ -172,6 +255,7 @@ const TRANSLATIONS = {
     navProjects: 'Projects',
     navStack: 'Tech Stack',
     navExperience: 'Experience',
+    navPublications: 'Publications',
     navContact: 'Contact',
     langLabel: 'LANGUAGE // LANG',
     themeLabel: 'THEME // OMARCHY',
@@ -182,6 +266,7 @@ const TRANSLATIONS = {
     ctaProjects: 'Explore Projects →',
     ctaContact: 'Get in Touch',
     ctaCopyEmail: 'Copy Email',
+    ctaPrintCv: 'CV / PDF',
 
     specRoleKey: 'ROLE',
     specRoleVal: 'Software Engineer & Enterprise Automation Specialist',
@@ -230,6 +315,28 @@ const TRANSLATIONS = {
     filterDesktop: 'Desktop & Linux',
     filterML: 'ML & Research',
     repoLinkLabel: 'View on GitHub ↗',
+    projectDetailsBtn: 'Case Study',
+    caseProblemLabel: '01 // PROBLEM & CONTEXT',
+    caseArchLabel: '02 // ARCHITECTURE & SOLUTION',
+    caseImpactLabel: '03 // IMPACT & OUTCOMES',
+    caseTechLabel: 'TECH STACK',
+    updatedPrefix: 'Updated',
+    ghTelemetryAria: 'Live GitHub activity and metrics',
+    ghTelemetryTitle: 'GITHUB // LIVE TELEMETRY',
+    ghStatContribs: 'Contributions (12m)',
+    ghStatCommits: 'Commits (90d)',
+    ghStatRepos: 'Repositories',
+    ghStatPrs: 'Pull Requests',
+    ghStatIssues: 'Issues',
+    ghStatStars: 'Stars (★)',
+    ghHeatmapLabel: 'CONTRIBUTION HEATMAP (LAST YEAR)',
+    ghLegendLess: 'Less',
+    ghLegendMore: 'More',
+    ghRecentLabel: 'RECENT PUBLIC ACTIVITY',
+    ghEvPush: 'PUSH',
+    ghEvPr: 'PR',
+    ghEvIssue: 'ISSUE',
+    ghEvCreate: 'REPO',
 
     stackTitle: 'Tech Stack',
     stackSubtitle: 'Tools chosen for reliability, speed, and long-term maintainability in production.',
@@ -278,10 +385,46 @@ const TRANSLATIONS = {
     cmdGroupNav: 'JUMP TO',
     cmdGroupTheme: 'THEME',
     cmdGroupAction: 'ACTION',
+    cmdToggleSidebar: 'Toggle sidebar (Ctrl+B)',
+    cmdPrintCv: 'Print / Save CV as PDF',
+
+    pubTitle: 'Publications & Technical Notes',
+    pubSubtitle: 'Applied computing research and practical engineering notes from production environments.',
+    pub1Type: 'JOURNAL // PAPER',
+    pub1Title: 'Precision Livestock Monitoring & Prediction Using IoT and Machine Learning',
+    pub1Desc: 'Applied M.Sc. research (UFMS) in partnership with Embrapa Beef Cattle, combining IoT sensors, time-series preprocessing, and Python/scikit-learn predictive models.',
+    pub1Link: 'View code & research ↗',
+    pub2Type: 'CONFERENCE // SBPC',
+    pub2Title: 'Scientific Presentation — Applied Intelligence for Livestock Monitoring',
+    pub2Desc: 'Presented experimental findings and the Django web visualization architecture for field-collected data at the 71st Annual Meeting of SBPC.',
+    notesHeading: 'Engineering Notes (Expand)',
+    note1Summary: '01 · Active Directory Automation & Large-Scale Workstation Provisioning',
+    note1Body: 'Standardized images, idempotent PowerShell scripts, and .NET 8 (WPF-UI) interfaces to cut enterprise Windows workstation provisioning from hours to minutes with auditable logs and lower error rates.',
+    note2Summary: '02 · Hybrid Windows + Linux Productivity with Espanso, Rust & NLP',
+    note2Body: 'Keeping a single source of truth for snippets, native dynamic forms, and text assistance across teams running both Windows 11 and Linux Wayland (Pop!_OS COSMIC), combining Espanso, native modules, and Python.',
+    note3Summary: '03 · From Data Center Ops to Software Engineering: Pragmatic Observability',
+    note3Body: 'Lessons from mission-critical infrastructure (MPMS, UFMS, CGI/Enersul, TJMS): reproducible Docker containers, verifiable backup routines, and internal tools designed around real operator ergonomics.',
+
+    formKicker: 'DIRECT MESSAGE // SEND_MSG',
+    formSub: 'Usually replies within 24 business hours.',
+    formNameLabel: 'Name',
+    formNameError: 'Please enter your name (at least 2 characters).',
+    formEmailLabel: 'Email',
+    formEmailHint: 'e.g. you@company.com',
+    formEmailError: 'Please enter a valid email address (e.g. you@company.com).',
+    formMsgLabel: 'Message / Project',
+    formMsgError: 'Please write a message of at least 10 characters.',
+    formSubmit: 'Send Message →',
+    formSending: 'Sending...',
+    formSent: 'Message sent successfully! Thanks for reaching out.',
+    formMailtoFallback: 'Opening your email client with the pre-filled message...',
+    formError: 'Could not send right now. Please email directly or try again.',
 
     toastCopied: 'Email copied: rezendepauloh@gmail.com',
     toastLangSwitched: 'Language switched to English (US)',
     toastThemeSwitched: 'Theme applied:',
+    announceSidebarCollapsed: 'Sidebar collapsed',
+    announceSidebarExpanded: 'Sidebar expanded',
     announceFilterCount: (n) => `Showing ${n} projects`
   }
 };
@@ -301,6 +444,18 @@ const PROJECTS = [
     desc: {
       pt: 'Plataforma de automação e classificação inteligente de chamados de TI desenvolvida para o Ministério Público de MS.',
       en: 'Automation and intelligent classification platform for IT support tickets built for MPMS.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Triagem manual de alto volume de chamados técnicos gerava filas, retrabalho na categorização e dificuldade para acompanhar SLAs e gargalos por setor.',
+        architecture: 'Aplicação web em Python + Streamlit containerizada em Docker, com persistência relacional em PostgreSQL, pipelines de classificação inteligente e painéis de acompanhamento operacional.',
+        impact: 'Agilidade na triagem diária da bancada de TI, padronização de categorias e visibilidade em tempo real da fila de atendimento.'
+      },
+      en: {
+        problem: 'Manual triage of high-volume IT support tickets created queues, inconsistent categorization, and poor visibility into operational bottlenecks.',
+        architecture: 'Containerized Python + Streamlit web platform backed by PostgreSQL and Docker, featuring automated classification workflows and live operational dashboards.',
+        impact: 'Faster daily service-desk triage, consistent ticket routing, and clear real-time SLA visibility.'
+      }
     }
   },
   {
@@ -317,6 +472,18 @@ const PROJECTS = [
     desc: {
       pt: 'Aplicação desktop corporativa com visual Fluent Mica para gestão de ambientes de trabalho e produtividade no Windows 11.',
       en: 'Corporate Fluent Mica desktop application for workspace management and productivity on Windows 11.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Configuração de ambientes corporativos e rotinas administrativas exigiam múltiplos scripts espalhados e comandos manuais propensos a erro.',
+        architecture: 'Cliente nativo Windows 11 em C# / .NET 8 com WPF-UI (Fluent Mica), orquestrando módulos PowerShell idempotentes com feedback visual imediato e logs estruturados.',
+        impact: 'Interface única, rápida e amigável para a equipe técnica executar provisionamento e diagnósticos com segurança.'
+      },
+      en: {
+        problem: 'Managing corporate workspaces and administrative routines relied on scattered scripts and error-prone manual steps.',
+        architecture: 'Native Windows 11 desktop app built with C# / .NET 8 and WPF-UI (Fluent Mica), orchestrating idempotent PowerShell modules with structured logs.',
+        impact: 'Unified, fast, operator-friendly desktop hub for safe provisioning and diagnostics.'
+      }
     }
   },
   {
@@ -333,6 +500,18 @@ const PROJECTS = [
     desc: {
       pt: 'Suíte multiplataforma (Windows & Linux) de respostas técnicas, formulários dinâmicos nativos e corretor assistido por NLP.',
       en: 'Cross-platform (Windows & Linux) productivity suite with native dynamic forms and NLP-assisted technical replies.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Equipes de atendimento digitavam repetidamente procedimentos técnicos longos em sistemas distintos, tanto em Windows quanto em Linux.',
+        architecture: 'Base unificada de gatilhos Espanso integrada a formulários nativos (.NET 8 no Windows e utilitários Rust/Linux) e scripts Python com NLP para padronização e revisão textual.',
+        impact: 'Redução drástica do tempo de resposta em chamados e comunicação técnica muito mais consistente entre plataformas.'
+      },
+      en: {
+        problem: 'Support engineers repeatedly typed long technical procedures across different ticketing systems on both Windows and Linux.',
+        architecture: 'Unified Espanso trigger library paired with native dynamic forms (.NET 8 on Windows, Rust/Linux utilities) and Python NLP text-assistance scripts.',
+        impact: 'Significantly faster ticket responses and consistent technical communication across operating systems.'
+      }
     }
   },
   {
@@ -349,6 +528,18 @@ const PROJECTS = [
     desc: {
       pt: 'Robô de varredura automatizada em fontes oficiais e central inteligente de editais com armazenamento incremental em SQLite.',
       en: 'Automated scraping and monitoring tool for official government gazettes with incremental SQLite storage.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Acompanhar manualmente publicações diárias em editais e diários oficiais consumia tempo e trazia risco de perder prazos importantes.',
+        architecture: 'Crawler automatizado em Python com normalização de texto, deduplicação incremental em SQLite e interface Streamlit para busca e gestão de alertas.',
+        impact: 'Monitoramento contínuo e confiável em segundos, eliminando buscas manuais repetitivas.'
+      },
+      en: {
+        problem: 'Manually checking daily official gazettes and public notices was slow and risked missing critical publications.',
+        architecture: 'Automated Python scraper with text normalization, incremental SQLite deduplication, and a Streamlit search & alert dashboard.',
+        impact: 'Reliable automated monitoring in seconds, eliminating repetitive manual checks.'
+      }
     }
   },
   {
@@ -365,6 +556,18 @@ const PROJECTS = [
     desc: {
       pt: 'Plataforma financeira em Python para consolidação de carteira, análise de desempenho e acompanhamento de investimentos pessoais.',
       en: 'Python financial intelligence dashboard for portfolio tracking, consolidation, and performance analysis.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Ativos distribuídos em múltiplas corretoras e planilhas dificultavam a visão consolidada de alocação, rentabilidade e histórico patrimonial.',
+        architecture: 'Dashboard analítico em Python + Streamlit com banco local SQLite e sincronização com Google Sheets para ingestão simples e visualização interativa.',
+        impact: 'Visão clara e auditável da carteira completa com atualização rápida e zero dependência de plataformas fechadas.'
+      },
+      en: {
+        problem: 'Assets spread across multiple brokers and spreadsheets made it hard to track consolidated allocation, returns, and net-worth history.',
+        architecture: 'Python + Streamlit analytical dashboard combining local SQLite persistence with Google Sheets synchronization.',
+        impact: 'Clear, auditable portfolio overview with fast updates and full data ownership.'
+      }
     }
   },
   {
@@ -381,6 +584,18 @@ const PROJECTS = [
     desc: {
       pt: 'Provisionamento automatizado de ambiente de desenvolvimento Linux com Pop!_OS COSMIC, Wayland, Docker e WinApps.',
       en: 'Automated Linux developer workstation provisioning featuring Pop!_OS COSMIC, Wayland, Docker, and WinApps.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Reconstruir uma estação de desenvolvimento Linux completa do zero (ferramentas CLI, Docker, Wayland, WinApps e dotfiles) era lento e sujeito a divergências.',
+        architecture: 'Scripts Shell idempotentes e utilitários para Pop!_OS COSMIC, integrando Docker, toolchains Rust/Python/Node e suporte híbrido a apps Windows via WinApps.',
+        impact: 'Ambiente de engenharia reproduzível de ponta a ponta em poucos minutos após uma instalação limpa.'
+      },
+      en: {
+        problem: 'Rebuilding a full Linux developer workstation from scratch (CLI tools, Docker, Wayland, WinApps, dotfiles) was slow and inconsistent.',
+        architecture: 'Idempotent Shell provisioning scripts tailored for Pop!_OS COSMIC, wiring Docker, Rust/Python/Node toolchains, and WinApps.',
+        impact: 'Fully reproducible engineering workstation ready in minutes after a clean OS install.'
+      }
     }
   },
   {
@@ -397,6 +612,18 @@ const PROJECTS = [
     desc: {
       pt: 'Sistema preditivo desenvolvido no mestrado (UFMS) para a Embrapa Gado de Corte aplicando IoT e aprendizado de máquina.',
       en: 'Master’s thesis predictive system built at UFMS for Embrapa Beef Cattle using IoT and machine learning.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Necessidade de transformar dados brutos de sensores IoT em campo (Embrapa Gado de Corte) em previsões úteis e acessíveis para apoio à decisão na pecuária de precisão.',
+        architecture: 'Pipeline de ML em Python + scikit-learn integrado a uma aplicação web Django para ingestão, visualização e análise preditiva de dados zootécnicos.',
+        impact: 'Dissertação de Mestrado concluída na UFMS, artigo publicado na Brazilian Journal of Development e trabalho apresentado na 71ª SBPC.'
+      },
+      en: {
+        problem: 'Turning raw field IoT sensor streams at Embrapa Beef Cattle into actionable predictions for precision livestock farming.',
+        architecture: 'Python + scikit-learn machine learning pipeline integrated into a Django web application for ingestion, visualization, and prediction.',
+        impact: 'Completed M.Sc. thesis at UFMS, peer-reviewed paper in Brazilian Journal of Development, and presentation at the 71st SBPC.'
+      }
     }
   }
 ];
@@ -417,14 +644,18 @@ const SECTION_PATHS = {
   projects: '~/projetos',
   stack: '~/stack',
   experience: '~/carreira',
+  publications: '~/papers',
   contact: '~/contato'
 };
 
 // State
 let currentLang = document.documentElement.dataset.lang === 'en' ? 'en' : 'pt';
 let currentTheme = document.documentElement.dataset.theme || 'tokyo-night';
+let sidebarCollapsed = document.documentElement.dataset.sidebar === 'collapsed';
 let currentFilter = 'all';
 let toastTimer = null;
+let ghRepoStats = {};
+let ghTelemetryData = null;
 
 // DOM refs
 const srAnnouncer = document.getElementById('sr-announcer');
@@ -433,6 +664,8 @@ const projectsGrid = document.getElementById('projects-grid');
 const waybarCwd = document.getElementById('waybar-cwd');
 const waybarThemeLabel = document.getElementById('waybar-theme-label');
 const waybarClock = document.getElementById('waybar-clock');
+const desktopSidebar = document.getElementById('desktop-sidebar');
+const sidebarToggleBtn = document.getElementById('sidebar-toggle');
 
 // ============================================================================
 // Utilities: Announcements & Toast
@@ -461,6 +694,17 @@ function showToast(message) {
 // Localization (PT-BR / EN-US)
 // ============================================================================
 
+function formatRepoDate(iso) {
+  if (!iso) return '';
+  try {
+    const date = new Date(iso);
+    const locale = currentLang === 'en' ? 'en-US' : 'pt-BR';
+    return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric' }).format(date);
+  } catch (_) {
+    return '';
+  }
+}
+
 function renderProjects() {
   if (!projectsGrid) return;
   const dict = TRANSLATIONS[currentLang];
@@ -470,6 +714,17 @@ function renderProjects() {
 
   projectsGrid.innerHTML = visible.map((project) => {
     const tags = project.tech.map((t) => `<li>${t}</li>`).join('');
+    const stats = ghRepoStats[project.slug];
+    const statsHtml = stats
+      ? `
+        <div class="project-stats">
+          <span class="project-stat-pill" title="GitHub Stars">★ ${stats.stars}</span>
+          ${stats.language ? `<span class="project-stat-pill">${stats.language}</span>` : ''}
+          ${stats.pushedAt ? `<span>${dict.updatedPrefix}: ${formatRepoDate(stats.pushedAt)}</span>` : ''}
+        </div>
+      `
+      : '';
+
     return `
       <article class="project-card">
         <div class="project-header">
@@ -478,17 +733,28 @@ function renderProjects() {
         </div>
         <h3 class="project-title">${project.title[currentLang]}</h3>
         <p class="project-desc">${project.desc[currentLang]}</p>
+        ${statsHtml}
         <ul role="list" class="tag-list">${tags}</ul>
         <div class="project-footer">
-          <a
-            href="${project.url}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="project-link"
-            aria-label="${dict.repoLinkLabel} — ${project.title[currentLang]}"
-          >
-            ${dict.repoLinkLabel}
-          </a>
+          <div class="project-actions">
+            <button
+              type="button"
+              class="project-detail-btn"
+              data-open-case="${project.slug}"
+              aria-label="${dict.projectDetailsBtn} — ${project.title[currentLang]}"
+            >
+              ${dict.projectDetailsBtn}
+            </button>
+            <a
+              href="${project.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="project-link"
+              aria-label="${dict.repoLinkLabel} — ${project.title[currentLang]}"
+            >
+              ${dict.repoLinkLabel}
+            </a>
+          </div>
           <span class="project-repo-slug">${project.slug}</span>
         </div>
       </article>
@@ -537,7 +803,9 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
     span.textContent = lang === 'pt' ? 'EN' : 'PT';
   });
 
+  syncSidebarToggleUi();
   renderProjects();
+  renderGitHubTelemetry();
 
   if (persist) {
     try {
@@ -600,7 +868,71 @@ window.addEventListener('storage', (event) => {
   if (event.key === 'phr-lang' && event.newValue && TRANSLATIONS[event.newValue]) {
     applyLanguage(event.newValue, { persist: false, notify: false });
   }
+  if (event.key === 'phr-sidebar') {
+    applySidebarState(event.newValue === 'collapsed', { persist: false, notify: false });
+  }
 });
+
+// ============================================================================
+// Desktop Collapsible Sidebar
+// ============================================================================
+
+function syncSidebarToggleUi() {
+  if (sidebarToggleBtn) {
+    const dict = TRANSLATIONS[currentLang];
+    sidebarToggleBtn.setAttribute('aria-expanded', String(!sidebarCollapsed));
+    sidebarToggleBtn.setAttribute(
+      'aria-label',
+      sidebarCollapsed ? dict.expandSidebarLabel : dict.collapseSidebarLabel
+    );
+  }
+  if (desktopSidebar) {
+    desktopSidebar.inert = sidebarCollapsed;
+  }
+}
+
+function applySidebarState(collapsed, { persist = true, notify = false } = {}) {
+  sidebarCollapsed = Boolean(collapsed);
+  if (sidebarCollapsed) {
+    document.documentElement.dataset.sidebar = 'collapsed';
+  } else {
+    delete document.documentElement.dataset.sidebar;
+  }
+
+  syncSidebarToggleUi();
+
+  if (persist) {
+    try {
+      localStorage.setItem('phr-sidebar', sidebarCollapsed ? 'collapsed' : 'expanded');
+    } catch (_) { /* ignore storage restrictions */ }
+  }
+
+  if (notify) {
+    const dict = TRANSLATIONS[currentLang];
+    announce(sidebarCollapsed ? dict.announceSidebarCollapsed : dict.announceSidebarExpanded);
+  }
+}
+
+function initDesktopSidebar() {
+  if (!sidebarToggleBtn || !desktopSidebar) return;
+
+  applySidebarState(sidebarCollapsed, { persist: false, notify: false });
+
+  sidebarToggleBtn.addEventListener('click', () => {
+    applySidebarState(!sidebarCollapsed, { persist: true, notify: true });
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') {
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag === 'INPUT' || activeTag === 'TEXTAREA') return;
+      if (window.matchMedia('(min-width: 960px)').matches) {
+        event.preventDefault();
+        applySidebarState(!sidebarCollapsed, { persist: true, notify: true });
+      }
+    }
+  });
+}
 
 // ============================================================================
 // Mobile Navigation Drawer (<dialog> with scroll-snap & fallbacks)
@@ -770,8 +1102,11 @@ function initCommandPalette() {
       { label: `04 · ${d.navProjects}`, tag: d.cmdGroupNav, keywords: 'projects projetos repos github portfolio', run: () => jumpTo('#projects') },
       { label: `05 · ${d.navStack}`, tag: d.cmdGroupNav, keywords: 'stack tech python rust c# dotnet docker', run: () => jumpTo('#stack') },
       { label: `06 · ${d.navExperience}`, tag: d.cmdGroupNav, keywords: 'experience carreira trajetoria mestrado embrapa', run: () => jumpTo('#experience') },
-      { label: `07 · ${d.navContact}`, tag: d.cmdGroupNav, keywords: 'contact contato email linkedin', run: () => jumpTo('#contact') },
+      { label: `07 · ${d.navPublications}`, tag: d.cmdGroupNav, keywords: 'publications publicacoes papers artigo sbpc notas', run: () => jumpTo('#publications') },
+      { label: `08 · ${d.navContact}`, tag: d.cmdGroupNav, keywords: 'contact contato email linkedin formulario', run: () => jumpTo('#contact') },
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues pt en', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
+      { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir collapse toggle', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
+      { label: d.cmdPrintCv, tag: d.cmdGroupAction, keywords: 'cv curriculo resume pdf print imprimir', run: () => window.print() },
       { label: d.copyEmailLong, tag: d.cmdGroupAction, keywords: 'copy email copiar gmail contato', run: () => copyEmail('rezendepauloh@gmail.com') },
       { label: 'GitHub (@rezendepauloh) ↗', tag: d.cmdGroupAction, keywords: 'github repos code', run: () => window.open('https://github.com/rezendepauloh', '_blank', 'noopener,noreferrer') },
       { label: 'LinkedIn (in/rezendepaulo) ↗', tag: d.cmdGroupAction, keywords: 'linkedin profile network', run: () => window.open('https://www.linkedin.com/in/rezendepaulo/', '_blank', 'noopener,noreferrer') }
@@ -1122,6 +1457,602 @@ function initControls() {
       copyEmail(btn.dataset.email || 'rezendepauloh@gmail.com');
     });
   });
+
+  // Print CV buttons
+  document.querySelectorAll('.print-cv-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.print();
+    });
+  });
+}
+
+// ============================================================================
+// Live GitHub Repo Stats & Telemetry (Cached in sessionStorage)
+// ============================================================================
+
+function formatRelativeDay(iso) {
+  if (!iso) return '';
+  try {
+    const date = new Date(iso);
+    const locale = currentLang === 'en' ? 'en-US' : 'pt-BR';
+    return new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short' }).format(date);
+  } catch (_) {
+    return '';
+  }
+}
+
+function renderGitHubTelemetry() {
+  if (!ghTelemetryData) return;
+  const dict = TRANSLATIONS[currentLang];
+  const { summary, contributions, recentActivity } = ghTelemetryData;
+
+  const setStat = (id, val) => {
+    const el = document.getElementById(id);
+    if (el && val !== null && val !== undefined) {
+      el.textContent = typeof val === 'number' ? val.toLocaleString(currentLang === 'en' ? 'en-US' : 'pt-BR') : String(val);
+    }
+  };
+
+  setStat('gh-stat-contribs', summary.yearContribs ?? summary.recentCommits);
+  setStat('gh-stat-commits', summary.recentCommits);
+  setStat('gh-stat-repos', summary.publicRepos);
+  setStat('gh-stat-prs', summary.prs);
+  setStat('gh-stat-issues', summary.issues);
+  setStat('gh-stat-stars', summary.totalStars);
+
+  // Contribution Heatmap
+  const heatmapBlock = document.getElementById('gh-heatmap-block');
+  const heatmapGrid = document.getElementById('gh-heatmap-grid');
+  if (heatmapBlock && heatmapGrid && Array.isArray(contributions) && contributions.length) {
+    heatmapGrid.innerHTML = contributions.map((day) => {
+      const lvl = Math.max(0, Math.min(4, Number(day.level) || 0));
+      const tip = `${day.date}: ${day.count}`;
+      return `<span class="gh-cell" data-level="${lvl}" title="${tip}"></span>`;
+    }).join('');
+    heatmapBlock.hidden = false;
+  }
+
+  // Recent Public Activity Feed
+  const actBlock = document.getElementById('gh-activity-block');
+  const actList = document.getElementById('gh-activity-list');
+  if (actBlock && actList && Array.isArray(recentActivity) && recentActivity.length) {
+    actList.innerHTML = recentActivity.map((ev) => {
+      const badgeMap = {
+        PushEvent: dict.ghEvPush,
+        PullRequestEvent: dict.ghEvPr,
+        IssuesEvent: dict.ghEvIssue,
+        CreateEvent: dict.ghEvCreate
+      };
+      const badge = badgeMap[ev.type] || 'ACT';
+      const repoShort = ev.repo.replace(`${GITHUB_USERNAME}/`, '');
+      const detail = ev.detail ? ` — ${ev.detail}` : '';
+      return `
+        <li class="gh-activity-item">
+          <span class="gh-act-main">
+            <span class="gh-act-badge">${badge}</span>
+            <a href="https://github.com/${ev.repo}" target="_blank" rel="noopener noreferrer" class="gh-act-repo">${repoShort}</a>
+            <span>${detail}</span>
+          </span>
+          <span class="gh-act-date">${formatRelativeDay(ev.createdAt)}</span>
+        </li>
+      `;
+    }).join('');
+    actBlock.hidden = false;
+  }
+}
+
+async function fetchJsonSafe(url, headers = {}) {
+  try {
+    const res = await fetch(url, { headers });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (_) {
+    return null;
+  }
+}
+
+async function initGitHubStats() {
+  try {
+    const cachedRaw = sessionStorage.getItem(GITHUB_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && cached.repos && cached.telemetry && (Date.now() - cached.fetchedAt) < GITHUB_CACHE_TTL_MS) {
+        ghRepoStats = cached.repos;
+        ghTelemetryData = cached.telemetry;
+        renderProjects();
+        renderGitHubTelemetry();
+        return;
+      }
+    }
+  } catch (_) { /* ignore cache read errors */ }
+
+  const ghHeaders = { Accept: 'application/vnd.github+json' };
+
+  const [user, repos, events, prSearch, issueSearch, contribResp] = await Promise.all([
+    fetchJsonSafe(`https://api.github.com/users/${GITHUB_USERNAME}`, ghHeaders),
+    fetchJsonSafe(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`, ghHeaders),
+    fetchJsonSafe(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=100`, ghHeaders),
+    fetchJsonSafe(`https://api.github.com/search/issues?q=author:${GITHUB_USERNAME}+type:pr&per_page=1`, ghHeaders),
+    fetchJsonSafe(`https://api.github.com/search/issues?q=author:${GITHUB_USERNAME}+type:issue&per_page=1`, ghHeaders),
+    fetchJsonSafe(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`)
+  ]);
+
+  const map = {};
+  let totalStars = 0;
+  if (Array.isArray(repos)) {
+    repos.forEach((r) => {
+      if (r && r.name) {
+        const stars = typeof r.stargazers_count === 'number' ? r.stargazers_count : 0;
+        totalStars += stars;
+        map[r.name] = {
+          stars,
+          language: r.language || '',
+          pushedAt: r.pushed_at || ''
+        };
+      }
+    });
+  }
+
+  let recentCommits = 0;
+  let eventPrs = 0;
+  let eventIssues = 0;
+  const recentActivity = [];
+
+  if (Array.isArray(events)) {
+    events.forEach((ev) => {
+      if (!ev || !ev.type) return;
+      if (ev.type === 'PushEvent') {
+        const count = Array.isArray(ev.payload?.commits) && ev.payload.commits.length
+          ? ev.payload.commits.length
+          : (ev.payload?.size || 1);
+        recentCommits += count;
+      } else if (ev.type === 'PullRequestEvent') {
+        eventPrs += 1;
+      } else if (ev.type === 'IssuesEvent') {
+        eventIssues += 1;
+      }
+
+      if (recentActivity.length < 5 && ['PushEvent', 'PullRequestEvent', 'IssuesEvent', 'CreateEvent'].includes(ev.type)) {
+        let detail = '';
+        if (ev.type === 'PushEvent') {
+          const msg = ev.payload?.commits?.[0]?.message?.split('\n')[0] || '';
+          detail = msg.length > 64 ? `${msg.slice(0, 61)}...` : msg;
+        } else if (ev.type === 'PullRequestEvent') {
+          detail = ev.payload?.pull_request?.title || ev.payload?.action || '';
+        } else if (ev.type === 'IssuesEvent') {
+          detail = ev.payload?.issue?.title || ev.payload?.action || '';
+        } else if (ev.type === 'CreateEvent') {
+          detail = ev.payload?.ref_type || '';
+        }
+        recentActivity.push({
+          type: ev.type,
+          repo: ev.repo?.name || GITHUB_USERNAME,
+          detail,
+          createdAt: ev.created_at || ''
+        });
+      }
+    });
+  }
+
+  const yearContribs = typeof contribResp?.total?.lastYear === 'number'
+    ? contribResp.total.lastYear
+    : null;
+  const contributions = Array.isArray(contribResp?.contributions)
+    ? contribResp.contributions
+    : [];
+
+  const telemetry = {
+    summary: {
+      yearContribs,
+      recentCommits,
+      publicRepos: typeof user?.public_repos === 'number' ? user.public_repos : (Array.isArray(repos) ? repos.length : null),
+      prs: typeof prSearch?.total_count === 'number' ? prSearch.total_count : eventPrs,
+      issues: typeof issueSearch?.total_count === 'number' ? issueSearch.total_count : eventIssues,
+      totalStars
+    },
+    contributions,
+    recentActivity
+  };
+
+  if (Object.keys(map).length) {
+    ghRepoStats = map;
+    renderProjects();
+  }
+
+  ghTelemetryData = telemetry;
+  renderGitHubTelemetry();
+
+  try {
+    sessionStorage.setItem(GITHUB_CACHE_KEY, JSON.stringify({
+      fetchedAt: Date.now(),
+      repos: map,
+      telemetry
+    }));
+  } catch (_) { /* ignore storage restrictions */ }
+}
+
+// ============================================================================
+// Project Case Study Modal (<dialog>)
+// ============================================================================
+
+function initProjectModal() {
+  const modal = document.getElementById('project-modal');
+  const body = document.getElementById('case-body');
+  const slugEl = document.getElementById('case-slug');
+  if (!modal || !body || !projectsGrid) return;
+
+  function openCaseStudy(slug) {
+    const project = PROJECTS.find((p) => p.slug === slug);
+    if (!project) return;
+    const dict = TRANSLATIONS[currentLang];
+    const cs = project.caseStudy[currentLang];
+    const stats = ghRepoStats[project.slug];
+    const tags = project.tech.map((t) => `<li>${t}</li>`).join('');
+
+    if (slugEl) slugEl.textContent = `${project.slug}/CASE_STUDY.md`;
+
+    const statsLine = stats
+      ? `
+        <div class="project-stats">
+          <span class="project-stat-pill">★ ${stats.stars}</span>
+          ${stats.language ? `<span class="project-stat-pill">${stats.language}</span>` : ''}
+          ${stats.pushedAt ? `<span>${dict.updatedPrefix}: ${formatRepoDate(stats.pushedAt)}</span>` : ''}
+        </div>
+      `
+      : '';
+
+    body.innerHTML = `
+      <div class="case-meta-row">
+        <span class="project-cat">${project.catLabel[currentLang]}</span>
+        <span class="project-org">${project.org}</span>
+      </div>
+      <h2 id="case-title" class="case-title">${project.title[currentLang]}</h2>
+      ${statsLine}
+      <div class="case-section-grid">
+        <div class="case-block">
+          <span class="case-block-label">${dict.caseProblemLabel}</span>
+          <p>${cs.problem}</p>
+        </div>
+        <div class="case-block">
+          <span class="case-block-label">${dict.caseArchLabel}</span>
+          <p>${cs.architecture}</p>
+        </div>
+        <div class="case-block">
+          <span class="case-block-label">${dict.caseImpactLabel}</span>
+          <p>${cs.impact}</p>
+        </div>
+      </div>
+      <div>
+        <span class="control-label">${dict.caseTechLabel}</span>
+        <ul role="list" class="tag-list" style="margin-top:0.45rem">${tags}</ul>
+      </div>
+      <div class="case-footer">
+        <span class="project-repo-slug">${project.slug}</span>
+        <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          ${dict.repoLinkLabel}
+        </a>
+      </div>
+    `;
+
+    modal.showModal();
+  }
+
+  projectsGrid.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-open-case]');
+    if (!btn) return;
+    openCaseStudy(btn.dataset.openCase);
+  });
+
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) {
+      modal.close();
+    }
+  });
+}
+
+// ============================================================================
+// Interactive Hero Terminal (fastfetch / shell mode)
+// ============================================================================
+
+function initHeroTerminal() {
+  const fetchPane = document.getElementById('terminal-fetch-pane');
+  const shellPane = document.getElementById('terminal-shell-pane');
+  const barTitle = document.getElementById('terminal-bar-title');
+  const output = document.getElementById('shell-output');
+  const form = document.getElementById('shell-form');
+  const input = document.getElementById('shell-input');
+  const tabBtns = document.querySelectorAll('[data-term-mode]');
+  if (!fetchPane || !shellPane || !output || !form || !input) return;
+
+  const history = [];
+  let historyIdx = -1;
+  let booted = false;
+
+  function appendLine(text, variant = '') {
+    const div = document.createElement('div');
+    div.className = variant ? `shell-line shell-line-${variant}` : 'shell-line';
+    div.textContent = text;
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  function setMode(mode) {
+    const isShell = mode === 'shell';
+    fetchPane.hidden = isShell;
+    shellPane.hidden = !isShell;
+    if (barTitle) {
+      barTitle.textContent = isShell
+        ? 'zsh — paulo@rezendepauloh:~'
+        : 'fastfetch — paulo@rezendepauloh';
+    }
+    tabBtns.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.termMode === mode));
+    });
+    if (isShell) {
+      if (!booted) {
+        booted = true;
+        appendLine(
+          currentLang === 'pt'
+            ? "Omarchy Portfolio Shell v2.0 — digite 'help' para listar os comandos."
+            : "Omarchy Portfolio Shell v2.0 — type 'help' to list available commands.",
+          'accent'
+        );
+      }
+      input.focus();
+    }
+  }
+
+  function runShellCommand(raw) {
+    const cmdLine = raw.trim();
+    if (!cmdLine) return;
+
+    history.push(cmdLine);
+    historyIdx = history.length;
+    appendLine(`$ ${cmdLine}`, 'cmd');
+
+    const [cmd, ...rest] = cmdLine.toLowerCase().split(/\s+/);
+    const arg = rest.join(' ');
+
+    switch (cmd) {
+      case 'help':
+        appendLine(
+          currentLang === 'pt'
+            ? 'Comandos: help, whoami, projects, skills, papers, theme <nome>, lang <pt|en>, cv, contact, fastfetch, clear'
+            : 'Commands: help, whoami, projects, skills, papers, theme <name>, lang <pt|en>, cv, contact, fastfetch, clear',
+          'accent'
+        );
+        break;
+      case 'whoami':
+        appendLine(
+          currentLang === 'pt'
+            ? 'Paulo Henrique Gonçalves Rezende — Engenheiro de Software, Especialista em Infraestrutura e Mestre em Computação Aplicada (UFMS). +13 anos em TI (MPMS, UFMS, CGI/Enersul, TJMS).'
+            : 'Paulo Henrique Gonçalves Rezende — Software Engineer, Infrastructure Specialist, and M.Sc. in Applied Computing (UFMS). 13+ years in IT (MPMS, UFMS, CGI/Enersul, TJMS).'
+        );
+        break;
+      case 'projects':
+        PROJECTS.forEach((p, i) => {
+          appendLine(`  0${i + 1}. ${p.title[currentLang]} [${p.tech.join(', ')}] — github.com/${GITHUB_USERNAME}/${p.slug}`);
+        });
+        break;
+      case 'skills':
+        appendLine('  Core: Python, TypeScript, C# (.NET 8 / WPF-UI), Rust (libcosmic), PowerShell, Bash');
+        appendLine('  Web & Data: Streamlit, Django, React/Next.js, PostgreSQL, SQLite, scikit-learn, NLP');
+        appendLine('  Infra: Docker, Linux (Pop!_OS COSMIC / Wayland), Windows 11 / AD, Azure (AZ-900)');
+        break;
+      case 'papers':
+        appendLine('  [1] Brazilian Journal of Development — IoT & Machine Learning (UFMS / Embrapa Gado de Corte)');
+        appendLine('  [2] 71ª Reunião Anual da SBPC — Apresentação científica (Campo Grande, MS)');
+        break;
+      case 'theme': {
+        const names = Object.keys(THEMES);
+        if (!arg) {
+          appendLine(`Temas disponíveis: ${names.join(', ')}`, 'muted');
+        } else if (THEMES[arg]) {
+          applyTheme(arg, { notify: true });
+          appendLine(`Tema aplicado: ${THEMES[arg].name}`, 'accent');
+        } else {
+          appendLine(`Tema desconhecido '${arg}'. Use: ${names.join(', ')}`, 'muted');
+        }
+        break;
+      }
+      case 'lang':
+        if (arg === 'pt' || arg === 'en') {
+          applyLanguage(arg, { notify: true });
+          appendLine(arg === 'pt' ? 'Idioma definido para PT-BR.' : 'Language set to EN-US.', 'accent');
+        } else {
+          appendLine('Use: lang pt  |  lang en', 'muted');
+        }
+        break;
+      case 'cv':
+      case 'print':
+        appendLine(currentLang === 'pt' ? 'Abrindo visualização de impressão / PDF...' : 'Opening print / PDF dialog...', 'accent');
+        window.print();
+        break;
+      case 'contact':
+        appendLine('  Email: rezendepauloh@gmail.com');
+        appendLine('  GitHub: https://github.com/rezendepauloh');
+        appendLine('  LinkedIn: https://www.linkedin.com/in/rezendepaulo/');
+        break;
+      case 'fastfetch':
+      case 'neofetch':
+        setMode('fetch');
+        break;
+      case 'clear':
+        output.innerHTML = '';
+        break;
+      default:
+        appendLine(
+          currentLang === 'pt'
+            ? `Comando não encontrado: '${cmd}'. Digite 'help' para ver a lista.`
+            : `Command not found: '${cmd}'. Type 'help' to see available commands.`,
+          'muted'
+        );
+    }
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setMode(btn.dataset.termMode));
+  });
+
+  document.querySelectorAll('[data-shell-cmd]').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      setMode('shell');
+      runShellCommand(chip.dataset.shellCmd);
+      input.focus();
+    });
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    runShellCommand(input.value);
+    input.value = '';
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowUp' && history.length) {
+      event.preventDefault();
+      historyIdx = Math.max(0, historyIdx - 1);
+      input.value = history[historyIdx] || '';
+    } else if (event.key === 'ArrowDown' && history.length) {
+      event.preventDefault();
+      historyIdx = Math.min(history.length, historyIdx + 1);
+      input.value = history[historyIdx] || '';
+    }
+  });
+}
+
+// ============================================================================
+// Direct Contact Form (Accessible :user-invalid + Web3Forms / mailto fallback)
+// ============================================================================
+
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  const submitBtn = document.getElementById('cf-submit');
+  const statusEl = document.getElementById('cf-status');
+  if (!form || !submitBtn || !statusEl) return;
+
+  const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+  const fields = [...form.querySelectorAll('input:not([type="checkbox"]), textarea')];
+
+  function linkError(el, shown) {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  }
+
+  function syncFieldAria(el, forceCheck = false) {
+    const invalid = supportsUserInvalid
+      ? (forceCheck ? !el.validity.valid : el.matches(':user-invalid'))
+      : (forceCheck || el.classList.contains('user-invalid-fallback')) && !el.validity.valid;
+
+    if (!supportsUserInvalid && (forceCheck || el.dataset.touched === '1')) {
+      el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+    }
+
+    el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+    linkError(el, invalid);
+  }
+
+  fields.forEach((el) => {
+    el.addEventListener('blur', () => {
+      el.dataset.touched = '1';
+      syncFieldAria(el);
+    });
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true' || el.dataset.touched === '1') {
+        syncFieldAria(el);
+      }
+    });
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const dict = TRANSLATIONS[currentLang];
+    statusEl.textContent = '';
+    statusEl.removeAttribute('data-state');
+
+    let firstInvalid = null;
+    fields.forEach((el) => {
+      el.dataset.touched = '1';
+      if (!supportsUserInvalid) {
+        el.classList.toggle('user-invalid-fallback', !el.validity.valid);
+      }
+      if (!el.validity.valid && !firstInvalid) {
+        firstInvalid = el;
+      }
+      syncFieldAria(el, true);
+    });
+
+    if (firstInvalid) {
+      form.reportValidity();
+      firstInvalid.focus();
+      return;
+    }
+
+    const name = form.elements.name.value.trim();
+    const email = form.elements.email.value.trim();
+    const message = form.elements.message.value.trim();
+    const botcheck = form.elements.botcheck?.checked || false;
+    if (botcheck) return;
+
+    // Graceful mailto fallback while Web3Forms access key is not configured
+    if (!CONTACT_FORM_CONFIG.web3formsAccessKey) {
+      const subject = encodeURIComponent(`[Portfólio] Contato de ${name}`);
+      const body = encodeURIComponent(`Nome: ${name}\nE-mail: ${email}\n\n${message}`);
+      statusEl.textContent = dict.formMailtoFallback;
+      window.location.href = `mailto:rezendepauloh@gmail.com?subject=${subject}&body=${body}`;
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = dict.formSending;
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          access_key: CONTACT_FORM_CONFIG.web3formsAccessKey,
+          subject: `[Portfólio] Mensagem de ${name}`,
+          from_name: name,
+          name,
+          email,
+          message,
+          botcheck: ''
+        })
+      });
+
+      const result = await response.json();
+      if (response.ok && result.success) {
+        statusEl.textContent = dict.formSent;
+        showToast(dict.formSent);
+        form.reset();
+        fields.forEach((el) => {
+          delete el.dataset.touched;
+          el.classList.remove('user-invalid-fallback');
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+        });
+      } else {
+        statusEl.dataset.state = 'error';
+        statusEl.textContent = dict.formError;
+      }
+    } catch (_) {
+      statusEl.dataset.state = 'error';
+      statusEl.textContent = dict.formError;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = TRANSLATIONS[currentLang].formSubmit;
+    }
+  });
 }
 
 // ============================================================================
@@ -1130,9 +2061,14 @@ function initControls() {
 
 applyTheme(currentTheme, { persist: false, notify: false });
 applyLanguage(currentLang, { persist: false, notify: false });
+initDesktopSidebar();
 initControls();
 initDrawer();
 initScrollspy();
 initCommandPalette();
+initHeroTerminal();
+initProjectModal();
+initGitHubStats();
+initContactForm();
 initPixelField();
 initClock();
