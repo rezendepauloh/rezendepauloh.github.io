@@ -214,6 +214,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.65;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -282,7 +283,7 @@ section:focus {
 
 .app-shell {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: 100dvh;
 }
 
@@ -1058,6 +1059,8 @@ kbd {
 
 /* Fastfetch Terminal Card */
 .terminal-window {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   background: color-mix(in oklab, var(--bg) 94%, transparent);
   border: 1px solid var(--border-strong);
   box-shadow: 6px 6px 0 0 color-mix(in oklab, var(--border-subtle) 85%, transparent);
@@ -1065,6 +1068,7 @@ kbd {
 
 .terminal-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -2044,6 +2048,7 @@ kbd {
 
 .terminal-mode-switch {
   display: inline-flex;
+  flex-shrink: 0;
   border: 1px solid var(--border-strong);
   background: var(--bg-deep);
 }
@@ -2089,11 +2094,16 @@ kbd {
 }
 
 .shell-output {
-  max-block-size: 230px;
+  min-block-size: 160px;
+  block-size: 210px;
+  max-block-size: 520px;
+  resize: vertical;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: grid;
+  align-content: start;
   gap: 0.45rem;
+  padding-inline-end: 0.35rem;
   line-height: 1.5;
 }
 
@@ -2605,11 +2615,95 @@ kbd {
 }
 
 /* ==========================================================================
+   Open Source Contributions Block
+   ========================================================================== */
+
+.oss-block {
+  margin-block-start: 1.75rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.oss-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+}
+
+.oss-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.oss-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1rem;
+}
+
+.oss-card {
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 0.6rem;
+  padding: 1.15rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 3px solid var(--accent-2);
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+
+.oss-card:hover {
+  border-color: var(--brand);
+  transform: translateY(-2px);
+}
+
+.oss-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.oss-card-top .tl-badge {
+  margin-block-end: 0;
+}
+
+.oss-card h3 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.oss-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.oss-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px dashed var(--border-subtle);
+}
+
+/* ==========================================================================
    GitHub Live Telemetry Panel & 8-Bit Contribution Heatmap
    ========================================================================== */
 
 .gh-telemetry {
   margin-block-start: 1.75rem;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   background: var(--surface);
   border: 1px solid var(--border-strong);
   box-shadow: 5px 5px 0 0 color-mix(in oklab, var(--border-subtle) 85%, transparent);
@@ -2683,6 +2777,7 @@ kbd {
 .gh-heatmap-block,
 .gh-activity-block {
   padding: 1rem 1.1rem;
+  min-inline-size: 0;
   display: grid;
   gap: 0.7rem;
 }
@@ -2722,7 +2817,10 @@ kbd {
 }
 
 .gh-heatmap-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-block-end: 0.25rem;
 }
 
@@ -2785,11 +2883,14 @@ kbd {
 }
 
 .gh-act-main {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.35rem 0.5rem;
   min-inline-size: 0;
+  flex: 1 1 220px;
   color: var(--text-secondary);
+  overflow-wrap: anywhere;
 }
 
 .gh-act-badge {
@@ -2950,6 +3051,7 @@ kbd {
   }
 
   .project-card,
+  .oss-card,
   .service-card,
   .timeline-item,
   .credential-card,

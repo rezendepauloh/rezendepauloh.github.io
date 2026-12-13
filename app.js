@@ -102,7 +102,7 @@ const TRANSLATIONS = {
 
     projectsTitle: 'Projetos em Destaque',
     projectsSubtitle: 'Sistemas reais construídos para automação de TI, produtividade nativa, análise financeira e pesquisa aplicada.',
-    filterAll: 'Todos (7)',
+    filterAll: 'Todos (8)',
     filterAutomation: 'Automação',
     filterWebData: 'Web & Dados',
     filterDesktop: 'Desktop & Linux',
@@ -114,6 +114,14 @@ const TRANSLATIONS = {
     caseImpactLabel: '03 // IMPACTO & RESULTADOS',
     caseTechLabel: 'STACK UTILIZADA',
     updatedPrefix: 'Atualizado',
+    ossKicker: 'OPEN SOURCE // CONTRIBUIÇÕES',
+    ossSubtitle: 'Participação ativa em projetos open source em Rust (ecossistema Artcraft / Storytold).',
+    ossWordcraftBadge: 'ISSUES & PULL REQUESTS',
+    ossWordcraftDesc: 'Reimplementação open source do Microsoft Word em Rust puro. Contribuições com abertura de issues e submissão de pull requests.',
+    ossWordcraftLink: 'Ver repositório (WordCraft) ↗',
+    ossPdfcraftBadge: 'ISSUES & QA',
+    ossPdfcraftDesc: 'Leitor e editor de PDF open source escrito do zero em Rust puro. Contribuições com relato técnico de issues, testes e feedback de uso.',
+    ossPdfcraftLink: 'Ver repositório (PdfCraft) ↗',
     ghTelemetryAria: 'Atividade e métricas ao vivo do GitHub',
     ghTelemetryTitle: 'GITHUB // TELEMETRIA AO VIVO',
     ghStatContribs: 'Contribuições (12m)',
@@ -309,7 +317,7 @@ const TRANSLATIONS = {
 
     projectsTitle: 'Featured Projects',
     projectsSubtitle: 'Production software built for IT automation, native productivity, financial intelligence, and applied research.',
-    filterAll: 'All (7)',
+    filterAll: 'All (8)',
     filterAutomation: 'Automation',
     filterWebData: 'Web & Data',
     filterDesktop: 'Desktop & Linux',
@@ -321,6 +329,14 @@ const TRANSLATIONS = {
     caseImpactLabel: '03 // IMPACT & OUTCOMES',
     caseTechLabel: 'TECH STACK',
     updatedPrefix: 'Updated',
+    ossKicker: 'OPEN SOURCE // CONTRIBUTIONS',
+    ossSubtitle: 'Active contributions to pure-Rust open-source projects (Artcraft / Storytold ecosystem).',
+    ossWordcraftBadge: 'ISSUES & PULL REQUESTS',
+    ossWordcraftDesc: 'Open-source, clean-room reimplementation of Microsoft Word in pure Rust. Contributions via bug/feature issues and pull requests.',
+    ossWordcraftLink: 'View repository (WordCraft) ↗',
+    ossPdfcraftBadge: 'ISSUES & QA',
+    ossPdfcraftDesc: 'Open-source PDF reader and editor written from scratch in pure Rust. Contributions via technical issue reports, testing, and usability feedback.',
+    ossPdfcraftLink: 'View repository (PdfCraft) ↗',
     ghTelemetryAria: 'Live GitHub activity and metrics',
     ghTelemetryTitle: 'GITHUB // LIVE TELEMETRY',
     ghStatContribs: 'Contributions (12m)',
@@ -595,6 +611,34 @@ const PROJECTS = [
         problem: 'Rebuilding a full Linux developer workstation from scratch (CLI tools, Docker, Wayland, WinApps, dotfiles) was slow and inconsistent.',
         architecture: 'Idempotent Shell provisioning scripts tailored for Pop!_OS COSMIC, wiring Docker, Rust/Python/Node toolchains, and WinApps.',
         impact: 'Fully reproducible engineering workstation ready in minutes after a clean OS install.'
+      }
+    }
+  },
+  {
+    slug: 'umbrelos-scripts',
+    url: 'https://github.com/rezendepauloh/umbrelos-scripts',
+    categories: ['desktop-linux', 'automation'],
+    org: 'SELF-HOSTING // LINUX',
+    tech: ['Shell', 'Bash', 'UmbrelOS', 'Docker'],
+    catLabel: { pt: 'INFRA // SELF-HOSTING', en: 'INFRA // SELF-HOSTING' },
+    title: {
+      pt: 'UmbrelOS Scripts',
+      en: 'UmbrelOS Scripts'
+    },
+    desc: {
+      pt: 'Coleção de scripts Shell para automação, manutenção e operação prática de servidores domésticos rodando UmbrelOS.',
+      en: 'Collection of Shell scripts for automating, maintaining, and operating self-hosted UmbrelOS home servers.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Tarefas recorrentes de administração, ajustes de serviços e manutenção em servidores self-hosted com UmbrelOS demandavam comandos manuais repetitivos via SSH.',
+        architecture: 'Scripts Shell/Bash enxutos e reutilizáveis voltados ao ecossistema UmbrelOS e containers Docker, organizados para execução rápida e previsível.',
+        impact: 'Administração mais ágil, padronizada e segura do servidor pessoal, reduzindo retrabalho operacional no dia a dia.'
+      },
+      en: {
+        problem: 'Recurring administration, service tweaks, and maintenance on self-hosted UmbrelOS servers required repetitive manual SSH commands.',
+        architecture: 'Clean, reusable Shell/Bash automation scripts tailored for UmbrelOS and Dockerized home-server services.',
+        impact: 'Faster, repeatable, and safer home-server operations with minimal manual overhead.'
       }
     }
   },
