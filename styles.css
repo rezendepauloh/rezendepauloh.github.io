@@ -1163,13 +1163,13 @@ kbd {
 }
 
 .ascii-art {
+  display: block;
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  line-height: 1.15;
+  width: min(100%, 11.5rem);
+  height: auto;
   color: var(--brand);
   user-select: none;
-  overflow-x: auto;
+  flex-shrink: 0;
 }
 
 .fetch-specs {
