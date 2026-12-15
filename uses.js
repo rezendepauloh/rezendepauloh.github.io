@@ -253,8 +253,19 @@ const shell = createWorkspaceShell({
       usesTitlePrefix: 'Meu Setup',
       usesSubtitle: 'Hardware real, periféricos, cadeira XT Racer, sistemas operacionais, dotfiles e homelab Blackview MP100 Pro que uso diariamente para engenharia, automação e produtividade.',
       u3dTitle: 'Workstation 3D Interativa (WebGL2)',
-      u3dSubtitle: 'Arraste para girar, use o scroll para zoom e clique no PC Rig, Monitor Ultrawide, TV superior, Server MP100 Pro, Suporte Duplo de Headsets, Teclado Redragon Horus Pro, Mouse G502 X ou Cadeira XT Racer para ver as specs reais.',
+      u3dSubtitle: 'Arraste para girar, use o scroll ou gesto de pinça para zoom e clique no PC Rig, Monitor Ultrawide, TV superior, Server MP100 Pro, Suporte Duplo de Headsets, Teclado Redragon Horus Pro, Mouse G502 X ou Cadeira XT Racer para ver as specs reais.',
       u3dCamAria: 'Controles de câmera 3D',
+      u3dCamMonitors: 'Monitores',
+      u3dCamHeadsets: 'Headsets',
+      u3dTourBtn: '▶ Tour',
+      u3dTourStopBtn: '■ Parar',
+      u3dLightTheme: '💡 Tema',
+      u3dLightRainbow: '🌈 RGB',
+      u3dLightNeon: '⚡ Neon',
+      u3dLightStudio: '☀ Studio',
+      u3dShotSaved: '📷 Screenshot salvo (PNG)',
+      u3dMaxBtn: '⛶ Maximizar',
+      u3dMinBtn: '✕ Fechar',
       u3dHoverHint: 'Clique no PC Rig, Server, Headsets, Horus Pro, G502 X, XT Racer ou Telas',
       u3dInspectPrefix: 'Clique para inspecionar:',
       u3dFallback: 'WebGL2 indisponível neste navegador.',
@@ -285,8 +296,19 @@ const shell = createWorkspaceShell({
       usesTitlePrefix: 'My Setup',
       usesSubtitle: 'Real hardware, peripherals, XT Racer chair, operating systems, dotfiles, and Blackview MP100 Pro homelab I rely on daily for engineering, automation, and productivity.',
       u3dTitle: 'Interactive 3D Workstation (WebGL2)',
-      u3dSubtitle: 'Drag to orbit, scroll to zoom, and click the PC Rig, Ultrawide Monitor, Overhead TV, MP100 Pro Server, Dual Headset Stand, Redragon Horus Pro, G502 X Mouse, or XT Racer Chair to inspect real specs.',
+      u3dSubtitle: 'Drag to orbit, scroll or pinch to zoom, and click the PC Rig, Ultrawide Monitor, Overhead TV, MP100 Pro Server, Dual Headset Stand, Redragon Horus Pro, G502 X Mouse, or XT Racer Chair to inspect real specs.',
       u3dCamAria: '3D camera presets',
+      u3dCamMonitors: 'Monitors',
+      u3dCamHeadsets: 'Headsets',
+      u3dTourBtn: '▶ Tour',
+      u3dTourStopBtn: '■ Stop',
+      u3dLightTheme: '💡 Theme',
+      u3dLightRainbow: '🌈 RGB',
+      u3dLightNeon: '⚡ Neon',
+      u3dLightStudio: '☀ Studio',
+      u3dShotSaved: '📷 Screenshot saved (PNG)',
+      u3dMaxBtn: '⛶ Maximize',
+      u3dMinBtn: '✕ Close',
       u3dHoverHint: 'Click PC Rig, Server, Headsets, Horus Pro, G502 X, XT Racer, or Displays',
       u3dInspectPrefix: 'Click to inspect:',
       u3dFallback: 'WebGL2 is unavailable in this browser.',
@@ -351,13 +373,86 @@ modal?.addEventListener('click', (e) => {
   if (e.target === modal) modal.close();
 });
 
+const tourBtn = document.getElementById('cam-tour-btn');
+const lightBtn = document.getElementById('cam-light-btn');
+const zoomInBtn = document.getElementById('u3d-zoom-in');
+const zoomOutBtn = document.getElementById('u3d-zoom-out');
+const resetBtn = document.getElementById('u3d-reset-btn');
+const shotBtn = document.getElementById('u3d-shot-btn');
+
+const TOUR_STOPS = [
+  { view: 'room', pt: 'Visão Geral do Setup', en: 'Full Workstation Overview' },
+  { view: 'monitors', pt: 'Ultrawide 21:9 + TV Superior', en: '21:9 Ultrawide + Overhead TV' },
+  { view: 'pc', pt: 'PC Rig · i5-13400F + RTX 4070 SUPER', en: 'PC Rig · i5-13400F + RTX 4070 SUPER' },
+  { view: 'server', pt: 'Homelab Blackview MP100 Pro (UmbrelOS)', en: 'Blackview MP100 Pro Homelab (UmbrelOS)' },
+  { view: 'headsets', pt: 'Suporte Duplo · G733 + QCY H3S ANC', en: 'Dual Stand · G733 + QCY H3S ANC' },
+  { view: 'desk', pt: 'Horus Pro + G502 X LIGHTSPEED', en: 'Horus Pro + G502 X LIGHTSPEED' }
+];
+
+let tourTimer = null;
+let tourIndex = 0;
+
+function setActiveCamBtn(viewName) {
+  camBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.camView === viewName)));
+}
+
+function stopTour() {
+  if (!tourTimer) return;
+  clearInterval(tourTimer);
+  tourTimer = null;
+  if (tourBtn) {
+    tourBtn.setAttribute('aria-pressed', 'false');
+    tourBtn.textContent = shell.getDict().u3dTourBtn;
+  }
+  if (hoverPill) {
+    hoverPill.textContent = shell.getDict().u3dHoverHint;
+  }
+}
+
+function applyTourStop(idx) {
+  if (!sceneApi) return;
+  const stop = TOUR_STOPS[idx % TOUR_STOPS.length];
+  sceneApi.setView(stop.view);
+  setActiveCamBtn(stop.view);
+  orbitBtn?.setAttribute('aria-pressed', 'false');
+  if (hoverPill) {
+    const lang = shell.getLang();
+    hoverPill.textContent = `Tour ${idx + 1}/${TOUR_STOPS.length} · ${stop[lang]}`;
+  }
+}
+
+function startTour() {
+  if (!sceneApi) return;
+  stopTour();
+  tourIndex = 0;
+  if (tourBtn) {
+    tourBtn.setAttribute('aria-pressed', 'true');
+    tourBtn.textContent = shell.getDict().u3dTourStopBtn;
+  }
+  applyTourStop(tourIndex);
+  tourTimer = setInterval(() => {
+    tourIndex = (tourIndex + 1) % TOUR_STOPS.length;
+    applyTourStop(tourIndex);
+  }, 4200);
+}
+
 sceneApi = initSetup3D({
   canvas: document.getElementById('setup-3d-canvas'),
   fpsEl: document.getElementById('u3d-fps'),
   fallbackEl: document.getElementById('u3d-fallback'),
   onSelectItem: openSpecModal,
+  onUserInteract: () => {
+    stopTour();
+    orbitBtn?.setAttribute('aria-pressed', 'false');
+  },
+  onReset: () => {
+    stopTour();
+    setActiveCamBtn('room');
+    orbitBtn?.setAttribute('aria-pressed', 'false');
+    shell.sfx.click();
+  },
   onHoverChange: (id) => {
-    if (!hoverPill) return;
+    if (!hoverPill || tourTimer) return;
     const d = shell.getDict();
     const lang = shell.getLang();
     if (id && SETUP_SPECS[id]) {
@@ -371,8 +466,9 @@ sceneApi = initSetup3D({
 camBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
     if (!sceneApi) return;
+    stopTour();
     sceneApi.setView(btn.dataset.camView);
-    camBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    setActiveCamBtn(btn.dataset.camView);
     orbitBtn?.setAttribute('aria-pressed', 'false');
     shell.sfx.click();
   });
@@ -380,7 +476,102 @@ camBtns.forEach((btn) => {
 
 orbitBtn?.addEventListener('click', () => {
   if (!sceneApi) return;
+  stopTour();
   const next = sceneApi.setOrbit(!sceneApi.isOrbiting());
   orbitBtn.setAttribute('aria-pressed', String(next));
   shell.sfx.click();
+});
+
+tourBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  if (tourTimer) {
+    stopTour();
+  } else {
+    startTour();
+  }
+  shell.sfx.click();
+});
+
+const LIGHT_LABEL_KEYS = {
+  theme: 'u3dLightTheme',
+  rainbow: 'u3dLightRainbow',
+  neon: 'u3dLightNeon',
+  studio: 'u3dLightStudio'
+};
+
+lightBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  const mode = sceneApi.cycleLightMode();
+  const d = shell.getDict();
+  lightBtn.textContent = d[LIGHT_LABEL_KEYS[mode]] || d.u3dLightTheme;
+  lightBtn.setAttribute('aria-pressed', String(mode !== 'theme'));
+  shell.sfx.click();
+});
+
+zoomInBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  stopTour();
+  sceneApi.zoomBy(-0.65);
+  shell.sfx.click();
+});
+
+zoomOutBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  stopTour();
+  sceneApi.zoomBy(0.65);
+  shell.sfx.click();
+});
+
+resetBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  stopTour();
+  sceneApi.resetView();
+  setActiveCamBtn('room');
+  orbitBtn?.setAttribute('aria-pressed', 'false');
+  shell.sfx.click();
+});
+
+shotBtn?.addEventListener('click', () => {
+  if (!sceneApi) return;
+  const dataUrl = sceneApi.capturePng();
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `rezendepauloh-setup-3d-${Date.now()}.png`;
+  a.click();
+  shell.sfx.click();
+  if (hoverPill) {
+    const prev = hoverPill.textContent;
+    hoverPill.textContent = shell.getDict().u3dShotSaved;
+    setTimeout(() => {
+      if (hoverPill.textContent === shell.getDict().u3dShotSaved) {
+        hoverPill.textContent = tourTimer ? prev : shell.getDict().u3dHoverHint;
+      }
+    }, 2200);
+  }
+});
+
+const u3dCard = document.getElementById('u3d-card');
+const maxBtn = document.getElementById('cam-max-btn');
+let isMaximized = false;
+
+function setMaximized(next) {
+  if (!u3dCard || !maxBtn) return;
+  isMaximized = Boolean(next);
+  u3dCard.classList.toggle('is-maximized', isMaximized);
+  maxBtn.setAttribute('aria-pressed', String(isMaximized));
+  const d = shell.getDict();
+  maxBtn.textContent = isMaximized ? d.u3dMinBtn : d.u3dMaxBtn;
+  document.body.style.overflow = isMaximized ? 'hidden' : '';
+}
+
+maxBtn?.addEventListener('click', () => {
+  setMaximized(!isMaximized);
+  shell.sfx.click();
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && isMaximized && !modal?.open) {
+    setMaximized(false);
+    shell.sfx.click();
+  }
 });

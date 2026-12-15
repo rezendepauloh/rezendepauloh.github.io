@@ -344,6 +344,8 @@ function compileShader(gl, type, src) {
 const CAMERA_PRESETS = {
   room: { yaw: -0.30, pitch: 0.25, dist: 5.55, target: [0.0, 0.84, 0.06] },
   desk: { yaw: 0.02, pitch: 0.16, dist: 2.95, target: [-0.02, 1.00, -0.05] },
+  monitors: { yaw: 0.0, pitch: 0.06, dist: 2.55, target: [0.0, 1.42, -0.24] },
+  headsets: { yaw: 0.42, pitch: 0.22, dist: 1.55, target: [-1.06, 0.65, 0.22] },
   pc: { yaw: -0.76, pitch: 0.14, dist: 1.68, target: [1.42, 0.88, -0.02] },
   server: { yaw: -0.22, pitch: 0.20, dist: 1.92, target: [-1.46, 0.72, -0.14] }
 };
@@ -361,7 +363,7 @@ const HITBOXES = [
   { id: 'desk', min: [-1.85, -0.8, -0.62], max: [1.85, 0.41, 0.58] }
 ];
 
-export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverChange } = {}) {
+export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverChange, onUserInteract, onReset } = {}) {
   if (!canvas) return null;
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) {
@@ -404,11 +406,50 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
   let hoveredId = null;
   let visible = true;
   let lastVp = mat4Identity();
+  let basePalette = {};
   let palette = {};
+  let lightMode = 'theme'; // 'theme' | 'rainbow' | 'neon' | 'studio'
+
+  function hsvToRgb(h, s, v) {
+    const k = (n) => (n + h * 6) % 6;
+    const f = (n) => v - v * s * Math.max(0, Math.min(k(n), 4 - k(n), 1));
+    return [f(5), f(3), f(1)];
+  }
+
+  function applyLightMode(t = 0) {
+    if (lightMode === 'neon') {
+      palette = {
+        ...basePalette,
+        bg: [0.025, 0.025, 0.055],
+        surface: [0.09, 0.08, 0.16],
+        border: [0.22, 0.18, 0.38],
+        brand: [1.0, 0.18, 0.72],
+        accent: [0.05, 0.92, 1.0]
+      };
+    } else if (lightMode === 'rainbow') {
+      const h = (t * 0.16) % 1;
+      palette = {
+        ...basePalette,
+        brand: hsvToRgb(h, 0.85, 0.98),
+        accent: hsvToRgb((h + 0.45) % 1, 0.85, 0.98)
+      };
+    } else if (lightMode === 'studio') {
+      palette = {
+        ...basePalette,
+        bg: [0.16, 0.18, 0.23],
+        surface: [0.24, 0.27, 0.34],
+        border: [0.38, 0.42, 0.52],
+        brand: [0.98, 0.76, 0.32],
+        accent: [0.65, 0.82, 1.0]
+      };
+    } else {
+      palette = { ...basePalette };
+    }
+  }
 
   function readThemePalette() {
     const cs = getComputedStyle(document.documentElement);
-    palette = {
+    basePalette = {
       bg: hexToVec3(cs.getPropertyValue('--field-bg'), [0.055, 0.055, 0.08]),
       surface: hexToVec3(cs.getPropertyValue('--surface'), [0.12, 0.13, 0.19]),
       border: hexToVec3(cs.getPropertyValue('--border-strong'), [0.25, 0.28, 0.41]),
@@ -416,6 +457,7 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
       accent: hexToVec3(cs.getPropertyValue('--accent-2'), [0.48, 0.64, 0.97]),
       text: hexToVec3(cs.getPropertyValue('--text'), [0.75, 0.79, 0.96])
     };
+    applyLightMode(performance.now() * 0.001);
   }
   readThemePalette();
 
@@ -493,15 +535,14 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
   let fpsStamp = performance.now();
   let rafId = null;
 
-  function render(now) {
-    if (!visible) {
-      rafId = null;
-      return;
-    }
-    rafId = requestAnimationFrame(render);
+  function renderFrame(now) {
     resize();
 
     const t = now * 0.001;
+    if (lightMode === 'rainbow') {
+      applyLightMode(t);
+    }
+
     frames++;
     if (now - fpsStamp >= 500) {
       const fps = Math.round((frames * 1000) / (now - fpsStamp));
@@ -866,28 +907,87 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
     gl.depthMask(true);
   }
 
-  // Pointer Orbit + Click-to-Inspect
+  function render(now) {
+    if (!visible) {
+      rafId = null;
+      return;
+    }
+    rafId = requestAnimationFrame(render);
+    renderFrame(now);
+  }
+
+  function applyPreset(name) {
+    const p = CAMERA_PRESETS[name];
+    if (!p) return;
+    goal.yaw = p.yaw;
+    goal.pitch = p.pitch;
+    goal.dist = p.dist;
+    goal.target = [...p.target];
+    autoOrbit = false;
+  }
+
+  // Pointer Orbit + Pinch-to-Zoom + Double-Tap Reset + Click-to-Inspect
+  const activePointers = new Map();
   let dragging = false;
+  let wasPinching = false;
+  let lastPinchDist = 0;
   let downPos = { x: 0, y: 0 };
   let lastPos = { x: 0, y: 0 };
+  let lastTapTime = 0;
+  let lastTapPos = { x: 0, y: 0 };
+
+  function getPinchDistance() {
+    const pts = [...activePointers.values()];
+    if (pts.length < 2) return 0;
+    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+  }
 
   canvas.addEventListener('pointerdown', (e) => {
-    dragging = true;
-    downPos = { x: e.clientX, y: e.clientY };
-    lastPos = { x: e.clientX, y: e.clientY };
+    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
     canvas.setPointerCapture?.(e.pointerId);
+
+    if (activePointers.size === 1) {
+      dragging = true;
+      wasPinching = false;
+      downPos = { x: e.clientX, y: e.clientY };
+      lastPos = { x: e.clientX, y: e.clientY };
+    } else if (activePointers.size === 2) {
+      dragging = false;
+      wasPinching = true;
+      lastPinchDist = getPinchDistance();
+      if (typeof onUserInteract === 'function') onUserInteract();
+    }
   });
 
   canvas.addEventListener('pointermove', (e) => {
+    if (activePointers.has(e.pointerId)) {
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+
+    if (activePointers.size >= 2) {
+      const dist = getPinchDistance();
+      if (lastPinchDist > 0 && dist > 0) {
+        const delta = lastPinchDist - dist;
+        goal.dist = Math.max(1.5, Math.min(7.5, goal.dist + delta * 0.012));
+        autoOrbit = false;
+      }
+      lastPinchDist = dist;
+      return;
+    }
+
     if (dragging) {
       const dx = e.clientX - lastPos.x;
       const dy = e.clientY - lastPos.y;
       lastPos = { x: e.clientX, y: e.clientY };
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+        if (typeof onUserInteract === 'function') onUserInteract();
+      }
       goal.yaw -= dx * 0.008;
       goal.pitch = Math.max(-0.08, Math.min(1.15, goal.pitch + dy * 0.006));
       autoOrbit = false;
       return;
     }
+
     const hit = pickAt(e.clientX, e.clientY);
     if (hit !== hoveredId) {
       hoveredId = hit;
@@ -896,23 +996,58 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
     }
   });
 
-  canvas.addEventListener('pointerup', (e) => {
-    if (!dragging) return;
-    dragging = false;
-    const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
-    if (moved < 6) {
-      const hit = pickAt(e.clientX, e.clientY);
-      if (hit && typeof onSelectItem === 'function') {
-        onSelectItem(hit);
+  function handlePointerEnd(e, isCancel) {
+    activePointers.delete(e.pointerId);
+
+    if (activePointers.size < 2) {
+      lastPinchDist = 0;
+    }
+
+    if (activePointers.size === 1) {
+      const [remaining] = activePointers.values();
+      lastPos = { x: remaining.x, y: remaining.y };
+      dragging = true;
+      return;
+    }
+
+    if (activePointers.size === 0) {
+      const shouldSelect = !isCancel && dragging && !wasPinching;
+      dragging = false;
+      wasPinching = false;
+      if (shouldSelect) {
+        const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+        if (moved < 6) {
+          const now = performance.now();
+          const tapDist = Math.hypot(e.clientX - lastTapPos.x, e.clientY - lastTapPos.y);
+          if (e.pointerType === 'touch' && now - lastTapTime < 300 && tapDist < 24) {
+            lastTapTime = 0;
+            applyPreset('room');
+            if (typeof onReset === 'function') onReset();
+            return;
+          }
+          lastTapTime = now;
+          lastTapPos = { x: e.clientX, y: e.clientY };
+          const hit = pickAt(e.clientX, e.clientY);
+          if (hit && typeof onSelectItem === 'function') {
+            onSelectItem(hit);
+          }
+        }
       }
     }
-  });
+  }
 
-  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  canvas.addEventListener('pointerup', (e) => handlePointerEnd(e, false));
+  canvas.addEventListener('pointercancel', (e) => handlePointerEnd(e, true));
+
+  canvas.addEventListener('dblclick', () => {
+    applyPreset('room');
+    if (typeof onReset === 'function') onReset();
+  });
 
   canvas.addEventListener('wheel', (e) => {
     e.preventDefault();
     goal.dist = Math.max(1.5, Math.min(7.5, goal.dist + e.deltaY * 0.003));
+    if (typeof onUserInteract === 'function') onUserInteract();
   }, { passive: false });
 
   const visObs = new IntersectionObserver((entries) => {
@@ -927,15 +1062,17 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
 
   rafId = requestAnimationFrame(render);
 
+  const LIGHT_MODES = ['theme', 'rainbow', 'neon', 'studio'];
+
   return {
     setView(name) {
-      const p = CAMERA_PRESETS[name];
-      if (!p) return;
-      goal.yaw = p.yaw;
-      goal.pitch = p.pitch;
-      goal.dist = p.dist;
-      goal.target = [...p.target];
-      autoOrbit = false;
+      applyPreset(name);
+    },
+    resetView() {
+      applyPreset('room');
+    },
+    zoomBy(delta) {
+      goal.dist = Math.max(1.5, Math.min(7.5, goal.dist + delta));
     },
     setOrbit(enabled) {
       autoOrbit = Boolean(enabled);
@@ -943,6 +1080,19 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
     },
     isOrbiting() {
       return autoOrbit;
+    },
+    cycleLightMode() {
+      const idx = (LIGHT_MODES.indexOf(lightMode) + 1) % LIGHT_MODES.length;
+      lightMode = LIGHT_MODES[idx];
+      applyLightMode(performance.now() * 0.001);
+      return lightMode;
+    },
+    getLightMode() {
+      return lightMode;
+    },
+    capturePng() {
+      renderFrame(performance.now());
+      return canvas.toDataURL('image/png');
     },
     refreshTheme() {
       readThemePalette();

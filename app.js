@@ -173,6 +173,9 @@ const TRANSLATIONS = {
     credAccType: 'GRADUAÇÃO · EM ANDAMENTO',
     credAccTitle: 'Ciências Contábeis — Unigran Capital',
     credAccDesc: '6º semestre (previsão de conclusão: meados de 2028). Base em contabilidade, gestão financeira e governança aplicada à automação de processos administrativos, BI e sistemas corporativos.',
+    credNetGradType: 'GRADUAÇÃO · 2013',
+    credNetGradTitle: 'Redes de Computadores',
+    credNetGradDesc: 'Formação superior concluída em 2013 com foco em infraestrutura de redes, protocolos TCP/IP, administração de servidores Linux/Windows e segurança da informação.',
     credCertType: 'CERTIFICAÇÕES',
     credCertDesc: 'Governança de serviços de TI, boas práticas operacionais e fundamentos de arquitetura em nuvem.',
 
@@ -399,6 +402,9 @@ const TRANSLATIONS = {
     credAccType: 'BACHELOR’S · IN PROGRESS',
     credAccTitle: 'Accounting — Unigran Capital',
     credAccDesc: '6th semester (expected graduation: mid-2028). Financial management, accounting, and governance foundation applied to administrative automation, BI, and enterprise software.',
+    credNetGradType: 'UNDERGRADUATE · 2013',
+    credNetGradTitle: 'Computer Networks',
+    credNetGradDesc: 'Undergraduate degree completed in 2013 focused on network infrastructure, TCP/IP protocols, Linux/Windows server administration, and information security.',
     credCertType: 'CERTIFICATIONS',
     credCertDesc: 'IT service governance, operational best practices, and cloud architecture fundamentals.',
 

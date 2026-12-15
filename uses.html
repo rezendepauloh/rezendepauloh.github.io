@@ -151,14 +151,19 @@
             <p class="section-desc" data-i18n="u3dSubtitle">Arraste para girar, use o scroll para zoom e clique no Monitor Ultrawide, na TV superior, no PC Rig (direita), no Server Homelab (esquerda) ou na Mesa para inspecionar os detalhes.</p>
           </div>
 
-          <div class="tool-card">
+          <div class="tool-card u3d-card" id="u3d-card">
             <div class="tool-bar">
               <div class="cam-controls" role="group" aria-label="Câmeras 3D" data-i18n-aria-label="u3dCamAria">
                 <button type="button" class="shell-chip cam-btn" data-cam-view="room" aria-pressed="true">Room</button>
                 <button type="button" class="shell-chip cam-btn" data-cam-view="desk" aria-pressed="false">Desk</button>
+                <button type="button" class="shell-chip cam-btn" data-cam-view="monitors" aria-pressed="false" data-i18n="u3dCamMonitors">Monitores</button>
+                <button type="button" class="shell-chip cam-btn" data-cam-view="headsets" aria-pressed="false" data-i18n="u3dCamHeadsets">Headsets</button>
                 <button type="button" class="shell-chip cam-btn" data-cam-view="pc" aria-pressed="false">PC Rig</button>
                 <button type="button" class="shell-chip cam-btn" data-cam-view="server" aria-pressed="false">Server</button>
                 <button type="button" class="shell-chip cam-btn" id="cam-orbit-btn" aria-pressed="true">Orbit</button>
+                <button type="button" class="shell-chip cam-btn" id="cam-tour-btn" aria-pressed="false" data-i18n="u3dTourBtn">▶ Tour</button>
+                <button type="button" class="shell-chip cam-btn" id="cam-light-btn" aria-pressed="false" data-i18n="u3dLightTheme">💡 Tema</button>
+                <button type="button" class="shell-chip cam-btn" id="cam-max-btn" aria-pressed="false" data-i18n="u3dMaxBtn">⛶ Maximizar</button>
               </div>
               <span class="tool-badge" id="u3d-fps">60 FPS · WebGL2</span>
             </div>
@@ -167,6 +172,12 @@
               <canvas id="setup-3d-canvas" class="u3d-canvas" aria-label="Cena 3D interativa do setup em WebGL2"></canvas>
               <div class="u3d-hud-bottom">
                 <span id="u3d-hover-label" class="u3d-hover-pill" data-i18n="u3dHoverHint">Clique em um componente 3D para ver as specs</span>
+                <div class="u3d-quick-actions" role="group" aria-label="Controles rápidos 3D">
+                  <button type="button" class="u3d-hud-btn" id="u3d-zoom-out" title="Zoom out" aria-label="Zoom out">−</button>
+                  <button type="button" class="u3d-hud-btn" id="u3d-zoom-in" title="Zoom in" aria-label="Zoom in">+</button>
+                  <button type="button" class="u3d-hud-btn" id="u3d-reset-btn" title="Resetar câmera" aria-label="Resetar câmera">↺</button>
+                  <button type="button" class="u3d-hud-btn" id="u3d-shot-btn" title="Salvar screenshot PNG" aria-label="Salvar screenshot PNG">📷</button>
+                </div>
               </div>
               <p id="u3d-fallback" class="u3d-fallback" hidden data-i18n="u3dFallback">WebGL2 indisponível neste navegador.</p>
             </div>
