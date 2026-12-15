@@ -18,7 +18,8 @@ const shell = createWorkspaceShell({
       { id: 'clt', path: 'clt', label: { pt: 'Salário CLT', en: 'CLT Net Salary' } },
       { id: 'fire', path: 'fire', label: { pt: 'Reserva & FIRE', en: 'Emergency & FIRE' } },
       { id: 'markup', path: 'markup', label: { pt: 'Markup & Equil.', en: 'Markup & B/E' } },
-      { id: 'rates', path: 'taxas', label: { pt: 'Conversor Taxas', en: 'Rate Converter' } }
+      { id: 'rates', path: 'taxas', label: { pt: 'Conversor Taxas', en: 'Rate Converter' } },
+      { id: 'fixed-income', path: 'renda-fixa', label: { pt: 'Renda Fixa (CDB/LCI)', en: 'Fixed Income (CDB/LCI)' } }
     ]
   },
   translations: {
@@ -126,7 +127,27 @@ const shell = createWorkspaceShell({
       rtOutYear: 'Taxa Anual (% a.a.)',
       rtOutMonth: 'Taxa Mensal (% a.m.)',
       rtOutDay: 'Taxa Diária (% a.d.)',
-      rtOutSemi: 'Taxa Semestral (% a.s.)'
+      rtOutSemi: 'Taxa Semestral (% a.s.)',
+      fiTitle: 'Simulador de Renda Fixa (CDB, LCI/LCA, Pré & IPCA+)',
+      fiSubtitle: 'Calcule o rendimento aproximado bruto e líquido com tabela regressiva de IR (22,5% a 15%), IOF para prazos menores que 30 dias e opção de aportes mensais.',
+      fiType: 'Tipo de Investimento',
+      fiInitial: 'Montante Inicial (R$)',
+      fiMonthly: 'Aporte Mensal (R$)',
+      fiBaseCdi: 'CDI Atual (% a.a.)',
+      fiBaseIpca: 'IPCA Estimado (% a.a.)',
+      fiRateCdi: 'Taxa (% do CDI)',
+      fiRatePre: 'Taxa Prefixada (% a.a.)',
+      fiRateIpca: 'Juro Real + (% a.a.)',
+      fiTerm: 'Tempo de Aplicação',
+      fiUnit: 'Unidade do Prazo',
+      fiOutInvested: 'Total Investido',
+      fiOutGross: 'Valor Bruto Final',
+      fiOutGrossProfit: 'Rendimento Bruto',
+      fiOutTax: 'IR + IOF Retido',
+      fiOutNetProfit: 'Rendimento Líquido',
+      fiOutNet: 'Valor Líquido Final',
+      fiSummaryExempt: (days, grossAa, netPct) => `✓ Isento de IR e IOF (${days} dias) · Taxa efetiva: ${grossAa}% a.a. · Rentabilidade líquida no período: +${netPct}%.`,
+      fiSummaryTaxed: (days, irPct, iofText, grossAa, netAa, netPct) => `IR regressivo: ${irPct}% (${days} dias)${iofText} · Bruto: ${grossAa}% a.a. · Líquido equiv.: ${netAa}% a.a. (+${netPct}% no período).`
     },
     en: {
       docTitle: 'Finance & Accounting — Paulo Henrique Rezende | ~/financas',
@@ -232,7 +253,27 @@ const shell = createWorkspaceShell({
       rtOutYear: 'Annual Rate (% p.a.)',
       rtOutMonth: 'Monthly Rate (% p.m.)',
       rtOutDay: 'Daily Rate (% p.d.)',
-      rtOutSemi: 'Semi-Annual (% p.s.)'
+      rtOutSemi: 'Semi-Annual (% p.s.)',
+      fiTitle: 'Fixed Income Simulator (CDB, LCI/LCA, Fixed & IPCA+)',
+      fiSubtitle: 'Estimate gross and net returns using the Brazilian regressive income tax table (22.5% to 15%), IOF under 30 days, and optional monthly contributions.',
+      fiType: 'Investment Type',
+      fiInitial: 'Initial Amount',
+      fiMonthly: 'Monthly Contribution',
+      fiBaseCdi: 'Current CDI (% p.a.)',
+      fiBaseIpca: 'Estimated IPCA (% p.a.)',
+      fiRateCdi: 'Rate (% of CDI)',
+      fiRatePre: 'Fixed Rate (% p.a.)',
+      fiRateIpca: 'Real Spread + (% p.a.)',
+      fiTerm: 'Holding Period',
+      fiUnit: 'Period Unit',
+      fiOutInvested: 'Total Invested',
+      fiOutGross: 'Gross Final Value',
+      fiOutGrossProfit: 'Gross Profit',
+      fiOutTax: 'IR + IOF Tax',
+      fiOutNetProfit: 'Net Profit',
+      fiOutNet: 'Net Final Value',
+      fiSummaryExempt: (days, grossAa, netPct) => `✓ Tax-exempt LCI/LCA (${days} days) · Effective rate: ${grossAa}% p.a. · Net return in period: +${netPct}%.`,
+      fiSummaryTaxed: (days, irPct, iofText, grossAa, netAa, netPct) => `Regressive IR: ${irPct}% (${days} days)${iofText} · Gross: ${grossAa}% p.a. · Net equiv.: ${netAa}% p.a. (+${netPct}% in period).`
     }
   },
   onLangChange: () => { if (typeof rerenderAll === 'function') rerenderAll(); },
@@ -729,6 +770,168 @@ function initFinanceFavorites() {
   applyFilter();
 }
 
+// 9. SIMULADOR DE RENDA FIXA (CDB, LCI/LCA, PRÉ & IPCA+)
+const IOF_TABLE = [
+  100, 96, 93, 90, 86, 83, 80, 76, 73, 70,
+  66, 63, 60, 56, 53, 50, 46, 43, 40, 36,
+  33, 30, 26, 23, 20, 16, 13, 10, 6, 3, 0
+];
+
+function getRegressiveIrRate(days) {
+  if (days <= 180) return 0.225;
+  if (days <= 360) return 0.20;
+  if (days <= 720) return 0.175;
+  return 0.15;
+}
+
+function getIofRate(days) {
+  const d = Math.max(0, Math.floor(days));
+  if (d >= 30) return 0;
+  return (IOF_TABLE[d] ?? 0) / 100;
+}
+
+function initFixedIncome() {
+  const typeEl = document.getElementById('fi-type');
+  const initEl = document.getElementById('fi-initial');
+  const monEl = document.getElementById('fi-monthly');
+  const baseEl = document.getElementById('fi-base');
+  const rateEl = document.getElementById('fi-rate');
+  const termEl = document.getElementById('fi-term');
+  const unitEl = document.getElementById('fi-unit');
+  const baseLabelEl = document.getElementById('fi-base-label');
+  const rateLabelEl = document.getElementById('fi-rate-label');
+  const summaryEl = document.getElementById('fi-summary');
+  if (!typeEl || !initEl) return () => {};
+
+  function syncLabels() {
+    const d = shell.getDict();
+    const t = typeEl.value;
+    const baseField = baseEl?.closest('.form-field');
+    if (t === 'pre' || t === 'lci-pre') {
+      if (baseField) baseField.hidden = true;
+      if (rateLabelEl) rateLabelEl.textContent = d.fiRatePre;
+    } else if (t === 'ipca') {
+      if (baseField) baseField.hidden = false;
+      if (baseLabelEl) baseLabelEl.textContent = d.fiBaseIpca;
+      if (rateLabelEl) rateLabelEl.textContent = d.fiRateIpca;
+    } else {
+      if (baseField) baseField.hidden = false;
+      if (baseLabelEl) baseLabelEl.textContent = d.fiBaseCdi;
+      if (rateLabelEl) rateLabelEl.textContent = d.fiRateCdi;
+    }
+  }
+
+  function update() {
+    syncLabels();
+    const t = typeEl.value;
+    const isExempt = t === 'lci-cdi' || t === 'lci-pre';
+    const initial = Math.max(0, Number(initEl.value) || 0);
+    const monthly = Math.max(0, Number(monEl.value) || 0);
+    const base = Math.max(0, Number(baseEl.value) || 0);
+    const rate = Math.max(0, Number(rateEl.value) || 0);
+    const term = Math.max(1, Number(termEl.value) || 1);
+    const unit = unitEl.value;
+
+    const totalDays = unit === 'days'
+      ? Math.round(term)
+      : unit === 'years'
+        ? Math.round(term * 365)
+        : Math.round(term * 30);
+
+    let annualGross = 0;
+    if (t === 'cdb-cdi' || t === 'lci-cdi') {
+      annualGross = (base / 100) * (rate / 100);
+    } else if (t === 'pre' || t === 'lci-pre') {
+      annualGross = rate / 100;
+    } else if (t === 'ipca') {
+      annualGross = (1 + base / 100) * (1 + rate / 100) - 1;
+    }
+
+    const dailyRate = Math.pow(1 + annualGross, 1 / 365) - 1;
+
+    function calcTranche(amount, daysHeld) {
+      if (amount <= 0 || daysHeld <= 0) return { invested: amount, gross: amount, iof: 0, ir: 0 };
+      const gross = amount * Math.pow(1 + dailyRate, daysHeld);
+      const profit = Math.max(0, gross - amount);
+      if (isExempt) return { invested: amount, gross, iof: 0, ir: 0 };
+      const iof = profit * getIofRate(daysHeld);
+      const ir = (profit - iof) * getRegressiveIrRate(daysHeld);
+      return { invested: amount, gross, iof, ir };
+    }
+
+    let totalInvested = 0;
+    let totalGross = 0;
+    let totalIof = 0;
+    let totalIr = 0;
+
+    const first = calcTranche(initial, totalDays);
+    totalInvested += first.invested;
+    totalGross += first.gross;
+    totalIof += first.iof;
+    totalIr += first.ir;
+
+    if (monthly > 0 && totalDays > 30) {
+      const numDeposits = Math.floor((totalDays - 1) / 30);
+      for (let m = 1; m <= numDeposits; m++) {
+        const tr = calcTranche(monthly, totalDays - m * 30);
+        totalInvested += tr.invested;
+        totalGross += tr.gross;
+        totalIof += tr.iof;
+        totalIr += tr.ir;
+      }
+    }
+
+    const grossProfit = Math.max(0, totalGross - totalInvested);
+    const totalTax = totalIof + totalIr;
+    const netTotal = totalGross - totalTax;
+    const netProfit = Math.max(0, netTotal - totalInvested);
+    const netReturnPct = totalInvested > 0 ? (netProfit / totalInvested) * 100 : 0;
+    const equivNetAa = totalInvested > 0 && totalDays > 0
+      ? (Math.pow(netTotal / totalInvested, 365 / totalDays) - 1) * 100
+      : 0;
+
+    document.getElementById('fi-out-invested').textContent = fmtBRL(totalInvested);
+    document.getElementById('fi-out-gross').textContent = fmtBRL(totalGross);
+    document.getElementById('fi-out-gross-profit').textContent = fmtBRL(grossProfit);
+    document.getElementById('fi-out-tax').textContent = isExempt ? fmtBRL(0) : `-${fmtBRL(totalTax)}`;
+    document.getElementById('fi-out-net-profit').textContent = fmtBRL(netProfit);
+    document.getElementById('fi-out-net').textContent = fmtBRL(netTotal);
+
+    if (summaryEl) {
+      const d = shell.getDict();
+      const grossAaStr = (annualGross * 100).toFixed(2);
+      const netAaStr = equivNetAa.toFixed(2);
+      const netPctStr = netReturnPct.toFixed(2);
+      if (isExempt) {
+        summaryEl.textContent = d.fiSummaryExempt(totalDays, grossAaStr, netPctStr);
+      } else {
+        const irPct = (getRegressiveIrRate(totalDays) * 100).toFixed(1);
+        const iofRate = getIofRate(totalDays);
+        const iofText = iofRate > 0 ? ` + IOF ${(iofRate * 100).toFixed(0)}%` : '';
+        summaryEl.textContent = d.fiSummaryTaxed(totalDays, irPct, iofText, grossAaStr, netAaStr, netPctStr);
+      }
+    }
+  }
+
+  typeEl.addEventListener('change', () => {
+    const t = typeEl.value;
+    if (t === 'cdb-cdi') { baseEl.value = '13.15'; rateEl.value = '110'; }
+    else if (t === 'lci-cdi') { baseEl.value = '13.15'; rateEl.value = '93'; }
+    else if (t === 'pre') { rateEl.value = '13.5'; }
+    else if (t === 'lci-pre') { rateEl.value = '11.2'; }
+    else if (t === 'ipca') { baseEl.value = '4.5'; rateEl.value = '6.5'; }
+    update();
+  });
+
+  [initEl, monEl, baseEl, rateEl, termEl, unitEl].forEach((el) => {
+    el?.addEventListener('input', update);
+    el?.addEventListener('change', update);
+  });
+
+  update();
+  return update;
+}
+
 initFinanceFavorites();
 const u1 = initCompound();
 const u2 = initAmort();
@@ -738,4 +941,5 @@ const u5 = initCltNet();
 const u6 = initFire();
 const u7 = initMarkup();
 const u8 = initRateConverter();
-rerenderAll = () => { u1(); u2(); u3(); u4(); u5(); u6(); u7(); u8(); };
+const u9 = initFixedIncome();
+rerenderAll = () => { u1(); u2(); u3(); u4(); u5(); u6(); u7(); u8(); u9(); };

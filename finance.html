@@ -408,7 +408,7 @@
         </section>
 
         <!-- SIM 08: CONVERSOR DE TAXAS EQUIVALENTES -->
-        <section id="rates" class="page-section contact-section fin-tool-section" data-fin-id="rates" data-fin-tags="conversor taxas equivalente mensal anual diaria cdi juros" tabindex="-1">
+        <section id="rates" class="page-section fin-tool-section" data-fin-id="rates" data-fin-tags="conversor taxas equivalente mensal anual diaria cdi juros" tabindex="-1">
           <div class="section-head">
             <div class="tool-head-row">
               <span class="section-index">08 // ~/financas/conversor-taxas</span>
@@ -437,6 +437,56 @@
                 <div class="cidr-cell"><dt data-i18n="rtOutDay">Taxa Diária (% a.d.)</dt><dd id="rt-out-day">—</dd></div>
                 <div class="cidr-cell"><dt data-i18n="rtOutSemi">Taxa Semestral (% a.s.)</dt><dd id="rt-out-semi">—</dd></div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIM 09: SIMULADOR DE RENDA FIXA (CDB, LCI/LCA, PRÉ, IPCA+) -->
+        <section id="fixed-income" class="page-section contact-section fin-tool-section" data-fin-id="fixed-income" data-fin-tags="cdb rdb lci lca renda fixa cdi ipca prefixado imposto de renda ir regressivo iof investimento simulador" tabindex="-1">
+          <div class="section-head">
+            <div class="tool-head-row">
+              <span class="section-index">09 // ~/financas/renda-fixa</span>
+              <button type="button" class="tool-fav-btn" data-fav-fin="fixed-income" aria-pressed="false" title="Favoritar">☆</button>
+            </div>
+            <h2 data-i18n="fiTitle">Simulador de Renda Fixa (CDB, LCI/LCA, Pré &amp; IPCA+)</h2>
+            <p class="section-desc" data-i18n="fiSubtitle">Calcule o rendimento aproximado bruto e líquido com tabela regressiva de IR (22,5% a 15%), IOF para prazos menores que 30 dias e opção de aportes mensais.</p>
+          </div>
+          <div class="tool-card">
+            <div class="tool-body">
+              <div class="fin-inputs-grid">
+                <div class="form-field">
+                  <label for="fi-type" data-i18n="fiType">Tipo de Investimento</label>
+                  <select id="fi-type" class="tool-select">
+                    <option value="cdb-cdi" selected>CDB / RDB (% do CDI · c/ IR)</option>
+                    <option value="lci-cdi">LCI / LCA (% do CDI · Isento)</option>
+                    <option value="pre">Prefixado (% a.a. · c/ IR)</option>
+                    <option value="lci-pre">LCI / LCA Prefixada (% a.a. · Isento)</option>
+                    <option value="ipca">IPCA + Taxa (Tesouro/CDB · c/ IR)</option>
+                  </select>
+                </div>
+                <div class="form-field"><label for="fi-initial" data-i18n="fiInitial">Montante Inicial (R$)</label><input type="number" id="fi-initial" min="0" step="500" value="10000"></div>
+                <div class="form-field"><label for="fi-monthly" data-i18n="fiMonthly">Aporte Mensal (R$)</label><input type="number" id="fi-monthly" min="0" step="100" value="0"></div>
+                <div class="form-field"><label for="fi-base" id="fi-base-label" data-i18n="fiBaseCdi">CDI Atual (% a.a.)</label><input type="number" id="fi-base" min="0" max="50" step="0.15" value="13.15"></div>
+                <div class="form-field"><label for="fi-rate" id="fi-rate-label" data-i18n="fiRateCdi">Taxa (% do CDI)</label><input type="number" id="fi-rate" min="0" max="300" step="1" value="110"></div>
+                <div class="form-field"><label for="fi-term" data-i18n="fiTerm">Tempo de Aplicação</label><input type="number" id="fi-term" min="1" max="10000" step="1" value="24"></div>
+                <div class="form-field">
+                  <label for="fi-unit" data-i18n="fiUnit">Unidade do Prazo</label>
+                  <select id="fi-unit" class="tool-select">
+                    <option value="months" selected>Meses</option>
+                    <option value="days">Dias corridos</option>
+                    <option value="years">Anos</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fin-kpis">
+                <div class="cidr-cell"><dt data-i18n="fiOutInvested">Total Investido</dt><dd id="fi-out-invested">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fiOutGross">Valor Bruto Final</dt><dd id="fi-out-gross">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fiOutGrossProfit">Rendimento Bruto</dt><dd id="fi-out-gross-profit">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fiOutTax">IR + IOF Retido</dt><dd id="fi-out-tax">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fiOutNetProfit">Rendimento Líquido</dt><dd id="fi-out-net-profit">—</dd></div>
+                <div class="cidr-cell"><dt data-i18n="fiOutNet">Valor Líquido Final</dt><dd id="fi-out-net" class="accent-text">—</dd></div>
+              </div>
+              <div id="fi-summary" class="hash-banner" data-state="match"></div>
             </div>
           </div>
         </section>
