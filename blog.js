@@ -319,7 +319,7 @@ async function initBlog() {
           <span class="project-cat">${formatDate(p.date)} · ${escapeHtml(p.langBadge)}</span>
           <span class="project-org">${d.blogMinRead(p.readMins)}</span>
         </div>
-        <h2 class="project-title">${escapeHtml(p.title)}</h2>
+        <h2 class="project-title"><a href="#${encodeURIComponent(p.slug)}" class="blog-title-link">${escapeHtml(p.title)}</a></h2>
         <p class="project-desc">${escapeHtml(p.summary)}</p>
         <ul role="list" class="tag-list">${p.tags.map((t) => `<li>#${escapeHtml(t)}</li>`).join('')}</ul>
         <div class="project-footer">
