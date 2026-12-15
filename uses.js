@@ -554,15 +554,35 @@ const u3dCard = document.getElementById('u3d-card');
 const maxBtn = document.getElementById('cam-max-btn');
 let isMaximized = false;
 
-function setMaximized(next) {
+function syncMaxUI(active) {
   if (!u3dCard || !maxBtn) return;
-  isMaximized = Boolean(next);
+  isMaximized = Boolean(active);
   u3dCard.classList.toggle('is-maximized', isMaximized);
   maxBtn.setAttribute('aria-pressed', String(isMaximized));
   const d = shell.getDict();
   maxBtn.textContent = isMaximized ? d.u3dMinBtn : d.u3dMaxBtn;
   document.body.style.overflow = isMaximized ? 'hidden' : '';
 }
+
+function setMaximized(next) {
+  if (!u3dCard || !maxBtn) return;
+  const want = Boolean(next);
+  syncMaxUI(want);
+
+  if (want) {
+    if (u3dCard.requestFullscreen && document.fullscreenElement !== u3dCard) {
+      u3dCard.requestFullscreen().catch(() => {});
+    }
+  } else if (document.fullscreenElement === u3dCard && document.exitFullscreen) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+document.addEventListener('fullscreenchange', () => {
+  if (isMaximized && document.fullscreenElement !== u3dCard) {
+    syncMaxUI(false);
+  }
+});
 
 maxBtn?.addEventListener('click', () => {
   setMaximized(!isMaximized);
