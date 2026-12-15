@@ -890,12 +890,12 @@ function initFixedIncome() {
       ? (Math.pow(netTotal / totalInvested, 365 / totalDays) - 1) * 100
       : 0;
 
-    document.getElementById('fi-out-invested').textContent = fmtBRL(totalInvested);
-    document.getElementById('fi-out-gross').textContent = fmtBRL(totalGross);
-    document.getElementById('fi-out-gross-profit').textContent = fmtBRL(grossProfit);
-    document.getElementById('fi-out-tax').textContent = isExempt ? fmtBRL(0) : `-${fmtBRL(totalTax)}`;
-    document.getElementById('fi-out-net-profit').textContent = fmtBRL(netProfit);
-    document.getElementById('fi-out-net').textContent = fmtBRL(netTotal);
+    document.getElementById('fi-out-invested').textContent = fmtMoney(totalInvested);
+    document.getElementById('fi-out-gross').textContent = fmtMoney(totalGross);
+    document.getElementById('fi-out-gross-profit').textContent = fmtMoney(grossProfit);
+    document.getElementById('fi-out-tax').textContent = isExempt ? fmtMoney(0) : `-${fmtMoney(totalTax)}`;
+    document.getElementById('fi-out-net-profit').textContent = fmtMoney(netProfit);
+    document.getElementById('fi-out-net').textContent = fmtMoney(netTotal);
 
     if (summaryEl) {
       const d = shell.getDict();
