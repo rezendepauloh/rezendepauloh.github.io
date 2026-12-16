@@ -9,7 +9,13 @@
       var lightThemes = { 'flexoki-light': true };
       var validThemes = { 'tokyo-night': true, 'hackerman': true, 'catppuccin': true, 'everforest': true, 'kanagawa': true, 'flexoki-light': true };
       try {
-        var lang = localStorage.getItem('phr-lang') === 'en' ? 'en' : 'pt';
+        var savedLang = localStorage.getItem('phr-lang');
+        var lang = savedLang === 'en' || savedLang === 'pt'
+          ? savedLang
+          : ((navigator.language || navigator.userLanguage || '').toLowerCase().startsWith('pt') ? 'pt' : 'en');
+        if (savedLang !== 'en' && savedLang !== 'pt') {
+          localStorage.setItem('phr-lang', lang);
+        }
         document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
         document.documentElement.dataset.lang = lang;
         var t = localStorage.getItem('phr-theme');

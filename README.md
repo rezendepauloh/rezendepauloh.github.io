@@ -1,140 +1,143 @@
-# Paulo Henrique Gonçalves Rezende — Portfólio
+# Paulo Henrique Gonçalves Rezende — Portfolio
 
-> Portfólio pessoal construído em HTML, CSS e JavaScript vanilla com estética inspirada no **Omarchy** e terminais **8-bit**, hospedado no **GitHub Pages**.
+🌐 **Language / Idioma:** **English** | [Português (PT-BR)](README.pt-BR.md)
 
-🔗 **Acesse online:** [rezendepauloh.github.io](https://rezendepauloh.github.io/)
+> Personal portfolio built with vanilla HTML, CSS, and JavaScript featuring an **Omarchy** and **8-bit terminal** aesthetic, hosted on **GitHub Pages**.
 
-![Preview do Portfólio](./og-image.png)
+🔗 **Live site:** [rezendepauloh.github.io](https://rezendepauloh.github.io/)
 
----
-
-## Principais Funcionalidades
-
-- **6 Temas Omarchy** com persistência em `localStorage` e sincronização entre abas: `Tokyo Night`, `Hackerman`, `Catppuccin Mocha`, `Everforest`, `Kanagawa` e `Flexoki Light`.
-- **Bilíngue (PT-BR / EN-US)** com troca instantânea sem recarregar a página e suporte via querystring (`?lang=en` ou `?lang=pt`).
-- **Menu Lateral Retrátil (Desktop) & Drawer Nativo (Mobile):**
-  - Botão hambúrguer na barra superior (`.waybar`) + atalho **`Ctrl+B`** (`Cmd+B`) para recolher/expandir a sidebar.
-  - Drawer mobile em `<dialog>` nativo com suporte a deslize (*scroll-snap*).
-- **Paleta de Comandos (`Ctrl+K`):** navegação rápida entre seções, troca de tema/idioma, alternância da sidebar, impressão de CV e cópia de e-mail.
-- **Hero com Canvas 8-bit & Terminal Interativo:** alternância entre o card `fastfetch` e um `shell` funcional e redimensionável verticalmente (`help`, `whoami`, `projects`, `skills`, `papers`, `theme`, `lang`, `cv`, `contact`, `clear` + chips de comandos rápidos).
-- **Projetos (8), *Case Studies* e Contribuições Open Source:**
-  - Filtro por categoria (*Automação*, *Web & Dados*, *Desktop & Linux*, *ML & Pesquisa*), incluindo projetos corporativos, `Pop!_OS Workstation Setup` e `UmbrelOS Scripts`.
-  - Modais nativos (`<dialog>`) detalhando *Problema*, *Arquitetura* e *Impacto* de cada projeto.
-  - Bloco dedicado de **Contribuições Open Source** em Rust (ecossistema Artcraft / Storytold): **WordCraft** (*Issues & Pull Requests*) e **PdfCraft** (*Issues & QA*).
-- **GitHub Telemetria ao Vivo:**
-  - 6 indicadores em tempo real (contribuições nos últimos 12 meses, commits recentes, repositórios públicos, Pull Requests, Issues e total de estrelas).
-  - **Mapa de Contribuições 8-bit (Heatmap)** que acompanha dinamicamente as cores de todos os 6 temas Omarchy.
-  - **Feed de Atividade Pública Recente** (pushes, PRs, issues e novos repositórios), tudo em cache no `sessionStorage` (TTL de 30 min).
-- **Publicações & Notas Técnicas (`~/papers`):** destaque para o artigo publicado na *Brazilian Journal of Development*, apresentação na 71ª SBPC e notas de engenharia expansíveis (`<details>`).
-- **PWA Instalável & Offline (`manifest.webmanifest` + `sw.js`):** o portfólio e todas as ferramentas podem ser instalados como aplicativo no celular ou desktop e funcionam offline.
-- **Efeitos Sonoros 8-bit Opcionais (`sfx.js`):** sintetizador chiptune leve via Web Audio API (desligado por padrão, botão `SFX: OFF/ON` na barra superior, paleta `Ctrl+K` e comando `sfx` no shell).
-- **Página `404.html` temática de Terminal:** fallback customizado para o GitHub Pages herdando o tema Omarchy e idioma ativos.
-- **Ferramentas Web (`tools.html` / `~/tools`):** página dedicada 100% client-side com **busca rápida**, **favoritos (`★`)** salvos em `localStorage`, zero upload e 11 utilitários:
-  - **01 · Gerador de Senhas & Passphrases** (`crypto.getRandomValues()` + cálculo de entropia em bits).
-  - **02 · Compressor & Conversor de Imagens** (WebP / JPG / PNG + redimensionamento via Canvas API).
-  - **03 · Calculadora de Sub-redes IPv4 / CIDR** (rede, broadcast, máscara, wildcard, hosts e binário).
-  - **04 · Kit Dev Rápido** (Formatador/Validador JSON, Base64/URL UTF-8 e Gerador de UUID v4).
-  - **05 · Hash & Comparador de Checksum** (MD5, SHA-1, SHA-256, SHA-384 e SHA-512 para textos e arquivos locais + verificação automática e comparador direto de dois hashes).
-  - **06 · Criptografar & Descriptografar Texto** (`AES-256-GCM`, `AES-128-GCM` e `AES-256-CBC` nativo via Web Crypto API + `PBKDF2-SHA256` com salt e IV aleatórios).
-  - **07 · Conversor Universal** (`JSON ↔ YAML ↔ TOML ↔ XML` em todas as combinações + `Markdown ↔ HTML` com prévia renderizada).
-  - **08 · Conversor de Data & Hora** (Local, ISO 8601, ISO 9075/SQL, RFC 3339, UTC, Unix, ms, Mongo ObjectID e Excel Serial + relógio ao vivo).
-  - **09 · Conversor de Cores** (seletor HSVA em dropdown com opacidade + conversão bidirecional HEX/HEXA, RGB/RGBA, HSL, HWB, OKLCH, CMYK, nome CSS e contraste WCAG).
-  - **10 · Diff de Texto & Código** (comparação linha a linha via LCS com destaque `+`/`-`, contagem e opção de ignorar espaços/maiúsculas).
-  - **11 · Testador de Regex ao Vivo** (destaque de ocorrências, grupos de captura `$1..$n` e presets rápidos).
-- **Blog & Notas Técnicas (`blog.html` / `~/blog`):** motor de blog em Markdown client-side lendo `blog/*.md` + `blog/posts.json`, com YAML frontmatter (`title`, `date`, `tags`, `summary`), tempo de leitura, busca full-text e filtro por tags.
-- **Arcade 8-bit (`arcade.html` / `~/arcade`):** Snake 8-bit em Canvas (com teclado + D-pad mobile + recorde local) e Code Typing Test (WPM e precisão em Python, Rust, C# e Bash).
-- **Finanças & Contabilidade (`finance.html` / `~/financas`):** Juros Compostos com gráfico em Canvas, Simulador SAC vs Price (com tabela das parcelas) e Rentabilidade Real via Equação de Fisher.
-- **Meu Setup (`uses.html` / `~/uses`):** cena **WebGL2 3D interativa a 60 FPS** (zero dependências) reproduzindo a workstation (Monitor Ultrawide + TV superior + PC Rig com fans girando à direita + Homelab Mini PC UmbrelOS vertical à esquerda), câmeras `Room / Desk / PC Rig / Server / Orbit`, raycasting clicável com pop-up de specs e inventário completo.
-- **Lab Visual ML & Algoritmos (`lab.html` / `~/lab`):** Regressão Linear (OLS) e K-Means Clustering interativos em Canvas + Pathfinding em grade **A\*** vs **BFS**.
-- **Currículo Colorido em PDF (`@media print`):** botão **CV / PDF** que formata o portfólio em layout limpo para papel branco, preservando cores, barras 8-bit de skills, heatmap e links completos em linhas separadas.
-- **Formulário de Contato Direto:** integrado ao **Web3Forms** com validação acessível (`:user-invalid` + `aria-invalid`), proteção anti-spam (*honeypot*) e fallback automático para `mailto:`.
-- **SEO & Compartilhamento Social:** imagem Open Graph (`og-image.png`), Twitter Card (`summary_large_image`) e dados estruturados `Person` em `JSON-LD`.
+![Portfolio Preview](./og-image.png)
 
 ---
 
-## Estrutura do Projeto
+## Key Features
+
+- **6 Omarchy Themes** with `localStorage` persistence and cross-tab sync: `Tokyo Night`, `Hackerman`, `Catppuccin Mocha`, `Everforest`, `Kanagawa`, and `Flexoki Light`.
+- **Bilingual (EN-US / PT-BR)** with automatic browser language detection (English by default, Portuguese when `navigator.language` starts with `pt`), `localStorage` persistence (`phr-lang`), instant switching without page reload, and querystring support (`?lang=en` or `?lang=pt`).
+- **Collapsible Sidebar (Desktop) & Native Drawer (Mobile):**
+  - Hamburger button in the top bar (`.waybar`) + **`Ctrl+B`** (`Cmd+B`) shortcut to collapse/expand the sidebar.
+  - Native `<dialog>` mobile drawer with scroll-snap support.
+- **Command Palette (`Ctrl+K`):** quick navigation between sections, theme/language switching, sidebar toggle, CV printing, and email copy.
+- **8-bit Canvas Hero & Interactive Terminal:** toggle between the `fastfetch` card and a functional, vertically resizable `shell` (`help`, `whoami`, `projects`, `skills`, `papers`, `theme`, `lang`, `cv`, `contact`, `clear` + quick command chips).
+- **Projects (8), Case Studies & Open Source Contributions:**
+  - Category filtering (*Automation*, *Web & Data*, *Desktop & Linux*, *ML & Research*), including corporate projects, `Pop!_OS Workstation Setup`, and `UmbrelOS Scripts`.
+  - Native `<dialog>` modals detailing *Problem*, *Architecture*, and *Impact* for each project.
+  - Dedicated **Open Source Contributions** section in Rust (Artcraft / Storytold ecosystem): **WordCraft** (*Issues & Pull Requests*) and **PdfCraft** (*Issues & QA*).
+- **Live GitHub Telemetry:**
+  - 6 real-time indicators (contributions in the last 12 months, recent commits, public repositories, Pull Requests, Issues, and total stars).
+  - **8-bit Contribution Heatmap** that dynamically adapts to all 6 Omarchy themes.
+  - **Recent Public Activity Feed** (pushes, PRs, issues, and new repositories), cached in `sessionStorage` (30-min TTL).
+- **Publications & Technical Notes (`~/papers`):** highlights the paper published in *Brazilian Journal of Development*, presentation at the 71st SBPC, and expandable engineering notes (`<details>`).
+- **Installable PWA & Offline Support (`manifest.webmanifest` + `sw.js`):** the portfolio and all tools can be installed as an app on mobile or desktop and work offline.
+- **Optional 8-bit Sound Effects (`sfx.js`):** lightweight chiptune synthesizer via Web Audio API (off by default, `SFX: OFF/ON` button in the top bar, `Ctrl+K` palette, and `sfx` shell command).
+- **Terminal-Themed `404.html`:** custom GitHub Pages fallback inheriting the active Omarchy theme and language.
+- **Web Tools (`tools.html` / `~/tools`):** dedicated 100% client-side suite with **quick search**, **favorites (`★`)** saved in `localStorage`, zero uploads, and 11 utilities:
+  - **01 · Password & Passphrase Generator** (`crypto.getRandomValues()` + bit entropy calculation).
+  - **02 · Image Compressor & Converter** (WebP / JPG / PNG + resizing via Canvas API).
+  - **03 · IPv4 / CIDR Subnet Calculator** (network, broadcast, mask, wildcard, hosts, and binary).
+  - **04 · Quick Dev Kit** (JSON Formatter/Validator, UTF-8 Base64/URL, and UUID v4 Generator).
+  - **05 · Hash & Checksum Comparator** (MD5, SHA-1, SHA-256, SHA-384, and SHA-512 for text and local files + automatic verification and direct two-hash comparison).
+  - **06 · Text Encryption & Decryption** (`AES-256-GCM`, `AES-128-GCM`, and `AES-256-CBC` via native Web Crypto API + `PBKDF2-SHA256` with random salt and IV).
+  - **07 · Universal Converter** (`JSON ↔ YAML ↔ TOML ↔ XML` in all combinations + `Markdown ↔ HTML` with rendered preview).
+  - **08 · Date & Time Converter** (Local, ISO 8601, ISO 9075/SQL, RFC 3339, UTC, Unix, ms, Mongo ObjectID, and Excel Serial + live clock).
+  - **09 · Color Converter** (HSVA dropdown picker with opacity + bidirectional HEX/HEXA, RGB/RGBA, HSL, HWB, OKLCH, CMYK, CSS name, and WCAG contrast).
+  - **10 · Text & Code Diff** (line-by-line LCS comparison with `+`/`-` highlights, counts, and ignore whitespace/case options).
+  - **11 · Live Regex Tester** (match highlighting, capture groups `$1..$n`, and quick presets).
+- **Blog & Technical Notes (`blog.html` / `~/blog`):** client-side Markdown blog engine reading `blog/*.md` + `blog/posts.json`, with YAML frontmatter (`title`, `date`, `tags`, `summary`), reading time, full-text search, and tag filtering.
+- **8-bit Arcade (`arcade.html` / `~/arcade`):** 8-bit Snake on Canvas (keyboard + mobile D-pad + local high score) and Code Typing Test (WPM and accuracy in Python, Rust, C#, and Bash).
+- **Finance & Accounting (`finance.html` / `~/financas`):** Compound Interest with Canvas chart, SAC vs Price Simulator (with installment table), and Real Return via Fisher Equation.
+- **My Setup (`uses.html` / `~/uses`):** **60 FPS interactive WebGL2 3D scene** (zero dependencies) recreating the workstation (Ultrawide Monitor + top TV + PC Rig with spinning fans on the right + vertical UmbrelOS Mini PC Homelab on the left), `Room / Desk / PC Rig / Server / Orbit` cameras, clickable raycasting with specs pop-up, and full inventory.
+- **ML & Algorithms Visual Lab (`lab.html` / `~/lab`):** interactive Linear Regression (OLS) and K-Means Clustering on Canvas + **A\*** vs **BFS** grid pathfinding.
+- **Color PDF Resume (`@media print`):** **CV / PDF** button formatting the portfolio into a clean white-paper layout while preserving colors, 8-bit skill bars, heatmap, and full links on separate lines.
+- **Direct Contact Form:** integrated with **Web3Forms** featuring accessible validation (`:user-invalid` + `aria-invalid`), anti-spam protection (*honeypot*), and automatic `mailto:` fallback.
+- **SEO & Social Sharing:** Open Graph image (`og-image.png`), Twitter Card (`summary_large_image`), and `Person` structured data in `JSON-LD`.
+
+---
+
+## Project Structure
 
 ```text
 .
-├── index.html            # Portfólio principal: SEO, JSON-LD, seções e dialogs nativos
-├── tools.html            # Suíte dedicada de 11 ferramentas web offline (~/tools)
-├── blog.html             # Motor de Blog & Notas em Markdown (~/blog)
-├── blog/                 # Artigos em Markdown (*.md) + índice posts.json
-├── arcade.html           # Módulo Arcade 8-bit: Snake & Code Typing Test (~/arcade)
-├── finance.html          # Módulo Finanças: Juros Compostos, SAC vs Price e Fisher (~/financas)
-├── uses.html             # Módulo Setup & Dotfiles (~/uses)
-├── lab.html              # Módulo Lab Visual: ML (OLS/K-Means) & Pathfinding A*/BFS (~/lab)
-├── 404.html              # Página 404 temática de terminal para o GitHub Pages
-├── styles.css            # Design tokens dos 6 temas, layout responsivo, módulos e @media print
-├── app.js                # Lógica do portfólio principal
-├── tools.js              # Lógica das 11 ferramentas, busca e favoritos (localStorage)
-├── shell.js              # Shell compartilhada entre os módulos secundários
-├── arcade.js             # Engine do Snake 8-bit e Code Typing Test
-├── finance.js            # Cálculos financeiros, gráfico Canvas e tabela SAC/Price
-├── uses.js               # Localização, specs clicáveis e wiring 3D de ~/uses
-├── setup3d.js            # Engine WebGL2 60 FPS (shaders GLSL, câmera orbital e raycasting)
-├── nav.js                # Componente unificado de sidebar/drawer adaptável por página
-├── lab.js                # Regressão Linear, K-Means e Pathfinding A*/BFS em Canvas
-├── sfx.js                # Sintetizador opcional de sons 8-bit (Web Audio API) + registro PWA
-├── sw.js                 # Service Worker (Network-First + cache offline)
-├── manifest.webmanifest  # Manifesto PWA (instalável no mobile e desktop)
-├── favicon.svg           # Ícone vetorial 8-bit
-├── icon-192.png          # Ícone PWA 192×192
-├── icon-512.png          # Ícone PWA 512×512
-├── og-image.png          # Cartão de prévia para redes sociais (1200×630)
-├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
-└── README.md             # Documentação do projeto
+├── index.html            # Main portfolio: SEO, JSON-LD, sections, and native dialogs
+├── tools.html            # Dedicated suite of 11 offline web tools (~/tools)
+├── blog.html             # Markdown Blog & Notes engine (~/blog)
+├── blog/                 # Markdown articles (*.md) + posts.json index
+├── arcade.html           # 8-bit Arcade module: Snake & Code Typing Test (~/arcade)
+├── finance.html          # Finance module: Compound Interest, SAC vs Price & Fisher (~/financas)
+├── uses.html             # Setup & Dotfiles module (~/uses)
+├── lab.html              # Visual Lab module: ML (OLS/K-Means) & A*/BFS Pathfinding (~/lab)
+├── 404.html              # Terminal-themed 404 page for GitHub Pages
+├── styles.css            # Design tokens for 6 themes, responsive layout, modules, and @media print
+├── app.js                # Main portfolio logic
+├── tools.js              # Logic for 11 tools, search, and favorites (localStorage)
+├── shell.js              # Shared shell across secondary modules
+├── arcade.js             # 8-bit Snake and Code Typing Test engine
+├── finance.js            # Financial calculations, Canvas chart, and SAC/Price table
+├── uses.js               # Localization, clickable specs, and 3D wiring for ~/uses
+├── setup3d.js            # 60 FPS WebGL2 engine (GLSL shaders, orbital camera, and raycasting)
+├── nav.js                # Unified adaptive sidebar/drawer component per page
+├── lab.js                # Linear Regression, K-Means, and A*/BFS Pathfinding on Canvas
+├── sfx.js                # Optional 8-bit sound synthesizer (Web Audio API) + PWA registration
+├── sw.js                 # Service Worker (Network-First + offline cache)
+├── manifest.webmanifest  # PWA Manifest (installable on mobile and desktop)
+├── favicon.svg           # 8-bit vector icon
+├── icon-192.png          # 192×192 PWA icon
+├── icon-512.png          # 512×512 PWA icon
+├── og-image.png          # Social media preview card (1200×630)
+├── .nojekyll             # Disables Jekyll processing on GitHub Pages
+├── README.md             # English documentation (default)
+└── README.pt-BR.md       # Portuguese documentation
 ```
 
 ---
 
-## Como Rodar Localmente
+## Running Locally
 
-Como o site é 100% estático (sem etapa de build), basta subir um servidor HTTP local com Python 3 na raiz do repositório:
+Since the site is 100% static (no build step), just start a local HTTP server with Python 3 at the repository root:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Depois abra no navegador:
+Then open in your browser:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+To stop the server, press `Ctrl+C` in the terminal.
 
 ---
 
-## Configuração do Formulário de Contato (Web3Forms)
+## Contact Form Setup (Web3Forms)
 
-Em `app.js`, informe sua **Access Key** pública do [Web3Forms](https://web3forms.com):
+In `app.js`, set your public [Web3Forms](https://web3forms.com) **Access Key**:
 
 ```js
 const CONTACT_FORM_CONFIG = {
-  web3formsAccessKey: 'sua-access-key-aqui'
+  web3formsAccessKey: 'your-access-key-here'
 };
 ```
 
-> **Nota de segurança:** a `access_key` do Web3Forms é um identificador público client-side (não dá acesso à sua conta nem ao seu e-mail). Enquanto estiver vazia, o formulário usa fallback automático abrindo o cliente de e-mail (`mailto:`).
+> **Security note:** the Web3Forms `access_key` is a public client-side identifier (it does not grant access to your account or email). While empty, the form automatically falls back to opening the user's email client (`mailto:`).
 
 ---
 
-## Deploy
+## Deployment
 
-O deploy é automático pelo **GitHub Pages** a partir da branch principal (`main`):
+Deployment is automatic via **GitHub Pages** from the `main` branch:
 
 ```bash
 git add .
-git commit -m "feat: atualiza portfólio"
+git commit -m "feat: update portfolio"
 git push origin main
 ```
 
 ---
 
-## Contato
+## Contact
 
-- **E-mail:** rezendepauloh@gmail.com
+- **Email:** rezendepauloh@gmail.com
 - **LinkedIn:** [linkedin.com/in/rezendepaulo](https://www.linkedin.com/in/rezendepaulo/)
 - **GitHub:** [github.com/rezendepauloh](https://github.com/rezendepauloh)
 - **X:** [@dash_01](https://x.com/dash_01)

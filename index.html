@@ -21,6 +21,11 @@
         var savedLang = urlLang === 'en' || urlLang === 'pt'
           ? urlLang
           : localStorage.getItem('phr-lang');
+        if (savedLang !== 'en' && savedLang !== 'pt') {
+          var browserLang = (navigator.language || navigator.userLanguage || '').toLowerCase();
+          savedLang = browserLang.startsWith('pt') ? 'pt' : 'en';
+          localStorage.setItem('phr-lang', savedLang);
+        }
         if (savedLang === 'en') {
           document.documentElement.lang = 'en';
           document.documentElement.dataset.lang = 'en';
