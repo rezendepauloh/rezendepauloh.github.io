@@ -5138,3 +5138,13 @@ input[type="range"] {
   color: var(--text);
   cursor: default;
 }
+
+/* Inline Brazilian Flag in shared footer */
+.flag-br {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-left: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 1px;
+  flex-shrink: 0;
+}

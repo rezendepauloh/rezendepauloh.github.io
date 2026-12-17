@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, initSectionScrollspy } from './nav.js';
+import { renderAdaptiveNav, initSectionScrollspy, renderSiteFooter } from './nav.js';
 
 export const THEMES = {
   'tokyo-night': { name: 'Tokyo Night', scheme: 'dark', metaColor: '#1a1b26' },
@@ -177,6 +177,7 @@ export function createWorkspaceShell({
   let closeDrawerFn = null;
 
   function refreshNav() {
+    renderSiteFooter({ pageId: nav?.pageId || '', lang: currentLang });
     if (!nav) return;
     renderAdaptiveNav({
       pageId: nav.pageId,

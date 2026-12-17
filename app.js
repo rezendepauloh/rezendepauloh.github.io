@@ -3,6 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
+import { renderSiteFooter } from './nav.js';
 
 const CONTACT_FORM_CONFIG = {
   // Obtenha sua Access Key gratuita em https://web3forms.com e cole abaixo.
@@ -867,6 +868,7 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
       el.innerHTML = dict[key];
     }
   });
+  renderSiteFooter({ pageId: 'home', lang });
 
   document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
     const key = el.dataset.i18nAriaLabel;

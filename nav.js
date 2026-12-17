@@ -96,3 +96,37 @@ export function initSectionScrollspy(sectionIds = [], waybarPrefix = '') {
   targets.forEach((el) => observer.observe(el));
   setActive(targets[0].id);
 }
+
+// ============================================================================
+// Shared Site Footer Component (Single Source of Truth across all 7 pages)
+// ============================================================================
+
+const BRAZIL_FLAG_SVG = `<svg class="flag-br" viewBox="0 0 21 15" width="18" height="13" role="img" aria-label="Brasil"><rect width="21" height="15" fill="#009c3b"/><polygon points="10.5,1.8 19.2,7.5 10.5,13.2 1.8,7.5" fill="#ffdf00"/><circle cx="10.5" cy="7.5" r="3.4" fill="#002776"/><path d="M7.3,6.7 Q10.5,5.6 13.7,8.1" fill="none" stroke="#ffffff" stroke-width="0.7"/></svg>`;
+
+export function renderSiteFooter({ pageId = '', lang = 'pt' } = {}) {
+  const footers = document.querySelectorAll('footer.site-footer');
+  if (!footers.length) return;
+  const isEn = lang === 'en';
+  const isHome = pageId === 'home';
+  const actionHref = isHome ? '#hero' : './index.html';
+  const actionText = isHome
+    ? (isEn ? '↑ Top' : '↑ Topo')
+    : (isEn ? '← Back to Portfolio' : '← Voltar ao Portfólio');
+
+  const html = `
+    <div class="footer-inner">
+      <p class="footer-copy">
+        <span class="mono-muted">&gt;_</span>
+        <span>Paulo Henrique Gonçalves Rezende · Campo Grande, MS</span>
+        ${BRAZIL_FLAG_SVG}
+      </p>
+      <div class="footer-meta">
+        <a href="${actionHref}" class="back-top-link">${actionText}</a>
+      </div>
+    </div>
+  `;
+
+  footers.forEach((footer) => {
+    footer.innerHTML = html;
+  });
+}

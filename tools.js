@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav } from './nav.js';
+import { renderAdaptiveNav, renderSiteFooter } from './nav.js';
 
 const TOOLS_NAV_SECTIONS = [
   { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
@@ -700,6 +700,7 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
       if (d?.open && sc) sc.scrollTo({ left: sc.offsetWidth, behavior: 'auto' });
     }
   });
+  renderSiteFooter({ pageId: 'tools', lang: currentLang });
   onLangChangeCallbacks.forEach((fn) => fn());
 
   if (persist) {
