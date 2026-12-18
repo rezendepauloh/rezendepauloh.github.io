@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, renderSiteFooter, WORKSPACE_MODULES } from './nav.js';
+import { renderAdaptiveNav, renderSiteFooter, WORKSPACE_MODULES, buildWorkspacePaletteCommands } from './nav.js';
 
 const CONTACT_FORM_CONFIG = {
   // Obtenha sua Access Key gratuita em https://web3forms.com e cole abaixo.
@@ -1198,20 +1198,7 @@ function initCommandPalette() {
   function buildCommands() {
     const d = TRANSLATIONS[currentLang];
     const items = [
-      { label: `01 · ${d.navHome}`, tag: d.cmdGroupNav, keywords: 'home inicio topo hero', run: () => jumpTo('#home') },
-      { label: `02 · ${d.navAbout}`, tag: d.cmdGroupNav, keywords: 'about sobre mim bio ufms mpms', run: () => jumpTo('#about') },
-      { label: `03 · ${d.navServices}`, tag: d.cmdGroupNav, keywords: 'services servicos especialidades automacao', run: () => jumpTo('#services') },
-      { label: `04 · ${d.navProjects}`, tag: d.cmdGroupNav, keywords: 'projects projetos repos github portfolio', run: () => jumpTo('#projects') },
-      { label: `05 · ${d.navStack}`, tag: d.cmdGroupNav, keywords: 'stack tech python rust c# dotnet docker', run: () => jumpTo('#stack') },
-      { label: `06 · ${d.navExperience}`, tag: d.cmdGroupNav, keywords: 'experience carreira trajetoria mestrado embrapa', run: () => jumpTo('#experience') },
-      { label: `07 · ${d.navPublications}`, tag: d.cmdGroupNav, keywords: 'publications publicacoes papers artigo sbpc notas', run: () => jumpTo('#publications') },
-      { label: `08 · ${d.navContact}`, tag: d.cmdGroupNav, keywords: 'contact contato email linkedin formulario', run: () => jumpTo('#contact') },
-      { label: `⚙ · ${d.navTools} (~/tools)`, tag: d.cmdGroupNav, keywords: 'tools ferramentas passgen cidr json base64 uuid image', run: () => { window.location.href = './tools.html'; } },
-      { label: `✎ · ${d.navBlog} (~/blog)`, tag: d.cmdGroupNav, keywords: 'blog artigos notas markdown posts', run: () => { window.location.href = './blog.html'; } },
-      { label: `★ · ${d.navArcade} (~/arcade)`, tag: d.cmdGroupNav, keywords: 'arcade snake typing game jogo 8bit', run: () => { window.location.href = './arcade.html'; } },
-      { label: `$ · ${d.navFinance} (~/financas)`, tag: d.cmdGroupNav, keywords: 'financas finance juros sac price ipca contabilidade', run: () => { window.location.href = './finance.html'; } },
-      { label: `> · ${d.navUses} (~/uses)`, tag: d.cmdGroupNav, keywords: 'uses setup hardware software dotfiles linux', run: () => { window.location.href = './uses.html'; } },
-      { label: `◈ · ${d.navLab} (~/lab)`, tag: d.cmdGroupNav, keywords: 'lab ml kmeans regressao astar pathfinding', run: () => { window.location.href = './lab.html'; } },
+      ...buildWorkspacePaletteCommands({ pageId: 'home', lang: currentLang, navTag: d.cmdGroupNav, jumpTo }),
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues pt en', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
       { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir collapse toggle', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
       { label: d.cmdToggleSfx, tag: d.cmdGroupAction, keywords: 'sfx sound som audio 8bit chiptune', run: () => sfx.toggle() },

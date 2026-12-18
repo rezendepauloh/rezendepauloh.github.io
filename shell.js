@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, initSectionScrollspy, renderSiteFooter } from './nav.js';
+import { renderAdaptiveNav, initSectionScrollspy, renderSiteFooter, buildWorkspacePaletteCommands } from './nav.js';
 
 export const THEMES = {
   'tokyo-night': { name: 'Tokyo Night', scheme: 'dark', metaColor: '#1a1b26' },
@@ -337,13 +337,7 @@ export function createWorkspaceShell({
     const buildCmds = () => {
       const d = merged[currentLang];
       const items = [
-        { label: `~/home · ${d.modHome}`, tag: d.cmdGroupNav, keywords: 'home portfolio inicio', run: () => { window.location.href = './index.html'; } },
-        { label: `~/tools · ${d.modTools}`, tag: d.cmdGroupNav, keywords: 'tools ferramentas utilitarios', run: () => { window.location.href = './tools.html'; } },
-        { label: `~/blog · ${d.modBlog}`, tag: d.cmdGroupNav, keywords: 'blog artigos notas markdown posts', run: () => { window.location.href = './blog.html'; } },
-        { label: `~/arcade · ${d.modArcade}`, tag: d.cmdGroupNav, keywords: 'arcade snake typing game jogo', run: () => { window.location.href = './arcade.html'; } },
-        { label: `~/financas · ${d.modFinance}`, tag: d.cmdGroupNav, keywords: 'financas finance juros sac price ipca', run: () => { window.location.href = './finance.html'; } },
-        { label: `~/uses · ${d.modUses}`, tag: d.cmdGroupNav, keywords: 'uses setup hardware software dotfiles linux', run: () => { window.location.href = './uses.html'; } },
-        { label: `~/lab · ${d.modLab}`, tag: d.cmdGroupNav, keywords: 'lab ml kmeans regressao astar pathfinding', run: () => { window.location.href = './lab.html'; } },
+        ...buildWorkspacePaletteCommands({ pageId: nav?.pageId || '', lang: currentLang, navTag: d.cmdGroupNav }),
         ...extraCommands(d, currentLang),
         { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang idioma english portugues', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
         { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },

@@ -8,11 +8,11 @@ export const WORKSPACE_MODULES = [
     id: 'home', href: './index.html', icon: '⌂', path: '~/home',
     label: { pt: 'Portfólio', en: 'Portfolio' },
     sections: [
-      { id: 'hero', path: '~/home', label: { pt: 'Início', en: 'Home' } },
+      { id: 'home', path: '~/home', label: { pt: 'Início', en: 'Home' } },
       { id: 'about', path: '~/sobre', label: { pt: 'Sobre Mim', en: 'About Me' } },
       { id: 'services', path: '~/servicos', label: { pt: 'Serviços', en: 'Services' } },
       { id: 'projects', path: '~/projetos', label: { pt: 'Projetos', en: 'Projects' } },
-      { id: 'skills', path: '~/stack', label: { pt: 'Stack Técnica', en: 'Tech Stack' } },
+      { id: 'stack', path: '~/stack', label: { pt: 'Stack Técnica', en: 'Tech Stack' } },
       { id: 'experience', path: '~/carreira', label: { pt: 'Experiência', en: 'Experience' } },
       { id: 'publications', path: '~/papers', label: { pt: 'Publicações', en: 'Publications' } },
       { id: 'contact', path: '~/contato', label: { pt: 'Contato', en: 'Contact' } }
@@ -23,16 +23,16 @@ export const WORKSPACE_MODULES = [
     label: { pt: 'Ferramentas', en: 'Tools' },
     sections: [
       { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
-      { id: 'imgconv', path: 'imgconv', label: { pt: 'Imagens', en: 'Images' } },
+      { id: 'imgtool', path: 'imgconv', label: { pt: 'Imagens', en: 'Images' } },
       { id: 'cidr', path: 'cidr', label: { pt: 'Sub-redes', en: 'Subnets' } },
       { id: 'devkit', path: 'devkit', label: { pt: 'Dev Kit', en: 'Dev Kit' } },
-      { id: 'hash', path: 'hash', label: { pt: 'Hash', en: 'Hash' } },
+      { id: 'hashtool', path: 'hash', label: { pt: 'Hash', en: 'Hash' } },
       { id: 'crypto', path: 'crypto', label: { pt: 'Criptografia', en: 'Encrypt' } },
-      { id: 'convert', path: 'convert', label: { pt: 'Conversor', en: 'Converter' } },
+      { id: 'converter', path: 'convert', label: { pt: 'Conversor', en: 'Converter' } },
       { id: 'datetime', path: 'datetime', label: { pt: 'Data & Hora', en: 'Date & Time' } },
       { id: 'color', path: 'color', label: { pt: 'Cores', en: 'Colors' } },
-      { id: 'diff', path: 'diff', label: { pt: 'Diff', en: 'Diff' } },
-      { id: 'regex', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
+      { id: 'difftool', path: 'diff', label: { pt: 'Diff', en: 'Diff' } },
+      { id: 'regextool', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
     ]
   },
   { id: 'blog', href: './blog.html', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
@@ -98,7 +98,7 @@ function renderOtherModuleItem(m, isEn, isCurrent = false) {
         <summary class="nav-link nav-group-summary">
           <span class="nav-idx">${m.icon}</span>
           <span class="nav-text">${label}</span>
-          <span class="nav-path nav-chevron" aria-hidden="true">▸</span>
+          <span class="nav-path">${m.path} <span class="nav-chevron" aria-hidden="true">▸</span></span>
         </summary>
         <ul role="list" class="nav-sublist">
           <li><a href="${m.href}" class="nav-link nav-sublink nav-sublink-all"><span class="nav-idx">↗</span><span class="nav-text">${isEn ? `Open ${label}` : `Abrir ${label}`}</span></a></li>
@@ -221,4 +221,69 @@ export function renderSiteFooter({ pageId = '', lang = 'pt' } = {}) {
   footers.forEach((footer) => {
     footer.innerHTML = html;
   });
+}
+
+// ============================================================================
+// Shared Ctrl+K Command Palette Builder (All Modules + All Submenus!)
+// ============================================================================
+
+export function buildWorkspacePaletteCommands({
+  pageId = '',
+  lang = 'pt',
+  navTag = 'IR PARA',
+  jumpTo = null
+} = {}) {
+  const isEn = lang === 'en';
+  const items = [];
+  const scrollLocal = (id) => {
+    if (typeof jumpTo === 'function') {
+      jumpTo(`#${id}`);
+      return;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth' });
+      target.focus({ preventScroll: true });
+    }
+  };
+
+  // 1. Current page's own sections first (fast local scroll)
+  const currentMod = WORKSPACE_MODULES.find((m) => m.id === pageId);
+  if (currentMod && Array.isArray(currentMod.sections)) {
+    currentMod.sections.forEach((sec, idx) => {
+      const num = String(idx + 1).padStart(2, '0');
+      const secLabel = isEn ? sec.label.en : sec.label.pt;
+      items.push({
+        label: `${num} · ${secLabel}`,
+        tag: navTag,
+        keywords: `${currentMod.id} ${currentMod.path} ${sec.id} ${sec.path} ${sec.label.pt} ${sec.label.en}`.toLowerCase(),
+        run: () => scrollLocal(sec.id)
+      });
+    });
+  }
+
+  // 2. All other modules + every submenu item inside them
+  WORKSPACE_MODULES.filter((m) => m.id !== pageId).forEach((m) => {
+    const modLabel = isEn ? m.label.en : m.label.pt;
+    const modKw = `${m.id} ${m.path} ${m.label.pt} ${m.label.en}`.toLowerCase();
+    items.push({
+      label: `${m.icon} ${modLabel} (${m.path})`,
+      tag: navTag,
+      keywords: modKw,
+      run: () => { window.location.href = m.href; }
+    });
+    if (Array.isArray(m.sections)) {
+      m.sections.forEach((sec) => {
+        const secLabel = isEn ? sec.label.en : sec.label.pt;
+        items.push({
+          label: `${m.icon} ${modLabel} → ${secLabel}`,
+          tag: m.path,
+          keywords: `${modKw} ${sec.id} ${sec.path} ${sec.label.pt} ${sec.label.en}`.toLowerCase(),
+          run: () => { window.location.href = `${m.href}#${sec.id}`; }
+        });
+      });
+    }
+  });
+
+  return items;
 }

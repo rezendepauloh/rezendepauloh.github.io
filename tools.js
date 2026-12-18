@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, renderSiteFooter } from './nav.js';
+import { renderAdaptiveNav, renderSiteFooter, buildWorkspacePaletteCommands } from './nav.js';
 
 const TOOLS_NAV_SECTIONS = [
   { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
@@ -923,23 +923,7 @@ function initCommandPalette() {
   function buildCommands() {
     const d = TRANSLATIONS[currentLang];
     const items = [
-      { label: d.backPortfolioFull, tag: d.cmdGroupNav, keywords: 'home portfolio voltar back index', run: () => { window.location.href = './index.html'; } },
-      { label: '✎ · Blog & Notas (~/blog)', tag: d.cmdGroupNav, keywords: 'blog artigos notas markdown posts', run: () => { window.location.href = './blog.html'; } },
-      { label: '★ · Arcade 8-bit (~/arcade)', tag: d.cmdGroupNav, keywords: 'arcade snake typing game', run: () => { window.location.href = './arcade.html'; } },
-      { label: '$ · Finanças (~/financas)', tag: d.cmdGroupNav, keywords: 'financas finance juros sac price', run: () => { window.location.href = './finance.html'; } },
-      { label: '> · Setup (~/uses)', tag: d.cmdGroupNav, keywords: 'uses setup dotfiles linux', run: () => { window.location.href = './uses.html'; } },
-      { label: '◈ · Lab ML & Algo (~/lab)', tag: d.cmdGroupNav, keywords: 'lab ml kmeans astar', run: () => { window.location.href = './lab.html'; } },
-      { label: `01 · ${d.pgTitle}`, tag: d.cmdGroupNav, keywords: 'password senha passphrase passgen', run: () => jumpTo('#passgen') },
-      { label: `02 · ${d.imgTitle}`, tag: d.cmdGroupNav, keywords: 'image imagem webp jpg png compress convert', run: () => jumpTo('#imgtool') },
-      { label: `03 · ${d.cidrTitle}`, tag: d.cmdGroupNav, keywords: 'cidr subnet ipv4 rede network mask', run: () => jumpTo('#cidr') },
-      { label: `04 · ${d.dkTitle}`, tag: d.cmdGroupNav, keywords: 'json base64 url uuid devkit', run: () => jumpTo('#devkit') },
-      { label: `05 · ${d.hashTitle}`, tag: d.cmdGroupNav, keywords: 'hash md5 sha1 sha256 sha512 checksum compare verify', run: () => jumpTo('#hashtool') },
-      { label: `06 · ${d.crTitle}`, tag: d.cmdGroupNav, keywords: 'encrypt decrypt crypto aes gcm cbc criptografar descriptografar', run: () => jumpTo('#crypto') },
-      { label: `07 · ${d.cvTitle}`, tag: d.cmdGroupNav, keywords: 'convert json yaml toml xml markdown html conversor', run: () => jumpTo('#converter') },
-      { label: `08 · ${d.dtTitle}`, tag: d.cmdGroupNav, keywords: 'date time timestamp unix iso utc mongo excel data hora', run: () => jumpTo('#datetime') },
-      { label: `09 · ${d.clTitle}`, tag: d.cmdGroupNav, keywords: 'color cor hex rgb hsl hwb oklch cmyk wcag', run: () => jumpTo('#color') },
-      { label: `10 · ${d.dfTitle}`, tag: d.cmdGroupNav, keywords: 'diff compare comparar texto codigo patch', run: () => jumpTo('#difftool') },
-      { label: `11 · ${d.rxTitle}`, tag: d.cmdGroupNav, keywords: 'regex regexp pattern match grupos testar', run: () => jumpTo('#regextool') },
+      ...buildWorkspacePaletteCommands({ pageId: 'tools', lang: currentLang, navTag: d.cmdGroupNav, jumpTo }),
       { label: currentLang === 'pt' ? 'Switch to English (EN-US)' : 'Mudar para Português (PT-BR)', tag: d.cmdGroupAction, keywords: 'lang language idioma english portugues', run: () => applyLanguage(currentLang === 'pt' ? 'en' : 'pt', { notify: true }) },
       { label: d.cmdToggleSidebar, tag: d.cmdGroupAction, keywords: 'sidebar menu lateral recolher expandir', run: () => applySidebarState(!sidebarCollapsed, { persist: true, notify: true }) },
       { label: d.cmdToggleSfx, tag: d.cmdGroupAction, keywords: 'sfx sound som audio 8bit chiptune', run: () => sfx.toggle() }
