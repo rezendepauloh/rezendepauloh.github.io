@@ -5148,3 +5148,39 @@ input[type="range"] {
   border-radius: 1px;
   flex-shrink: 0;
 }
+
+/* Expandable Submenus in Sidebar Navigation */
+.nav-group-details {
+  width: 100%;
+}
+.nav-group-summary {
+  list-style: none;
+  cursor: pointer;
+}
+.nav-group-summary::-webkit-details-marker {
+  display: none;
+}
+.nav-chevron {
+  transition: transform 0.15s ease;
+  display: inline-block;
+}
+.nav-group-details[open] .nav-chevron {
+  transform: rotate(90deg);
+  color: var(--brand);
+}
+.nav-sublist {
+  list-style: none;
+  margin: 0.15rem 0 0.35rem 0.75rem;
+  padding: 0 0 0 0.5rem;
+  border-left: 1px dashed var(--border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.nav-sublink {
+  padding-block: 0.32rem !important;
+  font-size: 0.78rem !important;
+}
+.nav-sublink-all {
+  color: var(--brand) !important;
+}

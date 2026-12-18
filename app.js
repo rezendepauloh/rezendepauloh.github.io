@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderSiteFooter } from './nav.js';
+import { renderAdaptiveNav, renderSiteFooter, WORKSPACE_MODULES } from './nav.js';
 
 const CONTACT_FORM_CONFIG = {
   // Obtenha sua Access Key gratuita em https://web3forms.com e cole abaixo.
@@ -869,6 +869,17 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
     }
   });
   renderSiteFooter({ pageId: 'home', lang });
+  const homeMod = WORKSPACE_MODULES.find((m) => m.id === 'home');
+  renderAdaptiveNav({
+    pageId: 'home',
+    lang,
+    groupLabel: { pt: 'ÍNDICE // WORKSPACE', en: 'INDEX // WORKSPACE' },
+    sections: homeMod?.sections || null,
+    onDrawerLinkClick: () => {
+      const d = document.getElementById('mobile-drawer');
+      if (d?.open) d.close();
+    }
+  });
 
   document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
     const key = el.dataset.i18nAriaLabel;

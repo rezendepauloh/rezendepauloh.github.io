@@ -4,14 +4,110 @@
 // ============================================================================
 
 export const WORKSPACE_MODULES = [
-  { id: 'home', href: './index.html', icon: '⌂', path: '~/home', label: { pt: 'Portfólio', en: 'Portfolio' } },
-  { id: 'tools', href: './tools.html', icon: '⚙', path: '~/tools', label: { pt: 'Ferramentas', en: 'Tools' } },
+  {
+    id: 'home', href: './index.html', icon: '⌂', path: '~/home',
+    label: { pt: 'Portfólio', en: 'Portfolio' },
+    sections: [
+      { id: 'hero', path: '~/home', label: { pt: 'Início', en: 'Home' } },
+      { id: 'about', path: '~/sobre', label: { pt: 'Sobre Mim', en: 'About Me' } },
+      { id: 'services', path: '~/servicos', label: { pt: 'Serviços', en: 'Services' } },
+      { id: 'projects', path: '~/projetos', label: { pt: 'Projetos', en: 'Projects' } },
+      { id: 'skills', path: '~/stack', label: { pt: 'Stack Técnica', en: 'Tech Stack' } },
+      { id: 'experience', path: '~/carreira', label: { pt: 'Experiência', en: 'Experience' } },
+      { id: 'publications', path: '~/papers', label: { pt: 'Publicações', en: 'Publications' } },
+      { id: 'contact', path: '~/contato', label: { pt: 'Contato', en: 'Contact' } }
+    ]
+  },
+  {
+    id: 'tools', href: './tools.html', icon: '⚙', path: '~/tools',
+    label: { pt: 'Ferramentas', en: 'Tools' },
+    sections: [
+      { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
+      { id: 'imgconv', path: 'imgconv', label: { pt: 'Imagens', en: 'Images' } },
+      { id: 'cidr', path: 'cidr', label: { pt: 'Sub-redes', en: 'Subnets' } },
+      { id: 'devkit', path: 'devkit', label: { pt: 'Dev Kit', en: 'Dev Kit' } },
+      { id: 'hash', path: 'hash', label: { pt: 'Hash', en: 'Hash' } },
+      { id: 'crypto', path: 'crypto', label: { pt: 'Criptografia', en: 'Encrypt' } },
+      { id: 'convert', path: 'convert', label: { pt: 'Conversor', en: 'Converter' } },
+      { id: 'datetime', path: 'datetime', label: { pt: 'Data & Hora', en: 'Date & Time' } },
+      { id: 'color', path: 'color', label: { pt: 'Cores', en: 'Colors' } },
+      { id: 'diff', path: 'diff', label: { pt: 'Diff', en: 'Diff' } },
+      { id: 'regex', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
+    ]
+  },
   { id: 'blog', href: './blog.html', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
-  { id: 'arcade', href: './arcade.html', icon: '★', path: '~/arcade', label: { pt: 'Arcade 8-bit', en: '8-bit Arcade' } },
-  { id: 'finance', href: './finance.html', icon: '$', path: '~/financas', label: { pt: 'Finanças', en: 'Finance' } },
-  { id: 'uses', href: './uses.html', icon: '>', path: '~/uses', label: { pt: 'Meu Setup', en: 'My Setup' } },
-  { id: 'lab', href: './lab.html', icon: '◈', path: '~/lab', label: { pt: 'Lab ML & Algo', en: 'ML & Algo Lab' } }
+  {
+    id: 'arcade', href: './arcade.html', icon: '★', path: '~/arcade',
+    label: { pt: 'Arcade 8-bit', en: '8-bit Arcade' },
+    sections: [
+      { id: 'snake', path: 'snake', label: { pt: 'Snake 8-bit', en: '8-bit Snake' } },
+      { id: 'typing', path: 'typing', label: { pt: 'Code Typing', en: 'Code Typing' } },
+      { id: 'breakout', path: 'breakout', label: { pt: 'Breakout 8-bit', en: '8-bit Breakout' } },
+      { id: 'game2048', path: '2048', label: { pt: '2048 Pixel', en: '2048 Pixel' } },
+      { id: 'memory', path: 'memory', label: { pt: 'Memory Match', en: 'Memory Match' } }
+    ]
+  },
+  {
+    id: 'finance', href: './finance.html', icon: '$', path: '~/financas',
+    label: { pt: 'Finanças', en: 'Finance' },
+    sections: [
+      { id: 'compound', path: 'juros', label: { pt: 'Juros Compostos', en: 'Compound Interest' } },
+      { id: 'amort', path: 'sac-price', label: { pt: 'SAC vs Price', en: 'SAC vs Price' } },
+      { id: 'real-return', path: 'fisher', label: { pt: 'Rentab. Real', en: 'Real Return' } },
+      { id: 'cdb-lci', path: 'cdb-lci', label: { pt: 'CDB vs LCI/LCA', en: 'CDB vs LCI/LCA' } },
+      { id: 'clt', path: 'clt', label: { pt: 'Salário CLT', en: 'CLT Net Salary' } },
+      { id: 'fire', path: 'fire', label: { pt: 'Reserva & FIRE', en: 'Emergency & FIRE' } },
+      { id: 'markup', path: 'markup', label: { pt: 'Markup & Equil.', en: 'Markup & B/E' } },
+      { id: 'rates', path: 'taxas', label: { pt: 'Conversor Taxas', en: 'Rate Converter' } }
+    ]
+  },
+  {
+    id: 'uses', href: './uses.html', icon: '>', path: '~/uses',
+    label: { pt: 'Meu Setup', en: 'My Setup' },
+    sections: [
+      { id: 'uses-3d', path: '3d-rig', label: { pt: 'Setup 3D (WebGL2)', en: '3D Setup (WebGL2)' } },
+      { id: 'uses-os', path: 'sys_01', label: { pt: 'Hardware & OS', en: 'Hardware & OS' } },
+      { id: 'uses-dev', path: 'dev_02', label: { pt: 'Stack & Código', en: 'Code Stack' } },
+      { id: 'uses-ops', path: 'ops_03', label: { pt: 'Periféricos & CLI', en: 'Peripherals & CLI' } },
+      { id: 'uses-ui', path: 'ui_04', label: { pt: 'Temas & Fontes', en: 'Themes & UI' } }
+    ]
+  },
+  {
+    id: 'lab', href: './lab.html', icon: '◈', path: '~/lab',
+    label: { pt: 'Lab ML & Algo', en: 'ML & Algo Lab' },
+    sections: [
+      { id: 'ml-lab', path: 'ml', label: { pt: 'ML Interativo', en: 'Interactive ML' } },
+      { id: 'pathfinding', path: 'astar', label: { pt: 'Pathfinding', en: 'Pathfinding' } }
+    ]
+  }
 ];
+
+function renderOtherModuleItem(m, isEn, isCurrent = false) {
+  const label = isEn ? m.label.en : m.label.pt;
+  if (!Array.isArray(m.sections) || !m.sections.length) {
+    return `<li><a href="${m.href}" class="nav-link${isCurrent ? ' target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}><span class="nav-idx">${m.icon}</span><span class="nav-text">${label}</span><span class="nav-path">${m.path}</span></a></li>`;
+  }
+  const subLinks = m.sections.map((sec, idx) => {
+    const num = String(idx + 1).padStart(2, '0');
+    const secLabel = typeof sec.label === 'string' ? sec.label : (isEn ? sec.label.en : sec.label.pt);
+    return `<li><a href="${m.href}#${sec.id}" class="nav-link nav-sublink"><span class="nav-idx">${num}</span><span class="nav-text">${secLabel}</span></a></li>`;
+  }).join('');
+  return `
+    <li class="nav-group-item">
+      <details class="nav-group-details">
+        <summary class="nav-link nav-group-summary">
+          <span class="nav-idx">${m.icon}</span>
+          <span class="nav-text">${label}</span>
+          <span class="nav-path nav-chevron" aria-hidden="true">▸</span>
+        </summary>
+        <ul role="list" class="nav-sublist">
+          <li><a href="${m.href}" class="nav-link nav-sublink nav-sublink-all"><span class="nav-idx">↗</span><span class="nav-text">${isEn ? `Open ${label}` : `Abrir ${label}`}</span></a></li>
+          ${subLinks}
+        </ul>
+      </details>
+    </li>
+  `;
+}
 
 export function renderAdaptiveNav({
   pageId,
@@ -39,18 +135,14 @@ export function renderAdaptiveNav({
     // 2. Dashed divider
     itemsHtml += '<li class="nav-divider" role="separator" aria-hidden="true"></li>';
 
-    // 3. All other workspace modules
+    // 3. All other workspace modules (with expandable submenus!)
     itemsHtml += WORKSPACE_MODULES
       .filter((m) => m.id !== pageId)
-      .map((m) => `<li><a href="${m.href}" class="nav-link"><span class="nav-idx">${m.icon}</span><span class="nav-text">${isEn ? m.label.en : m.label.pt}</span><span class="nav-path">${m.path}</span></a></li>`)
+      .map((m) => renderOtherModuleItem(m, isEn, false))
       .join('');
   } else {
-    // Module-list mode (e.g. ~/blog)
-    itemsHtml = WORKSPACE_MODULES.map((m, idx) => {
-      const num = String(idx + 1).padStart(2, '0');
-      const isCurrent = m.id === pageId;
-      return `<li><a href="${m.href}" class="nav-link${isCurrent ? ' target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}><span class="nav-idx">${num}</span><span class="nav-text">${isEn ? m.label.en : m.label.pt}</span><span class="nav-path">${m.path}</span></a></li>`;
-    }).join('');
+    // Module-list mode (e.g. ~/blog): current page highlighted + expandable submenus for all others
+    itemsHtml = WORKSPACE_MODULES.map((m) => renderOtherModuleItem(m, isEn, m.id === pageId)).join('');
   }
 
   navs.forEach((nav) => {
