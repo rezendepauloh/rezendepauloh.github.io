@@ -12,7 +12,7 @@ const CONTACT_FORM_CONFIG = {
 };
 
 const GITHUB_USERNAME = 'rezendepauloh';
-const GITHUB_CACHE_KEY = 'phr-gh-stats-v1';
+const GITHUB_CACHE_KEY = 'phr-gh-stats-v2';
 const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000;
 
 const TRANSLATIONS = {
@@ -104,7 +104,7 @@ const TRANSLATIONS = {
     svc1Title: 'Automação Corporativa & Produtividade',
     svc1Desc: 'Eliminação de tarefas repetitivas, classificação inteligente de chamados, integração de sistemas, bots de monitoramento (ex.: diários oficiais) e suítes de produtividade para Windows e Linux.',
     svc2Title: 'Aplicações Web & Dashboards de Dados',
-    svc2Desc: 'Desenvolvimento de sistemas web completos, painéis analíticos e plataformas financeiras/operacionais com Python (Streamlit, Django), TypeScript / React / Next.js e bancos relacionais.',
+    svc2Desc: 'Desenvolvimento de sistemas web completos, painéis analíticos e plataformas financeiras/operacionais com Python (Streamlit), Rust, TypeScript / React / Next.js e bancos relacionais.',
     svc3Title: 'Software Desktop Nativo & Multiplataforma',
     svc3Desc: 'Ferramentas corporativas modernas e responsivas construídas com C# / .NET 8 (WPF-UI Fluent Mica) para Windows 11 e Rust (libcosmic) para Linux.',
     svc4Title: 'Machine Learning, NLP & Infraestrutura',
@@ -188,7 +188,7 @@ const TRANSLATIONS = {
     pub1Link: 'Ver código & pesquisa ↗',
     pub2Type: 'CONGRESSO // SBPC',
     pub2Title: 'Apresentação Científica — Inteligência Aplicada ao Monitoramento Bovino',
-    pub2Desc: 'Apresentação dos resultados experimentais e arquitetura web/Django para visualização de dados coletados em campo durante a 71ª Reunião Anual da Sociedade Brasileira para o Progresso da Ciência.',
+    pub2Desc: 'Apresentação dos resultados experimentais e arquitetura web em Python para visualização de dados coletados em campo durante a 71ª Reunião Anual da Sociedade Brasileira para o Progresso da Ciência.',
     notesHeading: 'Notas de Engenharia (Expandir)',
     note1Summary: '01 · Automação de Active Directory & Provisionamento de Estações em Escala',
     note1Body: 'Padronização de imagens, scripts idempotentes em PowerShell e interfaces .NET 8 (WPF-UI) para reduzir o tempo de entrega de estações Windows corporativas de horas para minutos, com logs auditáveis e menor taxa de erro humano.',
@@ -333,7 +333,7 @@ const TRANSLATIONS = {
     svc1Title: 'Enterprise Automation & Productivity',
     svc1Desc: 'Eliminating repetitive workflows, intelligent IT ticket classification, system integrations, automated monitoring bots (e.g., official gazettes), and productivity suites for Windows and Linux.',
     svc2Title: 'Full-Stack Web Apps & Data Dashboards',
-    svc2Desc: 'End-to-end web applications, analytical dashboards, and financial/operational platforms built with Python (Streamlit, Django), TypeScript / React / Next.js, and relational databases.',
+    svc2Desc: 'End-to-end web applications, analytical dashboards, and financial/operational platforms built with Python (Streamlit), Rust, TypeScript / React / Next.js, and relational databases.',
     svc3Title: 'Native & Cross-Platform Desktop Software',
     svc3Desc: 'Modern, responsive corporate desktop tools built with C# / .NET 8 (WPF-UI Fluent Mica) for Windows 11 and Rust (libcosmic) for Linux.',
     svc4Title: 'Machine Learning, NLP & Infrastructure',
@@ -443,7 +443,7 @@ const TRANSLATIONS = {
     pub1Link: 'View code & research ↗',
     pub2Type: 'CONFERENCE // SBPC',
     pub2Title: 'Scientific Presentation — Applied Intelligence for Livestock Monitoring',
-    pub2Desc: 'Presented experimental findings and the Django web visualization architecture for field-collected data at the 71st Annual Meeting of SBPC.',
+    pub2Desc: 'Presented experimental findings and the Python web visualization architecture for field-collected data at the 71st Annual Meeting of SBPC.',
     notesHeading: 'Engineering Notes (Expand)',
     note1Summary: '01 · Active Directory Automation & Large-Scale Workstation Provisioning',
     note1Body: 'Standardized images, idempotent PowerShell scripts, and .NET 8 (WPF-UI) interfaces to cut enterprise Windows workstation provisioning from hours to minutes with auditable logs and lower error rates.',
@@ -678,7 +678,7 @@ const PROJECTS = [
     url: 'https://github.com/rezendepauloh/monitoramento-e-predicao-bovina',
     categories: ['ml', 'web-data'],
     org: 'EMBRAPA / UFMS',
-    tech: ['Python', 'scikit-learn', 'Django'],
+    tech: ['Python', 'scikit-learn', 'Web / SQL'],
     catLabel: { pt: 'MESTRADO // ML', en: 'M.SC. // ML' },
     title: {
       pt: 'Monitoramento e Predição Bovina',
@@ -691,12 +691,12 @@ const PROJECTS = [
     caseStudy: {
       pt: {
         problem: 'Necessidade de transformar dados brutos de sensores IoT em campo (Embrapa Gado de Corte) em previsões úteis e acessíveis para apoio à decisão na pecuária de precisão.',
-        architecture: 'Pipeline de ML em Python + scikit-learn integrado a uma aplicação web Django para ingestão, visualização e análise preditiva de dados zootécnicos.',
+        architecture: 'Pipeline de ML em Python + scikit-learn integrado a uma aplicação web em Python para ingestão, visualização e análise preditiva de dados zootécnicos.',
         impact: 'Dissertação de Mestrado concluída na UFMS, artigo publicado na Brazilian Journal of Development e trabalho apresentado na 71ª SBPC.'
       },
       en: {
         problem: 'Turning raw field IoT sensor streams at Embrapa Beef Cattle into actionable predictions for precision livestock farming.',
-        architecture: 'Python + scikit-learn machine learning pipeline integrated into a Django web application for ingestion, visualization, and prediction.',
+        architecture: 'Python + scikit-learn machine learning pipeline integrated into a Python web application for ingestion, visualization, and prediction.',
         impact: 'Completed M.Sc. thesis at UFMS, peer-reviewed paper in Brazilian Journal of Development, and presentation at the 71st SBPC.'
       }
     }
@@ -1604,9 +1604,18 @@ function renderGitHubTelemetry() {
   const heatmapBlock = document.getElementById('gh-heatmap-block');
   const heatmapGrid = document.getElementById('gh-heatmap-grid');
   if (heatmapBlock && heatmapGrid && Array.isArray(contributions) && contributions.length) {
+    const isEn = currentLang === 'en';
     heatmapGrid.innerHTML = contributions.map((day) => {
       const lvl = Math.max(0, Math.min(4, Number(day.level) || 0));
-      const tip = `${day.date}: ${day.count}`;
+      const parts = String(day.date || '').split('-');
+      const formattedDate = parts.length === 3
+        ? (isEn ? `${parts[1]}/${parts[2]}/${parts[0]}` : `${parts[2]}/${parts[1]}/${parts[0]}`)
+        : day.date;
+      const count = Number(day.count) || 0;
+      const label = isEn
+        ? (count === 1 ? 'Contribution' : 'Contributions')
+        : (count === 1 ? 'contribuição' : 'contribuições');
+      const tip = `${formattedDate}: ${count} ${label}`;
       return `<span class="gh-cell" data-level="${lvl}" title="${tip}"></span>`;
     }).join('');
     heatmapBlock.hidden = false;
@@ -1728,11 +1737,28 @@ async function initGitHubStats() {
           type: ev.type,
           repo: ev.repo?.name || GITHUB_USERNAME,
           detail,
+          head: ev.type === 'PushEvent' ? (ev.payload?.head || '') : '',
+          prNum: ev.type === 'PullRequestEvent' ? (ev.payload?.number || ev.payload?.pull_request?.number || null) : null,
           createdAt: ev.created_at || ''
         });
       }
     });
   }
+
+  // Enrich PushEvent commit messages & PR titles when GitHub's Events API omits them
+  await Promise.all(recentActivity.map(async (item) => {
+    if (item.type === 'PushEvent' && !item.detail && item.head && item.repo.includes('/')) {
+      const commit = await fetchJsonSafe(`https://api.github.com/repos/${item.repo}/commits/${item.head}`);
+      const msg = commit?.commit?.message?.split('\n')[0]?.trim() || '';
+      if (msg) item.detail = msg.length > 72 ? `${msg.slice(0, 69)}...` : msg;
+    } else if (item.type === 'PullRequestEvent' && item.prNum && item.repo.includes('/') && (!item.detail || /^(opened|closed|reopened|synchronize)$/i.test(item.detail))) {
+      const pr = await fetchJsonSafe(`https://api.github.com/repos/${item.repo}/pulls/${item.prNum}`);
+      const title = pr?.title?.trim() || '';
+      if (title) item.detail = title.length > 72 ? `${title.slice(0, 69)}...` : title;
+    }
+    delete item.head;
+    delete item.prNum;
+  }));
 
   const yearContribs = typeof contribResp?.total?.lastYear === 'number'
     ? contribResp.total.lastYear
@@ -1962,7 +1988,7 @@ function initHeroTerminal() {
         break;
       case 'skills':
         appendLine('  Core: Python, TypeScript, C# (.NET 8 / WPF-UI), Rust (libcosmic), PowerShell, Bash');
-        appendLine('  Web & Data: Streamlit, Django, React/Next.js, PostgreSQL, SQLite, scikit-learn, NLP');
+        appendLine('  Web & Data: Streamlit, Rust, React/Next.js, PostgreSQL, SQLite, scikit-learn, NLP');
         appendLine('  Infra: Docker, Linux (Pop!_OS COSMIC / Wayland), Windows 11 / AD, Azure (AZ-900)');
         break;
       case 'papers':
