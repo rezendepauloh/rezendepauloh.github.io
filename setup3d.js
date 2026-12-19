@@ -356,6 +356,7 @@ const HITBOXES = [
   { id: 'keyboard', min: [-0.54, 0.38, 0.02], max: [0.24, 0.49, 0.34] },
   { id: 'mouse', min: [0.34, 0.38, 0.05], max: [0.58, 0.49, 0.34] },
   { id: 'chair', min: [0.76, -0.78, 0.94], max: [1.66, 0.92, 1.84] },
+  { id: 'ups', min: [-1.48, -0.76, -0.44], max: [-1.20, -0.24, 0.16] },
   { id: 'ultrawide', min: [-0.96, 0.54, -0.35], max: [0.96, 1.32, -0.12] },
   { id: 'tv', min: [-1.05, 1.38, -0.45], max: [1.05, 2.38, -0.18] },
   { id: 'pc', min: [1.08, 0.36, -0.48], max: [1.74, 1.36, 0.38] },
@@ -895,6 +896,25 @@ export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverCh
       drawBox(vp, [-1.64, dy, -0.075], [0.024, 0.012, 0.01], d === 1 ? palette.accent : palette.brand, {
         emissive: 0.55 + 0.4 * Math.sin(t * (5.0 + d * 1.7))
       });
+    }
+
+    // 8b. Clickable UPS / Nobreak (SVC V-1500-LCD-EU 1500VA 900W — Under desk, left side below Mini PC!)
+    const hUps = hoveredId === 'ups';
+    const ux = -1.34;
+    const uz = -0.14;
+    // Main matte-black UPS tower body + front glossy bezel
+    drawBox(vp, [ux, -0.50, uz], [0.24, 0.48, 0.54], chassisMetal, { highlight: hUps });
+    drawBox(vp, [ux, -0.50, uz + 0.272], [0.22, 0.46, 0.014], bezel, { highlight: hUps });
+    // Backlit LCD Status Display (upper front) + voltage/battery indicator bars
+    drawBox(vp, [ux, -0.37, uz + 0.281], [0.13, 0.095, 0.008], [0.10, 0.48, 0.88], { emissive: 0.92, highlight: hUps });
+    drawBox(vp, [ux - 0.032, -0.365, uz + 0.286], [0.04, 0.016, 0.005], [0.88, 0.96, 1.0], { emissive: 1.0 });
+    drawBox(vp, [ux + 0.032, -0.375, uz + 0.286], [0.04, 0.032, 0.005], palette.brand, { emissive: 0.95 });
+    // Power button + glowing status LED right below LCD
+    drawBox(vp, [ux, -0.455, uz + 0.282], [0.034, 0.034, 0.010], darkMetal, { highlight: hUps });
+    drawBox(vp, [ux, -0.455, uz + 0.288], [0.016, 0.016, 0.006], palette.brand, { emissive: 0.95 });
+    // Front lower intake vent ribs
+    for (let v = 0; v < 4; v++) {
+      drawBox(vp, [ux, -0.54 - v * 0.038, uz + 0.280], [0.16, 0.014, 0.008], darkMetal, { highlight: hUps });
     }
 
     // 9. Transparent Alpha Pass (Tempered Glass Side Panel + Rising Coffee Steam)

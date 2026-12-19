@@ -206,6 +206,31 @@ const SETUP_SPECS = {
     },
     link: { href: 'https://github.com/rezendepauloh/umbrelos-scripts', label: 'umbrelos-scripts ↗' }
   },
+  ups: {
+    slug: 'svc-v1500-lcd-ups.spec',
+    badge: 'POWER // UPS NOBREAK',
+    title: { pt: 'Nobreak UPS SVC V-1500-LCD-EU', en: 'SVC V-1500-LCD-EU UPS Battery Backup' },
+    summary: {
+      pt: 'Nobreak de 1500VA / 900W posicionado sob a mesa, logo abaixo do Mini PC, protegendo o Homelab Blackview MP100 Pro e o PC Rig contra quedas de energia e surtos na rede elétrica.',
+      en: '1500VA / 900W battery backup UPS positioned under the desk directly below the Mini PC, protecting both the Blackview MP100 Pro Homelab and primary PC Rig from outages and surges.'
+    },
+    specs: {
+      pt: [
+        ['Modelo', 'SVC V-1500-LCD-EU (110V)'],
+        ['Capacidade', '1500 VA / 900 W'],
+        ['Painel Frontal', 'Display LCD iluminado (tensão, carga e bateria)'],
+        ['Comunicação', 'Porta USB para monitoramento e shutdown seguro'],
+        ['Equipamentos Protegidos', 'Homelab Blackview MP100 Pro (UmbrelOS) + PC Rig']
+      ],
+      en: [
+        ['Model', 'SVC V-1500-LCD-EU (110V)'],
+        ['Capacity', '1500 VA / 900 W'],
+        ['Front Panel', 'Backlit LCD display (voltage, load & battery level)'],
+        ['Interface', 'USB port for power monitoring & graceful shutdown'],
+        ['Protected Load', 'Blackview MP100 Pro Homelab (UmbrelOS) + Primary PC Rig']
+      ]
+    }
+  },
   desk: {
     slug: 'workspace-desk-decor.spec',
     badge: 'WORKSPACE // DESK & LIGHTING',
