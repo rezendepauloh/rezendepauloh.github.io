@@ -58,35 +58,44 @@
 
 ```text
 .
-├── index.html            # Main portfolio: SEO, JSON-LD, sections, and native dialogs
-├── tools.html            # Dedicated suite of 11 offline web tools (~/tools)
-├── blog.html             # Markdown Blog & Notes engine (~/blog)
-├── blog/                 # Markdown articles (*.md) + posts.json index
-├── arcade.html           # 8-bit Arcade module: Snake & Code Typing Test (~/arcade)
-├── finance.html          # Finance module: Compound Interest, SAC vs Price & Fisher (~/financas)
-├── uses.html             # Setup & Dotfiles module (~/uses)
-├── lab.html              # Visual Lab module: ML (OLS/K-Means) & A*/BFS Pathfinding (~/lab)
-├── 404.html              # Terminal-themed 404 page for GitHub Pages
-├── styles.css            # Design tokens for 6 themes, responsive layout, modules, and @media print
-├── app.js                # Main portfolio logic
-├── tools.js              # Logic for 11 tools, search, and favorites (localStorage)
-├── shell.js              # Shared shell across secondary modules
-├── arcade.js             # 8-bit Snake and Code Typing Test engine
-├── finance.js            # Financial calculations, Canvas chart, and SAC/Price table
-├── uses.js               # Localization, clickable specs, and 3D wiring for ~/uses
-├── setup3d.js            # 60 FPS WebGL2 engine (GLSL shaders, orbital camera, and raycasting)
-├── nav.js                # Unified adaptive sidebar/drawer component per page
-├── lab.js                # Linear Regression, K-Means, and A*/BFS Pathfinding on Canvas
-├── sfx.js                # Optional 8-bit sound synthesizer (Web Audio API) + PWA registration
-├── sw.js                 # Service Worker (Network-First + offline cache)
-├── manifest.webmanifest  # PWA Manifest (installable on mobile and desktop)
-├── favicon.svg           # 8-bit vector icon
-├── icon-192.png          # 192×192 PWA icon
-├── icon-512.png          # 512×512 PWA icon
-├── og-image.png          # Social media preview card (1200×630)
-├── .nojekyll             # Disables Jekyll processing on GitHub Pages
-├── README.md             # English documentation (default)
-└── README.pt-BR.md       # Portuguese documentation
+├── index.html                  # Main portfolio (GitHub Pages root entrypoint)
+├── 404.html                    # Terminal-themed 404 page (GitHub Pages root)
+├── sw.js                       # Service Worker (Network-First + offline cache, '/' scope)
+├── manifest.webmanifest        # PWA Manifest (installable on mobile and desktop)
+├── .nojekyll                   # Disables Jekyll processing on GitHub Pages
+├── README.md                   # English documentation (default)
+├── README.pt-BR.md             # Portuguese documentation
+└── src/
+    ├── pages/                  # Secondary workspace modules
+    │   ├── tools.html          # Dedicated suite of 11 offline web tools (~/tools)
+    │   ├── blog.html           # Bilingual Markdown Blog & Notes engine (~/blog)
+    │   ├── arcade.html         # 8-bit Arcade: Snake, Typing, Breakout, 2048 & Memory (~/arcade)
+    │   ├── finance.html        # Finance & Accounting: 8 interactive simulators (~/financas)
+    │   ├── uses.html           # Interactive 3D Setup & Hardware Inventory (~/uses)
+    │   └── lab.html            # Visual Lab: ML (OLS/K-Means) & A*/BFS Pathfinding (~/lab)
+    ├── css/
+    │   └── styles.css          # Design tokens for 6 themes, responsive layout, and @media print
+    ├── js/
+    │   ├── app.js              # Main portfolio logic, terminal, GitHub telemetry & contact form
+    │   ├── nav.js              # Shared adaptive sidebar, submenus, Ctrl+K palette & footer
+    │   ├── shell.js            # Shared workspace shell across secondary modules
+    │   ├── sfx.js              # Optional 8-bit sound synthesizer (Web Audio API) + PWA registration
+    │   ├── tools.js            # Logic for 11 offline tools, search, and favorites
+    │   ├── blog.js             # Bilingual PT/EN Markdown parser, figures & tag filtering
+    │   ├── arcade.js           # 5 retro 8-bit games + favorites & high scores
+    │   ├── finance.js          # 8 financial/accounting calculators + Canvas chart & favorites
+    │   ├── uses.js             # Localization, clickable hardware modals, and 3D wiring
+    │   ├── setup3d.js          # 60 FPS WebGL2 engine (GLSL shaders, orbital camera & raycasting)
+    │   └── lab.js              # Linear Regression, K-Means, and A*/BFS Pathfinding on Canvas
+    ├── assets/
+    │   ├── favicon.svg         # 8-bit vector icon
+    │   ├── icon-192.png        # 192×192 PWA icon
+    │   ├── icon-512.png        # 512×512 PWA icon
+    │   └── og-image.png        # Social media preview card (1200×630)
+    └── blog/
+        ├── posts.json          # Blog article index
+        ├── img/                # Article screenshots & media
+        └── *.md                # Bilingual PT/EN Markdown articles
 ```
 
 ---
@@ -111,7 +120,7 @@ To stop the server, press `Ctrl+C` in the terminal.
 
 ## Contact Form Setup (Web3Forms)
 
-In `app.js`, set your public [Web3Forms](https://web3forms.com) **Access Key**:
+In `src/js/app.js`, set your public [Web3Forms](https://web3forms.com) **Access Key**:
 
 ```js
 const CONTACT_FORM_CONFIG = {

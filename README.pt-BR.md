@@ -58,35 +58,44 @@
 
 ```text
 .
-├── index.html            # Portfólio principal: SEO, JSON-LD, seções e dialogs nativos
-├── tools.html            # Suíte dedicada de 11 ferramentas web offline (~/tools)
-├── blog.html             # Motor de Blog & Notas em Markdown (~/blog)
-├── blog/                 # Artigos em Markdown (*.md) + índice posts.json
-├── arcade.html           # Módulo Arcade 8-bit: Snake & Code Typing Test (~/arcade)
-├── finance.html          # Módulo Finanças: Juros Compostos, SAC vs Price e Fisher (~/financas)
-├── uses.html             # Módulo Setup & Dotfiles (~/uses)
-├── lab.html              # Módulo Lab Visual: ML (OLS/K-Means) & Pathfinding A*/BFS (~/lab)
-├── 404.html              # Página 404 temática de terminal para o GitHub Pages
-├── styles.css            # Design tokens dos 6 temas, layout responsivo, módulos e @media print
-├── app.js                # Lógica do portfólio principal
-├── tools.js              # Lógica das 11 ferramentas, busca e favoritos (localStorage)
-├── shell.js              # Shell compartilhada entre os módulos secundários
-├── arcade.js             # Engine do Snake 8-bit e Code Typing Test
-├── finance.js            # Cálculos financeiros, gráfico Canvas e tabela SAC/Price
-├── uses.js               # Localização, specs clicáveis e wiring 3D de ~/uses
-├── setup3d.js            # Engine WebGL2 60 FPS (shaders GLSL, câmera orbital e raycasting)
-├── nav.js                # Componente unificado de sidebar/drawer adaptável por página
-├── lab.js                # Regressão Linear, K-Means e Pathfinding A*/BFS em Canvas
-├── sfx.js                # Sintetizador opcional de sons 8-bit (Web Audio API) + registro PWA
-├── sw.js                 # Service Worker (Network-First + cache offline)
-├── manifest.webmanifest  # Manifesto PWA (instalável no mobile e desktop)
-├── favicon.svg           # Ícone vetorial 8-bit
-├── icon-192.png          # Ícone PWA 192×192
-├── icon-512.png          # Ícone PWA 512×512
-├── og-image.png          # Cartão de prévia para redes sociais (1200×630)
-├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
-├── README.md             # Documentação em inglês (padrão)
-└── README.pt-BR.md       # Documentação em português
+├── index.html                  # Portfólio principal (entrada na raiz do GitHub Pages)
+├── 404.html                    # Página 404 temática de terminal (raiz do GitHub Pages)
+├── sw.js                       # Service Worker (Network-First + cache offline, escopo '/')
+├── manifest.webmanifest        # Manifesto PWA (instalável no mobile e desktop)
+├── .nojekyll                   # Desativa processamento Jekyll no GitHub Pages
+├── README.md                   # Documentação em inglês (padrão)
+├── README.pt-BR.md             # Documentação em português
+└── src/
+    ├── pages/                  # Módulos secundários do workspace
+    │   ├── tools.html          # Suíte dedicada de 11 ferramentas web offline (~/tools)
+    │   ├── blog.html           # Motor de Blog & Notas bilíngue em Markdown (~/blog)
+    │   ├── arcade.html         # Arcade 8-bit: Snake, Typing, Breakout, 2048 e Memory (~/arcade)
+    │   ├── finance.html        # Finanças & Contabilidade: 8 simuladores interativos (~/financas)
+    │   ├── uses.html           # Setup 3D Interativo & Inventário de Hardware (~/uses)
+    │   └── lab.html            # Lab Visual: ML (OLS/K-Means) e Pathfinding A*/BFS (~/lab)
+    ├── css/
+    │   └── styles.css          # Design tokens dos 6 temas, layout responsivo e @media print
+    ├── js/
+    │   ├── app.js              # Lógica do portfólio, terminal, telemetria GitHub e contato
+    │   ├── nav.js              # Sidebar adaptável, submenus, paleta Ctrl+K e rodapé unificado
+    │   ├── shell.js            # Shell compartilhada entre os módulos secundários
+    │   ├── sfx.js              # Sintetizador opcional de sons 8-bit (Web Audio API) + PWA
+    │   ├── tools.js            # Lógica das 11 ferramentas offline, busca e favoritos
+    │   ├── blog.js             # Parser Markdown bilíngue PT/EN, imagens e filtro por tags
+    │   ├── arcade.js           # 5 jogos retrô 8-bit + favoritos e recordes locais
+    │   ├── finance.js          # 8 simuladores financeiros/contábeis + gráfico Canvas e favoritos
+    │   ├── uses.js             # Localização, modais de hardware e integração 3D
+    │   ├── setup3d.js          # Engine WebGL2 60 FPS (shaders GLSL, câmera orbital e raycasting)
+    │   └── lab.js              # Regressão Linear, K-Means e Pathfinding A*/BFS em Canvas
+    ├── assets/
+    │   ├── favicon.svg         # Ícone vetorial 8-bit
+    │   ├── icon-192.png        # Ícone PWA 192×192
+    │   ├── icon-512.png        # Ícone PWA 512×512
+    │   └── og-image.png        # Cartão de prévia para redes sociais (1200×630)
+    └── blog/
+        ├── posts.json          # Índice de artigos do blog
+        ├── img/                # Prints e imagens dos artigos
+        └── *.md                # Artigos bilíngues PT/EN em Markdown
 ```
 
 ---
@@ -111,7 +120,7 @@ Para encerrar o servidor, pressione `Ctrl+C` no terminal.
 
 ## Configuração do Formulário de Contato (Web3Forms)
 
-Em `app.js`, informe sua **Access Key** pública do [Web3Forms](https://web3forms.com):
+Em `src/js/app.js`, informe sua **Access Key** pública do [Web3Forms](https://web3forms.com):
 
 ```js
 const CONTACT_FORM_CONFIG = {

@@ -5184,3 +5184,66 @@ input[type="range"] {
 .nav-sublink-all {
   color: var(--brand) !important;
 }
+
+/* Omarchy 8-Bit Pixel Field in Secondary Page Headers (.tools-hero) */
+.tools-hero {
+  position: relative;
+  overflow: hidden;
+}
+.tools-hero .hero-pixel-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.9;
+}
+.tools-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--bg) 82%, transparent) 0%, color-mix(in srgb, var(--bg) 42%, transparent) 65%, transparent 100%);
+}
+.tools-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Split-Action Sidebar Module Row (Left = Direct Link, Right = Submenu Toggle) */
+.nav-split-row {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+.nav-split-main {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.nav-split-toggle {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.55rem 0 0.35rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.nav-split-toggle:hover,
+.nav-split-toggle:focus-visible {
+  color: var(--brand);
+  background: var(--surface-alt);
+}
+.nav-split-toggle[aria-expanded="true"] .nav-chevron {
+  transform: rotate(90deg);
+  color: var(--brand);
+}
+.nav-sublist[hidden] {
+  display: none !important;
+}

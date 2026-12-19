@@ -15,7 +15,7 @@ Em uma clínica real de biomedicina estética, ficar sem sistema porque a intern
 
 > Nota: O Karteman é um projeto privado em produção. Este artigo documenta apenas decisões de arquitetura, segurança e engenharia — sem expor código proprietário ou dados clínicos.
 
-![Site público editorial do Karteman isolado na raiz (/), separado da aplicação clínica](./blog/img/karteman-home.png)
+![Site público editorial do Karteman isolado na raiz (/), separado da aplicação clínica](/src/blog/img/karteman-home.png)
 
 ## 1. Backend enxuto e independência de runtime
 
@@ -38,7 +38,7 @@ Dados de prontuários e documentos exigem defesa em profundidade:
 - **Separação estrita de perfis (RBAC):** permissões isoladas entre `admin`, `biomedica` e `recepcao`.
 - **Isolamento de superfície:** o site público editorial (`/`) e o blog SEO ficam totalmente isolados da aplicação clínica (`/sistema/login`).
 
-![Tela de autenticação isolada do sistema clínico (/sistema/login) com RBAC e segurança Fail-Closed](./blog/img/karteman-login.png)
+![Tela de autenticação isolada do sistema clínico (/sistema/login) com RBAC e segurança Fail-Closed](/src/blog/img/karteman-login.png)
 
 ## 4. IA aplicada e UX pensada para tablet
 
@@ -56,7 +56,7 @@ In a real aesthetic biomedicine clinic, losing access to patient records or cons
 
 > Note: Karteman is a private production project. This case study focuses strictly on architecture, security, and engineering trade-offs — without exposing proprietary code or clinical data.
 
-![Karteman public editorial website served at root (/), fully decoupled from the clinical app](./blog/img/karteman-home.png)
+![Karteman public editorial website served at root (/), fully decoupled from the clinical app](/src/blog/img/karteman-home.png)
 
 ## 1. Lean backend & runtime independence
 
@@ -79,7 +79,7 @@ Clinical records demand defense in depth:
 - **Strict Role-Based Access Control (RBAC):** isolated scopes for `admin`, `biomedica`, and `recepcao`.
 - **Surface isolation:** the public editorial website (`/`) and SEO blog are completely decoupled from the clinical app (`/sistema/login`).
 
-![Isolated clinical system login screen (/sistema/login) protected by RBAC and Fail-Closed security](./blog/img/karteman-login.png)
+![Isolated clinical system login screen (/sistema/login) protected by RBAC and Fail-Closed security](/src/blog/img/karteman-login.png)
 
 ## 4. Applied AI & tablet-first clinical UX
 

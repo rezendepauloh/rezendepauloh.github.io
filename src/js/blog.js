@@ -405,12 +405,12 @@ async function initBlog() {
   window.addEventListener('hashchange', syncRoute);
 
   try {
-    const idxRes = await fetch('./blog/posts.json');
+    const idxRes = await fetch('/src/blog/posts.json');
     if (!idxRes.ok) throw new Error('posts.json not found');
     const files = await idxRes.json();
 
     const loaded = await Promise.all(files.map(async (file) => {
-      const res = await fetch(`./blog/${file}`);
+      const res = await fetch(`/src/blog/${file}`);
       if (!res.ok) return null;
       const raw = await res.text();
       const { meta, body } = parseFrontmatter(raw);

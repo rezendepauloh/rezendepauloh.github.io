@@ -361,7 +361,7 @@ const HITBOXES = [
   { id: 'tv', min: [-1.05, 1.38, -0.45], max: [1.05, 2.38, -0.18] },
   { id: 'pc', min: [1.08, 0.36, -0.48], max: [1.74, 1.36, 0.38] },
   { id: 'server', min: [-1.76, 0.36, -0.42], max: [-1.32, 1.16, 0.06] },
-  { id: 'desk', min: [-1.85, -0.8, -0.62], max: [1.85, 0.41, 0.58] }
+  { id: 'desk', min: [-1.85, 0.28, -0.62], max: [1.85, 0.41, 0.58] }
 ];
 
 export function initSetup3D({ canvas, fpsEl, fallbackEl, onSelectItem, onHoverChange, onUserInteract, onReset } = {}) {

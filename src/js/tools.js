@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, renderSiteFooter, buildWorkspacePaletteCommands } from './nav.js';
+import { renderAdaptiveNav, renderSiteFooter, buildWorkspacePaletteCommands, initHeroPixelField } from './nav.js';
 
 const TOOLS_NAV_SECTIONS = [
   { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
@@ -701,6 +701,7 @@ function applyLanguage(lang, { persist = true, notify = false } = {}) {
     }
   });
   renderSiteFooter({ pageId: 'tools', lang: currentLang });
+  initHeroPixelField();
   onLangChangeCallbacks.forEach((fn) => fn());
 
   if (persist) {

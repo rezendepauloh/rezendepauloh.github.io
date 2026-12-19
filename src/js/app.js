@@ -1954,23 +1954,23 @@ function initHeroTerminal() {
       }
       case 'tools':
         appendLine(currentLang === 'pt' ? 'Abrindo ~/tools...' : 'Opening ~/tools...', 'accent');
-        window.location.href = './tools.html';
+        window.location.href = '/src/pages/tools.html';
         break;
       case 'blog':
-        window.location.href = './blog.html';
+        window.location.href = '/src/pages/blog.html';
         break;
       case 'arcade':
-        window.location.href = './arcade.html';
+        window.location.href = '/src/pages/arcade.html';
         break;
       case 'financas':
       case 'finance':
-        window.location.href = './finance.html';
+        window.location.href = '/src/pages/finance.html';
         break;
       case 'uses':
-        window.location.href = './uses.html';
+        window.location.href = '/src/pages/uses.html';
         break;
       case 'lab':
-        window.location.href = './lab.html';
+        window.location.href = '/src/pages/lab.html';
         break;
       case 'whoami':
         appendLine(

@@ -5,7 +5,7 @@
 
 export const WORKSPACE_MODULES = [
   {
-    id: 'home', href: './index.html', icon: '⌂', path: '~/home',
+    id: 'home', href: '/index.html', icon: '⌂', path: '~/home',
     label: { pt: 'Portfólio', en: 'Portfolio' },
     sections: [
       { id: 'home', path: '~/home', label: { pt: 'Início', en: 'Home' } },
@@ -19,7 +19,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'tools', href: './tools.html', icon: '⚙', path: '~/tools',
+    id: 'tools', href: '/src/pages/tools.html', icon: '⚙', path: '~/tools',
     label: { pt: 'Ferramentas', en: 'Tools' },
     sections: [
       { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
@@ -35,9 +35,9 @@ export const WORKSPACE_MODULES = [
       { id: 'regextool', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
     ]
   },
-  { id: 'blog', href: './blog.html', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
+  { id: 'blog', href: '/src/pages/blog.html', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
   {
-    id: 'arcade', href: './arcade.html', icon: '★', path: '~/arcade',
+    id: 'arcade', href: '/src/pages/arcade.html', icon: '★', path: '~/arcade',
     label: { pt: 'Arcade 8-bit', en: '8-bit Arcade' },
     sections: [
       { id: 'snake', path: 'snake', label: { pt: 'Snake 8-bit', en: '8-bit Snake' } },
@@ -48,7 +48,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'finance', href: './finance.html', icon: '$', path: '~/financas',
+    id: 'finance', href: '/src/pages/finance.html', icon: '$', path: '~/financas',
     label: { pt: 'Finanças', en: 'Finance' },
     sections: [
       { id: 'compound', path: 'juros', label: { pt: 'Juros Compostos', en: 'Compound Interest' } },
@@ -62,7 +62,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'uses', href: './uses.html', icon: '>', path: '~/uses',
+    id: 'uses', href: '/src/pages/uses.html', icon: '>', path: '~/uses',
     label: { pt: 'Meu Setup', en: 'My Setup' },
     sections: [
       { id: 'uses-3d', path: '3d-rig', label: { pt: 'Setup 3D (WebGL2)', en: '3D Setup (WebGL2)' } },
@@ -73,7 +73,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'lab', href: './lab.html', icon: '◈', path: '~/lab',
+    id: 'lab', href: '/src/pages/lab.html', icon: '◈', path: '~/lab',
     label: { pt: 'Lab ML & Algo', en: 'ML & Algo Lab' },
     sections: [
       { id: 'ml-lab', path: 'ml', label: { pt: 'ML Interativo', en: 'Interactive ML' } },
@@ -94,17 +94,18 @@ function renderOtherModuleItem(m, isEn, isCurrent = false) {
   }).join('');
   return `
     <li class="nav-group-item">
-      <details class="nav-group-details">
-        <summary class="nav-link nav-group-summary">
+      <div class="nav-split-row">
+        <a href="${m.href}" class="nav-link nav-split-main${isCurrent ? ' target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}>
           <span class="nav-idx">${m.icon}</span>
           <span class="nav-text">${label}</span>
+        </a>
+        <button type="button" class="nav-split-toggle" aria-expanded="false" aria-label="${isEn ? `Expand ${label} submenu` : `Expandir submenu de ${label}`}">
           <span class="nav-path">${m.path} <span class="nav-chevron" aria-hidden="true">▸</span></span>
-        </summary>
-        <ul role="list" class="nav-sublist">
-          <li><a href="${m.href}" class="nav-link nav-sublink nav-sublink-all"><span class="nav-idx">↗</span><span class="nav-text">${isEn ? `Open ${label}` : `Abrir ${label}`}</span></a></li>
-          ${subLinks}
-        </ul>
-      </details>
+        </button>
+      </div>
+      <ul role="list" class="nav-sublist" hidden>
+        ${subLinks}
+      </ul>
     </li>
   `;
 }
@@ -149,7 +150,21 @@ export function renderAdaptiveNav({
     const labelEl = nav.querySelector('.nav-group-label');
     if (labelEl) labelEl.textContent = headingText;
     const ul = nav.querySelector('.nav-list');
-    if (ul) ul.innerHTML = itemsHtml;
+    if (ul) {
+      ul.innerHTML = itemsHtml;
+      ul.querySelectorAll('.nav-split-toggle').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const li = btn.closest('.nav-group-item');
+          const sub = li?.querySelector('.nav-sublist');
+          if (!sub) return;
+          const willOpen = sub.hidden;
+          sub.hidden = !willOpen;
+          btn.setAttribute('aria-expanded', String(willOpen));
+        });
+      });
+    }
 
     if (nav.classList.contains('drawer-nav') && typeof onDrawerLinkClick === 'function') {
       nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', onDrawerLinkClick));
@@ -200,7 +215,7 @@ export function renderSiteFooter({ pageId = '', lang = 'pt' } = {}) {
   if (!footers.length) return;
   const isEn = lang === 'en';
   const isHome = pageId === 'home';
-  const actionHref = isHome ? '#hero' : './index.html';
+  const actionHref = isHome ? '#home' : '/index.html';
   const actionText = isHome
     ? (isEn ? '↑ Top' : '↑ Topo')
     : (isEn ? '← Back to Portfolio' : '← Voltar ao Portfólio');
@@ -286,4 +301,135 @@ export function buildWorkspacePaletteCommands({
   });
 
   return items;
+}
+
+// ============================================================================
+// Shared Omarchy 8-Bit Pixel Field Canvas (Auto-injected into .tools-hero)
+// ============================================================================
+
+export function initHeroPixelField(selector = '.tools-hero') {
+  const hero = document.querySelector(selector);
+  if (!hero || hero.querySelector('.hero-pixel-canvas')) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'hero-pixel-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  hero.prepend(canvas);
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cellSize = 18;
+  const pixelSize = 5;
+
+  let width = 0;
+  let height = 0;
+  let cols = 0;
+  let rows = 0;
+  let pointer = { x: -9999, y: -9999 };
+  let isVisible = true;
+  let rafId = null;
+  let palette = {};
+
+  function readPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    palette = {
+      bg: cs.getPropertyValue('--field-bg').trim() || '#0e0e14',
+      dim: cs.getPropertyValue('--field-dim').trim() || '#2b3822',
+      mid: cs.getPropertyValue('--field-mid').trim() || '#57733c',
+      lit: cs.getPropertyValue('--field-lit').trim() || '#9ece6a',
+      hover: cs.getPropertyValue('--field-hover').trim() || '#bbdd97'
+    };
+  }
+
+  function draw(time) {
+    ctx.fillStyle = palette.bg;
+    ctx.fillRect(0, 0, width, height);
+
+    const t = reducedMotionQuery.matches ? 1.2 : time * 0.00075;
+    for (let r = 0; r < rows; r++) {
+      const y = r * cellSize + 6;
+      for (let c = 0; c < cols; c++) {
+        const x = c * cellSize + 6;
+        const wave =
+          Math.sin(c * 0.24 + t) * Math.cos(r * 0.21 - t * 0.7) +
+          Math.sin((c + r) * 0.14 - t * 0.5) * 0.65;
+
+        const dx = x - pointer.x;
+        const dy = y - pointer.y;
+        const distSq = dx * dx + dy * dy;
+
+        let color = null;
+        if (distSq < 11000) color = palette.hover;
+        else if (distSq < 26000) color = palette.lit;
+        else if (wave > 0.92) color = palette.lit;
+        else if (wave > 0.42) color = palette.mid;
+        else if ((c + r) % 2 === 0) color = palette.dim;
+
+        if (color) {
+          ctx.fillStyle = color;
+          ctx.fillRect(x, y, pixelSize, pixelSize);
+        }
+      }
+    }
+  }
+
+  function resize() {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = Math.max(1, Math.floor(rect.width));
+    height = Math.max(1, Math.floor(rect.height));
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(width / cellSize);
+    rows = Math.ceil(height / cellSize);
+    readPalette();
+    draw(performance.now());
+  }
+
+  function loop(now) {
+    if (!isVisible || reducedMotionQuery.matches) {
+      rafId = null;
+      return;
+    }
+    draw(now);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startLoop() {
+    if (!rafId && isVisible && !reducedMotionQuery.matches) {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
+  hero.addEventListener('pointermove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    pointer.x = e.clientX - rect.left;
+    pointer.y = e.clientY - rect.top;
+  });
+  hero.addEventListener('pointerleave', () => {
+    pointer.x = -9999;
+    pointer.y = -9999;
+  });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(hero);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+
+  new IntersectionObserver((entries) => {
+    isVisible = Boolean(entries[0]?.isIntersecting);
+    if (isVisible) startLoop();
+  }, { threshold: 0.05 }).observe(hero);
+
+  new MutationObserver(() => {
+    readPalette();
+    draw(performance.now());
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  resize();
+  startLoop();
 }

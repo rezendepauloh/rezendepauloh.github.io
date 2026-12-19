@@ -3,7 +3,7 @@
 // ============================================================================
 
 import { sfx, initSfx, registerPwa } from './sfx.js';
-import { renderAdaptiveNav, initSectionScrollspy, renderSiteFooter, buildWorkspacePaletteCommands } from './nav.js';
+import { renderAdaptiveNav, initSectionScrollspy, renderSiteFooter, buildWorkspacePaletteCommands, initHeroPixelField } from './nav.js';
 
 export const THEMES = {
   'tokyo-night': { name: 'Tokyo Night', scheme: 'dark', metaColor: '#1a1b26' },
@@ -430,6 +430,7 @@ export function createWorkspaceShell({
   }
   initSfx();
   registerPwa();
+  initHeroPixelField();
 
   return {
     getLang: () => currentLang,
