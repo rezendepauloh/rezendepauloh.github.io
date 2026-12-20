@@ -700,7 +700,7 @@ kbd {
   border-color: var(--border-subtle);
 }
 
-.nav-link:is(:target-current, .target-current) {
+.nav-link:is(:target-current, .target-current, .active) {
   background: var(--brand-soft);
   color: var(--text);
   font-weight: 700;
@@ -708,11 +708,11 @@ kbd {
   border-inline-start-color: var(--brand);
 }
 
-.nav-link:is(:target-current, .target-current) .nav-idx {
+.nav-link:is(:target-current, .target-current, .active) .nav-idx {
   color: var(--brand);
 }
 
-.nav-link:is(:target-current, .target-current) .nav-path {
+.nav-link:is(:target-current, .target-current, .active) .nav-path {
   color: var(--brand);
 }
 
@@ -4512,7 +4512,7 @@ input[type="range"] {
 /* Uses Module */
 .uses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.15rem;
 }
 
@@ -5217,10 +5217,46 @@ input[type="range"] {
   display: flex;
   align-items: stretch;
   width: 100%;
+  border: 1px solid transparent;
+  border-inline-start: 3px solid transparent;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.nav-split-row:not(.active):hover {
+  background: var(--surface);
+  border-color: var(--border-subtle);
+  border-inline-start-color: var(--border-strong);
+}
+.nav-split-row.active {
+  background: var(--brand-soft);
+  border-color: var(--border-subtle);
+  border-inline-start-color: var(--brand);
 }
 .nav-split-main {
   flex: 1 1 auto;
   min-inline-size: 0;
+  border: 0;
+}
+.nav-split-row .nav-split-main:hover {
+  background: transparent;
+  border-color: transparent;
+}
+.nav-split-row.active .nav-split-main,
+.nav-split-row.active .nav-split-main:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+.nav-split-row.active .nav-split-main .nav-idx {
+  color: var(--brand);
+}
+.nav-split-row.active .nav-split-toggle,
+.nav-split-row.active .nav-split-toggle .nav-path {
+  color: var(--brand);
+}
+.nav-split-row.active .nav-split-toggle:hover,
+.nav-split-row.active .nav-split-toggle:focus-visible {
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
 }
 .nav-split-toggle {
   flex: 0 0 auto;

@@ -85,7 +85,7 @@ export const WORKSPACE_MODULES = [
 function renderOtherModuleItem(m, isEn, isCurrent = false) {
   const label = isEn ? m.label.en : m.label.pt;
   if (!Array.isArray(m.sections) || !m.sections.length) {
-    return `<li><a href="${m.href}" class="nav-link${isCurrent ? ' target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}><span class="nav-idx">${m.icon}</span><span class="nav-text">${label}</span><span class="nav-path">${m.path}</span></a></li>`;
+    return `<li><a href="${m.href}" class="nav-link${isCurrent ? ' active target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}><span class="nav-idx">${m.icon}</span><span class="nav-text">${label}</span><span class="nav-path">${m.path}</span></a></li>`;
   }
   const subLinks = m.sections.map((sec, idx) => {
     const num = String(idx + 1).padStart(2, '0');
@@ -94,8 +94,8 @@ function renderOtherModuleItem(m, isEn, isCurrent = false) {
   }).join('');
   return `
     <li class="nav-group-item">
-      <div class="nav-split-row">
-        <a href="${m.href}" class="nav-link nav-split-main${isCurrent ? ' target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}>
+      <div class="nav-split-row${isCurrent ? ' active' : ''}">
+        <a href="${m.href}" class="nav-link nav-split-main${isCurrent ? ' active target-current' : ''}"${isCurrent ? ' aria-current="page"' : ''}>
           <span class="nav-idx">${m.icon}</span>
           <span class="nav-text">${label}</span>
         </a>
@@ -136,10 +136,9 @@ export function renderAdaptiveNav({
     // 2. Dashed divider
     itemsHtml += '<li class="nav-divider" role="separator" aria-hidden="true"></li>';
 
-    // 3. All other workspace modules (with expandable submenus!)
+    // 3. Standardized list of all workspace modules (current page marked .active)
     itemsHtml += WORKSPACE_MODULES
-      .filter((m) => m.id !== pageId)
-      .map((m) => renderOtherModuleItem(m, isEn, false))
+      .map((m) => renderOtherModuleItem(m, isEn, m.id === pageId))
       .join('');
   } else {
     // Module-list mode (e.g. ~/blog): current page highlighted + expandable submenus for all others
