@@ -572,25 +572,25 @@ const PROJECTS = [
     url: 'https://github.com/rezendepauloh/verifica-nomes-diarios-oficiais',
     categories: ['automation', 'web-data'],
     org: 'GOV MONITORING',
-    tech: ['Python', 'Streamlit', 'SQLite'],
+    tech: ['Python', 'FastAPI', 'Vanilla JS', 'PWA Offline', 'SQLite'],
     catLabel: { pt: 'BOT // DADOS', en: 'BOT // DATA' },
     title: {
       pt: 'Verifica Nomes em Diários Oficiais',
       en: 'Official Gazette Monitor'
     },
     desc: {
-      pt: 'Robô de varredura automatizada em fontes oficiais e central inteligente de editais com armazenamento incremental em SQLite.',
-      en: 'Automated scraping and monitoring tool for official government gazettes with incremental SQLite storage.'
+      pt: 'Robô de varredura automatizada em fontes oficiais e central inteligente de editais em FastAPI + Vanilla JS (PWA Offline) com armazenamento incremental em SQLite.',
+      en: 'Automated scraping and monitoring tool for official government gazettes built with FastAPI + Vanilla JS (Offline PWA) and incremental SQLite storage.'
     },
     caseStudy: {
       pt: {
         problem: 'Acompanhar manualmente publicações diárias em editais e diários oficiais consumia tempo e trazia risco de perder prazos importantes.',
-        architecture: 'Crawler automatizado em Python com normalização de texto, deduplicação incremental em SQLite e interface Streamlit para busca e gestão de alertas.',
+        architecture: 'Crawler automatizado em Python com normalização de texto, deduplicação incremental em SQLite, API FastAPI e interface em Vanilla JS como PWA Offline para busca e gestão de alertas.',
         impact: 'Monitoramento contínuo e confiável em segundos, eliminando buscas manuais repetitivas.'
       },
       en: {
         problem: 'Manually checking daily official gazettes and public notices was slow and risked missing critical publications.',
-        architecture: 'Automated Python scraper with text normalization, incremental SQLite deduplication, and a Streamlit search & alert dashboard.',
+        architecture: 'Automated Python scraper with text normalization, incremental SQLite deduplication, FastAPI backend, and an offline-capable Vanilla JS PWA for search and alert management.',
         impact: 'Reliable automated monitoring in seconds, eliminating repetitive manual checks.'
       }
     }
