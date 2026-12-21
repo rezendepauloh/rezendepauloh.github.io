@@ -706,6 +706,62 @@ const PROJECTS = [
         impact: 'Completed M.Sc. thesis at UFMS, peer-reviewed paper in Brazilian Journal of Development, and presentation at the 71st SBPC.'
       }
     }
+  },
+  {
+    slug: 'pros-descolados',
+    url: 'https://github.com/rezendepauloh/pros-descolados',
+    categories: ['web-data'],
+    org: 'PWA // OFFLINE-FIRST',
+    tech: ['React 19', 'TypeScript', 'IndexedDB', 'SQLite', 'Docker'],
+    catLabel: { pt: 'PWA // VAREJO & PDV', en: 'PWA // RETAIL & POS' },
+    title: {
+      pt: "Prós Descolados — Estoque, Etiquetas & PDV",
+      en: "Pro's Descolados — Inventory, Labels & POS"
+    },
+    desc: {
+      pt: 'PWA mobile-first e offline-first para gestão de estoque, impressão de etiquetas QR Code/código de barras, PDV com câmera e analytics de vendas.',
+      en: 'Mobile-first, offline-first PWA for retail inventory management, QR Code & barcode label printing, camera POS checkout, and sales analytics.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Gerenciar estoque, precificação, etiquetas e vendas em loja física, feiras e eventos onde o sinal de internet é instável ou inexistente.',
+        architecture: 'PWA em React 19 + TypeScript + Tailwind CSS v4 com cache Workbox, banco local IndexedDB (Dexie.js) com outbox idempotente, geração 100% offline de QR/CODE128 e scanner por câmera, sincronizando com API Express 5 + SQLite nativo (WAL) em container Docker único.',
+        impact: 'Operação contínua mesmo sem internet, baixa automática de estoque na venda, recibos em 1 toque no WhatsApp, estornos seguros e controle de perfis Gerente/Equipe via PIN offline.'
+      },
+      en: {
+        problem: 'Managing retail inventory, pricing, labels, and checkout across a store, street fairs, and conventions where internet connectivity is unreliable or unavailable.',
+        architecture: 'React 19 + TypeScript + Tailwind CSS v4 PWA with Workbox precaching, local IndexedDB (Dexie.js) with idempotent outbox sync, 100% client-side QR/CODE128 label generation & camera scanner, backed by a single Docker container running Express 5 + native SQLite (WAL).',
+        impact: 'Uninterrupted offline sales with automatic stock deduction, 1-tap WhatsApp receipts, safe refunds that restore stock, and offline PIN-based Manager/Staff RBAC.'
+      }
+    }
+  },
+  {
+    slug: 'faqs-bancada-legacy',
+    url: 'https://github.com/rezendepauloh/faqs-bancada-legacy',
+    categories: ['web-data', 'automation'],
+    org: 'LEGADO // 2021',
+    tech: ['JavaScript', 'Bootstrap', 'DataTables', 'Leaflet', 'D3'],
+    catLabel: { pt: 'LEGADO // OFFLINE-FIRST', en: 'LEGACY // OFFLINE-FIRST' },
+    title: {
+      pt: 'FAQs Bancada (Legacy)',
+      en: 'FAQs Bancada (Legacy)'
+    },
+    desc: {
+      pt: 'Aplicação web legada 100% offline-first (sem backend) criada como base de conhecimento interna para fluxos de suporte técnico de bancada.',
+      en: 'Legacy 100% offline-first static web app (zero backend) built as an internal FAQ and knowledge base for IT support bench workflows.'
+    },
+    caseStudy: {
+      pt: {
+        problem: 'Técnicos de bancada precisavam consultar rapidamente procedimentos, tabelas de referência, organogramas e mapas de unidades sem depender de servidor ou conexão estável.',
+        architecture: 'Aplicação estática em HTML5/CSS3/JS puro rodando direto no navegador, combinando Bootstrap + TOC, DataTables com busca insensível a acentos, mapas interativos com Leaflet e árvores hierárquicas em d3-mitch-tree.',
+        impact: 'Centralizou o conhecimento operacional da equipe com zero infraestrutura; hoje preservado como projeto legado sanitizado (dados privados e mídia removidos do histórico Git) para referência histórica.'
+      },
+      en: {
+        problem: 'IT bench technicians needed fast access to technical procedures, reference tables, organizational trees, and site maps without relying on a backend server or network availability.',
+        architecture: 'Fully static HTML5/CSS3/JS web app running directly in the browser, combining Bootstrap + TOC, accent-neutralized DataTables search, interactive Leaflet maps, and d3-mitch-tree hierarchy views.',
+        impact: 'Centralized day-to-day support knowledge with zero server overhead; preserved today as a sanitized legacy archive (all private data and media purged from Git history) for portfolio and historical reference.'
+      }
+    }
   }
 ];
 
