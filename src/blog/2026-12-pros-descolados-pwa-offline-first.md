@@ -17,7 +17,7 @@ O **[Prós Descolados](https://github.com/rezendepauloh/pros-descolados)** nasce
 
 ## 1. Arquitetura Offline-First (IndexedDB + SQLite WAL)
 
-Em uma feira ou balcão movimentado, o PDV não pode travar esperando resposta da nuvem. Por isso, o app foi desenhado como um **PWA *offline-first***:
+Em uma feira ou balcão movimentado, o PDV não pode travar esperando resposta da nuvem. Por isso, o app foi desenhado como um **PWA** ***offline-first***:
 
 - **Frontend (PWA):** **React 19 + TypeScript + Tailwind CSS v4**, com **Workbox Service Worker** para abrir instantaneamente sem rede.
 - **Persistência local:** **IndexedDB (Dexie.js)** armazenando categorias, produtos, vendas e uma fila `outbox` de mutações pendentes.

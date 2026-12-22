@@ -1,16 +1,16 @@
 // Paulo Henrique Rezende — Offline-Ready Service Worker (Network-First for app shell)
-const CACHE_NAME = 'phr-portfolio-v14';
+const CACHE_NAME = 'phr-portfolio-v15';
 const PRECACHE_URLS = [
   '/',
-  '/index.html',
+  '/',
   '/404.html',
   '/manifest.webmanifest',
-  '/src/pages/tools.html',
-  '/src/pages/blog.html',
-  '/src/pages/arcade.html',
-  '/src/pages/finance.html',
-  '/src/pages/uses.html',
-  '/src/pages/lab.html',
+  '/tools',
+  '/blog/',
+  '/arcade',
+  '/finance',
+  '/uses',
+  '/lab',
   '/src/css/styles.css',
   '/src/js/app.js',
   '/src/js/nav.js',
@@ -62,6 +62,6 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('/index.html')))
+      .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
   );
 });

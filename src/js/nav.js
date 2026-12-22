@@ -5,7 +5,7 @@
 
 export const WORKSPACE_MODULES = [
   {
-    id: 'home', href: '/index.html', icon: '⌂', path: '~/home',
+    id: 'home', href: '/', icon: '⌂', path: '~/home',
     label: { pt: 'Portfólio', en: 'Portfolio' },
     sections: [
       { id: 'home', path: '~/home', label: { pt: 'Início', en: 'Home' } },
@@ -19,7 +19,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'tools', href: '/src/pages/tools.html', icon: '⚙', path: '~/tools',
+    id: 'tools', href: '/tools', icon: '⚙', path: '~/tools',
     label: { pt: 'Ferramentas', en: 'Tools' },
     sections: [
       { id: 'passgen', path: 'passgen', label: { pt: 'Senhas', en: 'Passwords' } },
@@ -35,9 +35,9 @@ export const WORKSPACE_MODULES = [
       { id: 'regextool', path: 'regex', label: { pt: 'Regex', en: 'Regex' } }
     ]
   },
-  { id: 'blog', href: '/src/pages/blog.html', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
+  { id: 'blog', href: '/blog/', icon: '✎', path: '~/blog', label: { pt: 'Blog & Notas', en: 'Blog & Notes' } },
   {
-    id: 'arcade', href: '/src/pages/arcade.html', icon: '★', path: '~/arcade',
+    id: 'arcade', href: '/arcade', icon: '★', path: '~/arcade',
     label: { pt: 'Arcade 8-bit', en: '8-bit Arcade' },
     sections: [
       { id: 'snake', path: 'snake', label: { pt: 'Snake 8-bit', en: '8-bit Snake' } },
@@ -48,7 +48,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'finance', href: '/src/pages/finance.html', icon: '$', path: '~/financas',
+    id: 'finance', href: '/finance', icon: '$', path: '~/financas',
     label: { pt: 'Finanças', en: 'Finance' },
     sections: [
       { id: 'compound', path: 'juros', label: { pt: 'Juros Compostos', en: 'Compound Interest' } },
@@ -62,7 +62,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'uses', href: '/src/pages/uses.html', icon: '>', path: '~/uses',
+    id: 'uses', href: '/uses', icon: '>', path: '~/uses',
     label: { pt: 'Meu Setup', en: 'My Setup' },
     sections: [
       { id: 'uses-3d', path: '3d-rig', label: { pt: 'Setup 3D (WebGL2)', en: '3D Setup (WebGL2)' } },
@@ -73,7 +73,7 @@ export const WORKSPACE_MODULES = [
     ]
   },
   {
-    id: 'lab', href: '/src/pages/lab.html', icon: '◈', path: '~/lab',
+    id: 'lab', href: '/lab', icon: '◈', path: '~/lab',
     label: { pt: 'Lab ML & Algo', en: 'ML & Algo Lab' },
     sections: [
       { id: 'ml-lab', path: 'ml', label: { pt: 'ML Interativo', en: 'Interactive ML' } },
@@ -214,7 +214,7 @@ export function renderSiteFooter({ pageId = '', lang = 'pt' } = {}) {
   if (!footers.length) return;
   const isEn = lang === 'en';
   const isHome = pageId === 'home';
-  const actionHref = isHome ? '#home' : '/index.html';
+  const actionHref = isHome ? '#home' : '/';
   const actionText = isHome
     ? (isEn ? '↑ Top' : '↑ Topo')
     : (isEn ? '← Back to Portfolio' : '← Voltar ao Portfólio');

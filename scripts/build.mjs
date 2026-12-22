@@ -1,0 +1,73 @@
+// Monta o site publicado em _site/ (não versionado), mantendo o repositório organizado:
+//   src/pages/<pagina>.html  -> _site/<pagina>.html      (URL: /<pagina>)
+//   src/pages/blog.html      -> _site/blog/index.html    (URL: /blog/)
+//   cada post do posts.json  -> _site/blog/<slug>.html   (URL: /blog/<slug>)
+//   links antigos /src/pages/*.html -> páginas de redirecionamento
+//
+// Uso: node scripts/build.mjs   (o ./build.sh já chama isso)
+import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const out = join(root, '_site');
+const SITE = 'https://rezendepauloh.github.io';
+
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+
+// 1) Arquivos da raiz + src/ (exceto src/pages, que é tratado abaixo)
+for (const f of ['index.html', '404.html', 'sw.js', 'manifest.webmanifest', '.nojekyll']) {
+  cpSync(join(root, f), join(out, f));
+}
+cpSync(join(root, 'src'), join(out, 'src'), {
+  recursive: true,
+  filter: (p) => !p.startsWith(join(root, 'src', 'pages'))
+});
+
+// 2) Páginas com URL amigável
+const pagesDir = join(root, 'src', 'pages');
+const pages = readdirSync(pagesDir).filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5));
+mkdirSync(join(out, 'blog'), { recursive: true });
+for (const name of pages) {
+  const dest = name === 'blog' ? join(out, 'blog', 'index.html') : join(out, `${name}.html`);
+  cpSync(join(pagesDir, `${name}.html`), dest);
+  console.log(`✓ /${name === 'blog' ? 'blog/' : name}`);
+}
+
+// 3) Uma página por post do blog
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const field = (md, key) => {
+  const fm = md.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const m = fm && fm[1].match(new RegExp(`^${key}:\\s*(.+)$`, 'm'));
+  return m ? m[1].trim().replace(/^["']|["']$/g, '') : '';
+};
+const blogTemplate = readFileSync(join(pagesDir, 'blog.html'), 'utf8');
+const posts = JSON.parse(readFileSync(join(root, 'src/blog/posts.json'), 'utf8'));
+for (const file of posts) {
+  const slug = file.replace(/\.md$/i, '');
+  const md = readFileSync(join(root, 'src/blog', file), 'utf8');
+  const title = field(md, 'title') || slug;
+  const html = blogTemplate
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} — Paulo Henrique Rezende | ~/blog</title>`)
+    .replace('</head>', `  <link rel="canonical" href="${SITE}/blog/${slug}">\n</head>`);
+  writeFileSync(join(out, 'blog', `${slug}.html`), html);
+  console.log(`✓ /blog/${slug}`);
+}
+
+// 4) Redirecionamentos dos links antigos (/src/pages/*.html)
+mkdirSync(join(out, 'src', 'pages'), { recursive: true });
+for (const name of pages) {
+  const target = name === 'blog' ? '/blog/' : `/${name}`;
+  const js = name === 'blog'
+    ? `var h=location.hash.replace(/^#/,'');location.replace('/blog/'+h);`
+    : `location.replace('${target}'+location.hash);`;
+  writeFileSync(join(out, 'src', 'pages', `${name}.html`), `<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Redirecionando…</title>
+<link rel="canonical" href="${SITE}${target}"><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=${target}"><script>${js}</script>
+</head><body><a href="${target}">${target}</a></body></html>
+`);
+}
+
+console.log(`\nSite montado em _site/ (${pages.length} páginas, ${posts.length} posts)`);

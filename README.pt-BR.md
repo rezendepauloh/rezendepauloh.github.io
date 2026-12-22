@@ -65,14 +65,19 @@
 ├── .nojekyll                   # Desativa processamento Jekyll no GitHub Pages
 ├── README.md                   # Documentação em inglês (padrão)
 ├── README.pt-BR.md             # Documentação em português
+├── build.sh                    # Valida e monta o site publicado em _site/ (--serve sobe servidor local)
+├── .github/workflows/pages.yml # Deploy: roda o build.sh e publica o _site/ no GitHub Pages
+├── scripts/
+│   ├── build.mjs               # Monta _site/: páginas com URL amigável, 1 página por post e redirects antigos
+│   └── serve.py                # Servidor local que imita o GitHub Pages
 └── src/
-    ├── pages/                  # Módulos secundários do workspace
-    │   ├── tools.html          # Suíte dedicada de 11 ferramentas web offline (~/tools)
-    │   ├── blog.html           # Motor de Blog & Notas bilíngue em Markdown (~/blog)
-    │   ├── arcade.html         # Arcade 8-bit: Snake, Typing, Breakout, 2048 e Memory (~/arcade)
-    │   ├── finance.html        # Finanças & Contabilidade: 8 simuladores interativos (~/financas)
-    │   ├── uses.html           # Setup 3D Interativo & Inventário de Hardware (~/uses)
-    │   └── lab.html            # Lab Visual: ML (OLS/K-Means) e Pathfinding A*/BFS (~/lab)
+    ├── pages/                  # Módulos secundários (publicados sem /src/pages e sem .html)
+    │   ├── tools.html          # Suíte de 11 ferramentas web offline (/tools)
+    │   ├── blog.html           # Blog & Notas bilíngue em Markdown (/blog/ e /blog/<slug>)
+    │   ├── arcade.html         # Arcade 8-bit: Snake, Typing, Breakout, 2048 e Memory (/arcade)
+    │   ├── finance.html        # Finanças & Contabilidade: 8 simuladores interativos (/finance)
+    │   ├── uses.html           # Setup 3D Interativo & Inventário de Hardware (/uses)
+    │   └── lab.html            # Lab Visual: ML (OLS/K-Means) e Pathfinding A*/BFS (/lab)
     ├── css/
     │   └── styles.css          # Design tokens dos 6 temas, layout responsivo e @media print
     ├── js/
@@ -102,19 +107,28 @@
 
 ## Como Rodar Localmente
 
-Como o site é 100% estático (sem etapa de build), basta subir um servidor HTTP local com Python 3 na raiz do repositório:
+O site é 100% estático. Use o script na raiz, que gera as páginas dos posts, valida os arquivos e sobe um servidor local que imita o GitHub Pages (URLs sem `.html`, como `/tools` e `/blog/<slug>`, e fallback para o `404.html`):
 
 ```bash
-python3 -m http.server 8000 --bind 127.0.0.1
+./build.sh --serve        # porta padrão 8000
+./build.sh --serve 3000   # porta customizada
 ```
 
-Depois abra no navegador:
+Depois abra `http://localhost:8000`. Para encerrar, pressione `Ctrl+C`.
 
-```text
-http://127.0.0.1:8000
-```
+> ⚠️ Não use `python3 -m http.server`: ele não resolve URLs sem extensão (`/tools` daria 404 localmente, embora funcione no GitHub Pages).
 
-Para encerrar o servidor, pressione `Ctrl+C` no terminal.
+### URLs amigáveis
+
+| Página | URL |
+|---|---|
+| Portfólio | `/` |
+| Módulos | `/tools`, `/arcade`, `/finance`, `/uses`, `/lab` |
+| Blog | `/blog/` e `/blog/<slug-do-post>` |
+
+Os arquivos continuam organizados em `src/pages/`; o `./build.sh` monta em `_site/` (ignorado pelo Git) a versão publicada, com as páginas na raiz, uma página por post (`/blog/<slug>`) e redirecionamentos dos links antigos (`/src/pages/*.html`, `blog.html#slug`).
+
+> ⚙️ **Configuração única no GitHub:** em *Settings → Pages → Build and deployment → Source*, selecione **GitHub Actions**. A partir daí, cada push na `main` roda o workflow e publica o site.
 
 ---
 
@@ -136,7 +150,10 @@ const CONTACT_FORM_CONFIG = {
 
 O deploy é automático pelo **GitHub Pages** a partir da branch principal (`main`):
 
+Antes de commitar, **sempre** rode o script de pré-deploy (principalmente ao adicionar/remover posts):
+
 ```bash
+./build.sh
 git add .
 git commit -m "feat: atualiza portfólio"
 git push origin main

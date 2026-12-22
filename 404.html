@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>
+    // Redireciona URLs antigas / variações para as novas rotas amigáveis
+    (function () {
+      var p = location.pathname, h = location.hash;
+      var m = p.match(/^\/src\/pages\/([a-z]+)(?:\.html)?\/?$/);
+      if (m) { location.replace(m[1] === 'blog' ? '/blog/' + h.replace(/^#/, '') : '/' + m[1] + h); return; }
+      if (p === '/index.html' || p === '/index') { location.replace('/' + h); return; }
+      if (p === '/blog' || p === '/blog.html') { location.replace('/blog/' + h.replace(/^#/, '')); }
+    })();
+  </script>
+  <script>
     (function () {
       var lightThemes = { 'flexoki-light': true };
       var validThemes = {
@@ -63,8 +73,8 @@
           O endereço que você tentou acessar não existe ou foi movido. Volte para o portfólio ou abra a suíte de ferramentas.
         </p>
         <div class="hero-cta-row">
-          <a href="/index.html" class="btn btn-primary" id="nf-home">← Ir para ~/home</a>
-          <a href="/src/pages/tools.html" class="btn btn-secondary" id="nf-tools">⚙ Abrir ~/tools</a>
+          <a href="/" class="btn btn-primary" id="nf-home">← Ir para ~/home</a>
+          <a href="/tools" class="btn btn-secondary" id="nf-tools">⚙ Abrir ~/tools</a>
         </div>
       </div>
     </div>

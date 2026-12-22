@@ -2,7 +2,7 @@
   "name": "Paulo Henrique Rezende — Portfólio & ~/tools",
   "short_name": "PHR ~/tools",
   "description": "Portfólio de Engenharia de Software e suíte de 11 ferramentas web 100% locais e offline.",
-  "start_url": "/index.html",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#1a1b26",
@@ -31,13 +31,13 @@
     {
       "name": "Ferramentas (~/tools)",
       "short_name": "~/tools",
-      "url": "/src/pages/tools.html",
+      "url": "/tools",
       "icons": [{ "src": "/src/assets/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Portfólio (~/home)",
       "short_name": "~/home",
-      "url": "/index.html",
+      "url": "/",
       "icons": [{ "src": "/src/assets/icon-192.png", "sizes": "192x192" }]
     }
   ]

@@ -11,7 +11,7 @@ summary_en: Real-world gains in performance, UI control, and offline capability 
 <!-- lang:pt -->
 # Quando o Streamlit deixa de ser o melhor caminho
 
-O **Streamlit** é fantástico para o que se propõe: transformar um script Python em uma interface funcional em minutos. Foi exatamente por isso que comecei com ele em projetos como o **[Verifica Nomes em Diários Oficiais](https://github.com/rezendepauloh/verifica-nomes-diarios-oficiais)** e o **[Inteligência Patrimonial](https://github.com/rezendepauloh/paulo-investimentos-pessoais)**.
+O **[Streamlit](https://streamlit.io/)** é fantástico para o que se propõe: transformar um script Python em uma interface funcional em minutos. Foi exatamente por isso que comecei com ele em projetos como o **[Verifica Nomes em Diários Oficiais](https://github.com/rezendepauloh/verifica-nomes-diarios-oficiais)** e o **[Inteligência Patrimonial](https://github.com/rezendepauloh/paulo-investimentos-pessoais)**.
 
 Mas, à medida que essas ferramentas deixaram de ser protótipos e passaram a fazer parte do uso diário — inclusive no celular —, os limites do modelo de *rerun* completo começaram a aparecer.
 
@@ -24,7 +24,7 @@ Mas, à medida que essas ferramentas deixaram de ser protótipos e passaram a fa
 
 ## 2. A nova arquitetura: FastAPI + Vanilla JS + PWA Offline
 
-Trocar o Streamlit por **FastAPI** no backend e **Vanilla JS** como **PWA Offline** no frontend trouxe uma separação limpa de responsabilidades sem adicionar complexidade desnecessária de build:
+Trocar o Streamlit por **[FastAPI](https://fastapi.tiangolo.com/)** no backend e **[Vanilla JS](http://vanilla-js.com/)** como **PWA Offline** no frontend trouxe uma separação limpa de responsabilidades sem adicionar complexidade desnecessária de build:
 
 - **Backend desacoplado com FastAPI:** endpoints REST tipados com Pydantic, documentação OpenAPI automática (`/docs`), respostas JSON enxutas e persistência direta no **SQLite** — reaproveitando 100% da lógica Python já existente (crawlers, cálculos patrimoniais e integração com Google Sheets).
 - **Frontend leve em Vanilla JS:** zero *bundle* pesado, zero `node_modules` gigantesco, renderização instantânea no DOM e controle total sobre CSS, atalhos e responsividade no celular.
@@ -42,7 +42,7 @@ O Streamlit continua excelente para *data apps* rápidos e exploração de dados
 <!-- lang:en -->
 # When Streamlit stops being the right tool
 
-**Streamlit** is great at what it was designed for: turning a Python script into a working web UI in minutes. That's why I originally used it to build **[Official Gazette Monitor](https://github.com/rezendepauloh/verifica-nomes-diarios-oficiais)** and **[Personal Investments Platform](https://github.com/rezendepauloh/paulo-investimentos-pessoais)**.
+**[Streamlit](https://streamlit.io/)** is great at what it was designed for: turning a Python script into a working web UI in minutes. That's why I originally used it to build **[Official Gazette Monitor](https://github.com/rezendepauloh/verifica-nomes-diarios-oficiais)** and **[Personal Investments Platform](https://github.com/rezendepauloh/paulo-investimentos-pessoais)**.
 
 However, once those tools moved from prototypes into daily drivers — especially on mobile — the trade-offs of Streamlit's server-driven rerun model became hard to ignore.
 
@@ -55,7 +55,7 @@ However, once those tools moved from prototypes into daily drivers — especiall
 
 ## 2. The new stack: FastAPI + Vanilla JS + Offline PWA
 
-Replacing Streamlit with **FastAPI** on the backend and **Vanilla JS** packaged as an **Offline PWA** on the frontend delivered a clean separation of concerns without heavy frontend build chains:
+Replacing Streamlit with **[FastAPI](https://fastapi.tiangolo.com/)** on the backend and **[Vanilla JS](http://vanilla-js.com/)** packaged as an **Offline PWA** on the frontend delivered a clean separation of concerns without heavy frontend build chains:
 
 - **Decoupled FastAPI backend:** typed REST endpoints with Pydantic, automatic OpenAPI docs (`/docs`), lean JSON payloads, and direct **SQLite** persistence — reusing 100% of the existing Python core (scrapers, portfolio analytics, and Google Sheets sync).
 - **Lightweight Vanilla JS frontend:** zero bloated bundles, instant DOM updates, and complete control over layout, CSS, and mobile ergonomics.

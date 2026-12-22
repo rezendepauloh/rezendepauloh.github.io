@@ -319,11 +319,11 @@ async function initBlog() {
           <span class="project-cat">${formatDate(p.date)} · ${escapeHtml(p.langBadge)}</span>
           <span class="project-org">${d.blogMinRead(p.readMins)}</span>
         </div>
-        <h2 class="project-title"><a href="#${encodeURIComponent(p.slug)}" class="blog-title-link">${escapeHtml(p.title)}</a></h2>
+        <h2 class="project-title"><a href="/blog/${encodeURIComponent(p.slug)}" data-post-link class="blog-title-link">${escapeHtml(p.title)}</a></h2>
         <p class="project-desc">${escapeHtml(p.summary)}</p>
         <ul role="list" class="tag-list">${p.tags.map((t) => `<li>#${escapeHtml(t)}</li>`).join('')}</ul>
         <div class="project-footer">
-          <a href="#${encodeURIComponent(p.slug)}" class="project-link">${d.blogReadMore}</a>
+          <a href="/blog/${encodeURIComponent(p.slug)}" data-post-link class="project-link">${d.blogReadMore}</a>
           <span class="project-repo-slug">${escapeHtml(p.file)}</span>
         </div>
       </article>
@@ -354,8 +354,15 @@ async function initBlog() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  const BLOG_ROOT = '/blog/';
+  const postUrl = (slug) => `${BLOG_ROOT}${encodeURIComponent(slug)}`;
+
   function syncRoute() {
-    const slug = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    // Legacy links (/blog/#slug or old blog.html#slug) -> /blog/slug
+    const legacy = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+    if (legacy) history.replaceState(null, '', postUrl(legacy));
+    const m = window.location.pathname.match(/^\/blog\/([^/]+?)(?:\.html)?\/?$/);
+    const slug = m && m[1] !== 'index' ? decodeURIComponent(m[1]) : '';
     if (slug) openPostBySlug(slug);
     else openPostBySlug('');
   }
@@ -365,7 +372,7 @@ async function initBlog() {
     if (!btn) return;
     activeTag = btn.dataset.blogTag;
     shell.sfx.click();
-    if (window.location.hash) history.pushState('', document.title, window.location.pathname);
+    if (window.location.pathname !== BLOG_ROOT) history.pushState(null, '', BLOG_ROOT);
     openPostBySlug('');
     renderTags();
     renderList();
@@ -375,7 +382,7 @@ async function initBlog() {
     const btn = e.target.closest('[data-jump-tag]');
     if (!btn) return;
     activeTag = btn.dataset.jumpTag;
-    history.pushState('', document.title, window.location.pathname);
+    history.pushState(null, '', BLOG_ROOT);
     openPostBySlug('');
     renderTags();
     renderList();
@@ -383,14 +390,14 @@ async function initBlog() {
 
   searchInput?.addEventListener('input', () => {
     if (!readerSection.hidden) {
-      history.pushState('', document.title, window.location.pathname);
+      history.pushState(null, '', BLOG_ROOT);
       openPostBySlug('');
     }
     renderList();
   });
 
   document.getElementById('blog-back-btn')?.addEventListener('click', () => {
-    history.pushState('', document.title, window.location.pathname);
+    history.pushState(null, '', BLOG_ROOT);
     openPostBySlug('');
   });
 
@@ -402,7 +409,15 @@ async function initBlog() {
     } catch (_) {}
   });
 
+  window.addEventListener('popstate', syncRoute);
   window.addEventListener('hashchange', syncRoute);
+  gridEl.addEventListener('click', (e) => {
+    const a = e.target.closest('a[data-post-link]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    history.pushState(null, '', a.getAttribute('href'));
+    syncRoute();
+  });
 
   try {
     const idxRes = await fetch('/src/blog/posts.json');
