@@ -600,26 +600,26 @@ const PROJECTS = [
     url: 'https://github.com/rezendepauloh/paulo-investimentos-pessoais',
     categories: ['web-data'],
     org: 'FINTECH // DATA',
-    tech: ['Python', 'Streamlit', 'SQLite', 'Google Sheets'],
+    tech: ['Python', 'FastAPI', 'Vanilla JS', 'PWA Offline', 'SQLite', 'Google Sheets'],
     catLabel: { pt: 'DASHBOARD // FINANÇAS', en: 'DASHBOARD // FINANCE' },
     title: {
       pt: 'Inteligência Patrimonial',
       en: 'Personal Investments Platform'
     },
     desc: {
-      pt: 'Plataforma financeira em Python para consolidação de carteira, análise de desempenho e acompanhamento de investimentos pessoais.',
-      en: 'Python financial intelligence dashboard for portfolio tracking, consolidation, and performance analysis.'
+      pt: 'Plataforma financeira em FastAPI + Vanilla JS (PWA Offline) para consolidação de carteira, análise de desempenho e acompanhamento de investimentos pessoais.',
+      en: 'Financial intelligence platform built with FastAPI + Vanilla JS (Offline PWA) for portfolio tracking, consolidation, and performance analysis.'
     },
     caseStudy: {
       pt: {
         problem: 'Ativos distribuídos em múltiplas corretoras e planilhas dificultavam a visão consolidada de alocação, rentabilidade e histórico patrimonial.',
-        architecture: 'Dashboard analítico em Python + Streamlit com banco local SQLite e sincronização com Google Sheets para ingestão simples e visualização interativa.',
-        impact: 'Visão clara e auditável da carteira completa com atualização rápida e zero dependência de plataformas fechadas.'
+        architecture: 'Backend em Python + FastAPI e interface em Vanilla JS como PWA Offline, combinando banco local SQLite e sincronização com Google Sheets para ingestão simples e visualização interativa.',
+        impact: 'Visão clara e auditável da carteira completa com atualização rápida, uso offline e zero dependência de plataformas fechadas.'
       },
       en: {
         problem: 'Assets spread across multiple brokers and spreadsheets made it hard to track consolidated allocation, returns, and net-worth history.',
-        architecture: 'Python + Streamlit analytical dashboard combining local SQLite persistence with Google Sheets synchronization.',
-        impact: 'Clear, auditable portfolio overview with fast updates and full data ownership.'
+        architecture: 'Python + FastAPI backend and offline-capable Vanilla JS PWA combining local SQLite persistence with Google Sheets synchronization.',
+        impact: 'Clear, auditable portfolio overview with fast updates, offline support, and full data ownership.'
       }
     }
   },
