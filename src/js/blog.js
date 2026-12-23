@@ -29,7 +29,12 @@ const shell = createWorkspaceShell({
       blogAllTags: 'Todos',
       blogReadMore: 'Ler artigo →',
       blogMinRead: (m) => `${m} min de leitura`,
-      blogLoadErr: 'Não foi possível carregar os artigos (abra via servidor HTTP local ou GitHub Pages).'
+      blogLoadErr: 'Não foi possível carregar os artigos (abra via servidor HTTP local ou GitHub Pages).',
+      blogTagsMore: (n) => `+ ver mais (${n})`,
+      blogTagsLess: '− mostrar menos',
+      blogPagePrev: '← Anterior',
+      blogPageNext: 'Próxima →',
+      blogPaginationAria: 'Paginação de artigos'
     },
     en: {
       docTitle: 'Blog & Tech Notes — Paulo Henrique Rezende | ~/blog',
@@ -47,7 +52,12 @@ const shell = createWorkspaceShell({
       blogAllTags: 'All',
       blogReadMore: 'Read article →',
       blogMinRead: (m) => `${m} min read`,
-      blogLoadErr: 'Could not load articles (serve via local HTTP server or GitHub Pages).'
+      blogLoadErr: 'Could not load articles (serve via local HTTP server or GitHub Pages).',
+      blogTagsMore: (n) => `+ show more (${n})`,
+      blogTagsLess: '− show less',
+      blogPagePrev: '← Previous',
+      blogPageNext: 'Next →',
+      blogPaginationAria: 'Article pagination'
     }
   },
   onLangChange: () => { if (typeof rerenderBlog === 'function') rerenderBlog(); }
@@ -243,6 +253,7 @@ async function initBlog() {
   const tagsContainer = document.getElementById('blog-tags');
   const gridEl = document.getElementById('blog-grid');
   const emptyEl = document.getElementById('blog-empty');
+  const paginationEl = document.getElementById('blog-pagination');
   const listSection = document.getElementById('blog-list-section');
   const readerSection = document.getElementById('blog-reader-section');
   const waybarPath = document.getElementById('blog-waybar-path');
@@ -256,8 +267,13 @@ async function initBlog() {
   const tocTitle = document.getElementById('blog-toc-title');
   const tocList = document.getElementById('blog-toc-list');
 
+  const MAX_VISIBLE_TAGS = 8;
+  const POSTS_PER_PAGE = 9;
+
   let posts = [];
   let activeTag = 'all';
+  let tagsExpanded = false;
+  let currentPage = 1;
   let tocObserver = null;
 
   function slugifyHeading(text) {
@@ -364,13 +380,48 @@ async function initBlog() {
       activeTag = 'all';
     }
     const d = shell.getDict();
+    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+    const hasMore = sorted.length > MAX_VISIBLE_TAGS;
+    let visible = tagsExpanded || !hasMore ? sorted : sorted.slice(0, MAX_VISIBLE_TAGS);
+
+    // Keep the active tag visible even if it sits outside the top tags
+    if (!tagsExpanded && hasMore && activeTag !== 'all' && !visible.some(([t]) => t === activeTag)) {
+      const activeEntry = sorted.find(([t]) => t === activeTag);
+      if (activeEntry) visible = [...visible, activeEntry];
+    }
+
     const btns = [
       `<button type="button" class="filter-btn" data-blog-tag="all" aria-pressed="${activeTag === 'all'}">${d.blogAllTags} (${localized.length})</button>`
     ];
-    [...counts.entries()].sort((a, b) => b[1] - a[1]).forEach(([tag, count]) => {
+    visible.forEach(([tag, count]) => {
       btns.push(`<button type="button" class="filter-btn" data-blog-tag="${escapeHtml(tag)}" aria-pressed="${activeTag === tag}">#${escapeHtml(tag)} (${count})</button>`);
     });
+    if (hasMore) {
+      const hiddenCount = sorted.length - visible.length;
+      const label = tagsExpanded ? d.blogTagsLess : d.blogTagsMore(hiddenCount);
+      btns.push(`<button type="button" class="filter-btn filter-toggle-btn" data-toggle-tags aria-expanded="${tagsExpanded}">${label}</button>`);
+    }
     tagsContainer.innerHTML = btns.join('');
+  }
+
+  function renderPagination(totalPages) {
+    if (!paginationEl) return;
+    if (totalPages <= 1) {
+      paginationEl.innerHTML = '';
+      paginationEl.hidden = true;
+      return;
+    }
+    const d = shell.getDict();
+    paginationEl.setAttribute('aria-label', d.blogPaginationAria);
+    const items = [];
+    items.push(`<button type="button" class="filter-btn blog-page-btn" data-blog-page="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>${d.blogPagePrev}</button>`);
+    for (let i = 1; i <= totalPages; i++) {
+      const active = i === currentPage;
+      items.push(`<button type="button" class="filter-btn blog-page-btn" data-blog-page="${i}" aria-pressed="${active}" ${active ? 'aria-current="page"' : ''}>${i}</button>`);
+    }
+    items.push(`<button type="button" class="filter-btn blog-page-btn" data-blog-page="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>${d.blogPageNext}</button>`);
+    paginationEl.innerHTML = items.join('');
+    paginationEl.hidden = false;
   }
 
   function renderList() {
@@ -387,11 +438,19 @@ async function initBlog() {
     if (!filtered.length) {
       gridEl.innerHTML = '';
       emptyEl.hidden = false;
+      renderPagination(0);
       return;
     }
     emptyEl.hidden = true;
 
-    gridEl.innerHTML = filtered.map((p) => `
+    const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const start = (currentPage - 1) * POSTS_PER_PAGE;
+    const pageItems = filtered.slice(start, start + POSTS_PER_PAGE);
+
+    gridEl.innerHTML = pageItems.map((p) => `
       <article class="project-card blog-card">
         <div class="project-header">
           <span class="project-cat">${formatDate(p.date)} · ${escapeHtml(p.langBadge)}</span>
@@ -406,6 +465,7 @@ async function initBlog() {
         </div>
       </article>
     `).join('');
+    renderPagination(totalPages);
   }
 
   function openPostBySlug(slug) {
@@ -452,9 +512,17 @@ async function initBlog() {
   }
 
   tagsContainer.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-toggle-tags]');
+    if (toggleBtn) {
+      tagsExpanded = !tagsExpanded;
+      shell.sfx.click();
+      renderTags();
+      return;
+    }
     const btn = e.target.closest('[data-blog-tag]');
     if (!btn) return;
     activeTag = btn.dataset.blogTag;
+    currentPage = 1;
     shell.sfx.click();
     if (window.location.pathname !== BLOG_ROOT) history.pushState(null, '', BLOG_ROOT);
     openPostBySlug('');
@@ -462,10 +530,22 @@ async function initBlog() {
     renderList();
   });
 
+  paginationEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-blog-page]');
+    if (!btn || btn.disabled) return;
+    const next = Number(btn.dataset.blogPage);
+    if (!Number.isFinite(next) || next === currentPage) return;
+    currentPage = next;
+    shell.sfx.click();
+    renderList();
+    listSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   artTags.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-jump-tag]');
     if (!btn) return;
     activeTag = btn.dataset.jumpTag;
+    currentPage = 1;
     history.pushState(null, '', BLOG_ROOT);
     openPostBySlug('');
     renderTags();
@@ -473,6 +553,7 @@ async function initBlog() {
   });
 
   searchInput?.addEventListener('input', () => {
+    currentPage = 1;
     if (!readerSection.hidden) {
       history.pushState(null, '', BLOG_ROOT);
       openPostBySlug('');
