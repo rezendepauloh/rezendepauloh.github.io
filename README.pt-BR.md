@@ -43,7 +43,7 @@
   - **09 · Conversor de Cores** (seletor HSVA em dropdown com opacidade + conversão bidirecional HEX/HEXA, RGB/RGBA, HSL, HWB, OKLCH, CMYK, nome CSS e contraste WCAG).
   - **10 · Diff de Texto & Código** (comparação linha a linha via LCS com destaque `+`/`-`, contagem e opção de ignorar espaços/maiúsculas).
   - **11 · Testador de Regex ao Vivo** (destaque de ocorrências, grupos de captura `$1..$n` e presets rápidos).
-- **Blog & Notas Técnicas (`blog.html` / `~/blog`):** motor de blog em Markdown client-side lendo `blog/*.md` + `blog/posts.json`, com YAML frontmatter (`title`, `date`, `tags`, `summary`), tempo de leitura, busca full-text e filtro por tags.
+- **Blog & Notas Técnicas (`blog.html` / `~/blog`):** motor de blog em Markdown client-side lendo `blog/*.md` + `blog/posts.json`, com YAML frontmatter (`title`, `date`, `tags`, `summary`), tempo de leitura, busca full-text, filtro por tags expansível, paginação (9 posts por página) e comentários via Giscus sincronizados com o tema e idioma (GitHub Discussions).
 - **Arcade 8-bit (`arcade.html` / `~/arcade`):** Snake 8-bit em Canvas (com teclado + D-pad mobile + recorde local) e Code Typing Test (WPM e precisão em Python, Rust, C# e Bash).
 - **Finanças & Contabilidade (`finance.html` / `~/financas`):** Juros Compostos com gráfico em Canvas, Simulador SAC vs Price (com tabela das parcelas) e Rentabilidade Real via Equação de Fisher.
 - **Meu Setup (`uses.html` / `~/uses`):** cena **WebGL2 3D interativa a 60 FPS** (zero dependências) reproduzindo a workstation (Monitor Ultrawide + TV superior + PC Rig com fans girando à direita + Homelab Mini PC UmbrelOS vertical à esquerda), câmeras `Room / Desk / PC Rig / Server / Orbit`, raycasting clicável com pop-up de specs e inventário completo.

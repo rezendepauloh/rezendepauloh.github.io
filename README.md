@@ -43,7 +43,7 @@
   - **09 · Color Converter** (HSVA dropdown picker with opacity + bidirectional HEX/HEXA, RGB/RGBA, HSL, HWB, OKLCH, CMYK, CSS name, and WCAG contrast).
   - **10 · Text & Code Diff** (line-by-line LCS comparison with `+`/`-` highlights, counts, and ignore whitespace/case options).
   - **11 · Live Regex Tester** (match highlighting, capture groups `$1..$n`, and quick presets).
-- **Blog & Technical Notes (`blog.html` / `~/blog`):** client-side Markdown blog engine reading `blog/*.md` + `blog/posts.json`, with YAML frontmatter (`title`, `date`, `tags`, `summary`), reading time, full-text search, and tag filtering.
+- **Blog & Technical Notes (`blog.html` / `~/blog`):** client-side Markdown blog engine reading `blog/*.md` + `blog/posts.json`, with YAML frontmatter (`title`, `date`, `tags`, `summary`), reading time, full-text search, collapsible tag filtering, pagination (9 posts per page), and Giscus comments synced with theme and language (via GitHub Discussions).
 - **8-bit Arcade (`arcade.html` / `~/arcade`):** 8-bit Snake on Canvas (keyboard + mobile D-pad + local high score) and Code Typing Test (WPM and accuracy in Python, Rust, C#, and Bash).
 - **Finance & Accounting (`finance.html` / `~/financas`):** Compound Interest with Canvas chart, SAC vs Price Simulator (with installment table), and Real Return via Fisher Equation.
 - **My Setup (`uses.html` / `~/uses`):** **60 FPS interactive WebGL2 3D scene** (zero dependencies) recreating the workstation (Ultrawide Monitor + top TV + PC Rig with spinning fans on the right + vertical UmbrelOS Mini PC Homelab on the left), `Room / Desk / PC Rig / Server / Orbit` cameras, clickable raycasting with specs pop-up, and full inventory.
