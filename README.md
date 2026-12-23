@@ -126,7 +126,7 @@ Then open `http://localhost:8000`. To stop, press `Ctrl+C`.
 | Modules | `/tools`, `/arcade`, `/finance`, `/uses`, `/lab` |
 | Blog | `/blog/` and `/blog/<post-slug>` |
 
-Source files stay organized in `src/pages/`; `./build.sh` assembles the published version in `_site/` (git-ignored), with pages at the root, one page per post (`/blog/<slug>`), and redirects for legacy links (`/src/pages/*.html`, `blog.html#slug`).
+Source files stay organized in `src/pages/`; `./build.sh` assembles the published version in `_site/` (git-ignored), with pages at the root, one page per post (`/blog/<slug>`), redirects for legacy links (`/src/pages/*.html`, `blog.html#slug`), and automatic SEO outputs (`sitemap.xml`, `robots.txt`, canonical links, and per-post Open Graph / meta description tags).
 
 > ⚙️ **One-time GitHub setup:** under *Settings → Pages → Build and deployment → Source*, select **GitHub Actions**. From then on, every push to `main` runs the workflow and publishes the site.
 

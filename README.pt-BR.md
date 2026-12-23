@@ -126,7 +126,7 @@ Depois abra `http://localhost:8000`. Para encerrar, pressione `Ctrl+C`.
 | Módulos | `/tools`, `/arcade`, `/finance`, `/uses`, `/lab` |
 | Blog | `/blog/` e `/blog/<slug-do-post>` |
 
-Os arquivos continuam organizados em `src/pages/`; o `./build.sh` monta em `_site/` (ignorado pelo Git) a versão publicada, com as páginas na raiz, uma página por post (`/blog/<slug>`) e redirecionamentos dos links antigos (`/src/pages/*.html`, `blog.html#slug`).
+Os arquivos continuam organizados em `src/pages/`; o `./build.sh` monta em `_site/` (ignorado pelo Git) a versão publicada, com as páginas na raiz, uma página por post (`/blog/<slug>`), redirecionamentos dos links antigos (`/src/pages/*.html`, `blog.html#slug`) e os arquivos/metadados de SEO gerados automaticamente (`sitemap.xml`, `robots.txt`, links `canonical` e meta tags Open Graph / `description` por post).
 
 > ⚙️ **Configuração única no GitHub:** em *Settings → Pages → Build and deployment → Source*, selecione **GitHub Actions**. A partir daí, cada push na `main` roda o workflow e publica o site.
 

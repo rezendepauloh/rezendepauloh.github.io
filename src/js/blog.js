@@ -263,6 +263,7 @@ async function initBlog() {
   const artSummary = document.getElementById('blog-art-summary');
   const artTags = document.getElementById('blog-art-tags');
   const artBody = document.getElementById('blog-art-body');
+  const commentsEl = document.getElementById('blog-comments');
   const tocAside = document.getElementById('blog-toc');
   const tocTitle = document.getElementById('blog-toc-title');
   const tocList = document.getElementById('blog-toc-list');
@@ -468,6 +469,43 @@ async function initBlog() {
     renderPagination(totalPages);
   }
 
+  function getGiscusTheme() {
+    return document.documentElement.dataset.theme === 'flexoki-light' ? 'light' : 'dark_dimmed';
+  }
+
+  function renderGiscus() {
+    if (!commentsEl) return;
+    commentsEl.innerHTML = '';
+    const lang = shell.getLang() === 'en' ? 'en' : 'pt';
+    commentsEl.setAttribute('aria-label', lang === 'en' ? 'Comments' : 'Comentários');
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.setAttribute('data-repo', 'rezendepauloh/rezendepauloh.github.io');
+    script.setAttribute('data-repo-id', 'R_kgDOWRTt1Q');
+    script.setAttribute('data-category', 'Announcements');
+    script.setAttribute('data-category-id', 'DIC_kwDOWRTt1c4DONWA');
+    script.setAttribute('data-mapping', 'pathname');
+    script.setAttribute('data-strict', '0');
+    script.setAttribute('data-reactions-enabled', '1');
+    script.setAttribute('data-emit-metadata', '0');
+    script.setAttribute('data-input-position', 'bottom');
+    script.setAttribute('data-theme', getGiscusTheme());
+    script.setAttribute('data-lang', lang);
+    commentsEl.appendChild(script);
+  }
+
+  // Sync Giscus theme dynamically when user switches site theme
+  new MutationObserver(() => {
+    const iframe = commentsEl?.querySelector('iframe.giscus-frame');
+    if (!iframe?.contentWindow) return;
+    iframe.contentWindow.postMessage(
+      { giscus: { setConfig: { theme: getGiscusTheme() } } },
+      'https://giscus.app'
+    );
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
   function openPostBySlug(slug) {
     const rawPost = posts.find((p) => p.slug === slug);
     if (!rawPost) {
@@ -475,6 +513,7 @@ async function initBlog() {
       readerSection.hidden = true;
       if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
       if (tocAside) tocAside.hidden = true;
+      if (commentsEl) commentsEl.innerHTML = '';
       if (waybarPath) waybarPath.textContent = 'paulo@rezendepauloh:~/blog';
       return;
     }
@@ -491,6 +530,7 @@ async function initBlog() {
     artTags.innerHTML = post.tags.map((t) => `<button type="button" class="shell-chip" data-jump-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('');
     artBody.innerHTML = renderMarkdown(post.body);
     buildBlogToc();
+    renderGiscus();
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
