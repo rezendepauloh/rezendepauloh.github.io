@@ -57,6 +57,11 @@ for (const file of posts) {
   const title = field(md, 'title') || slug;
   const summary = field(md, 'summary') || `Artigo técnico: ${title}`;
   const date = field(md, 'date');
+  const imgMatch = md.match(/!\[[^\]]*\]\(([^)\s]+)\)/);
+  const rawImg = field(md, 'image') || field(md, 'cover') || (imgMatch ? imgMatch[1].trim() : '');
+  const ogImage = rawImg
+    ? (/^https?:\/\//i.test(rawImg) ? rawImg : `${SITE}${rawImg.startsWith('/') ? '' : '/'}${rawImg.replace(/^\.\//, '')}`)
+    : `${SITE}/src/assets/og-image.png`;
   const url = `${SITE}/blog/${slug}`;
   const metaTags = [
     `  <link rel="canonical" href="${url}">`,
@@ -64,9 +69,11 @@ for (const file of posts) {
     `  <meta property="og:url" content="${url}">`,
     `  <meta property="og:title" content="${esc(title)} — Paulo Henrique Rezende">`,
     `  <meta property="og:description" content="${esc(summary)}">`,
-    `  <meta name="twitter:card" content="summary">`,
+    `  <meta property="og:image" content="${esc(ogImage)}">`,
+    `  <meta name="twitter:card" content="summary_large_image">`,
     `  <meta name="twitter:title" content="${esc(title)} — Paulo Henrique Rezende">`,
-    `  <meta name="twitter:description" content="${esc(summary)}">`
+    `  <meta name="twitter:description" content="${esc(summary)}">`,
+    `  <meta name="twitter:image" content="${esc(ogImage)}">`
   ].join('\n');
   const html = blogTemplate
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)} — Paulo Henrique Rezende | ~/blog</title>`)
