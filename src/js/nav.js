@@ -90,7 +90,9 @@ function renderOtherModuleItem(m, isEn, isCurrent = false) {
   const subLinks = m.sections.map((sec, idx) => {
     const num = String(idx + 1).padStart(2, '0');
     const secLabel = typeof sec.label === 'string' ? sec.label : (isEn ? sec.label.en : sec.label.pt);
-    return `<li><a href="${m.href}#${sec.id}" class="nav-link nav-sublink"><span class="nav-idx">${num}</span><span class="nav-text">${secLabel}</span></a></li>`;
+    const subHref = isCurrent ? `#${sec.id}` : `${m.href}#${sec.id}`;
+    const subPath = sec.path ? `<span class="nav-path">${sec.path}</span>` : '';
+    return `<li><a href="${subHref}" class="nav-link nav-sublink"><span class="nav-idx">${num}</span><span class="nav-text">${secLabel}</span>${subPath}</a></li>`;
   }).join('');
   return `
     <li class="nav-group-item">
@@ -99,11 +101,11 @@ function renderOtherModuleItem(m, isEn, isCurrent = false) {
           <span class="nav-idx">${m.icon}</span>
           <span class="nav-text">${label}</span>
         </a>
-        <button type="button" class="nav-split-toggle" aria-expanded="false" aria-label="${isEn ? `Expand ${label} submenu` : `Expandir submenu de ${label}`}">
+        <button type="button" class="nav-split-toggle" aria-expanded="${isCurrent ? 'true' : 'false'}" aria-label="${isEn ? `Expand ${label} submenu` : `Expandir submenu de ${label}`}">
           <span class="nav-path">${m.path} <span class="nav-chevron" aria-hidden="true">▸</span></span>
         </button>
       </div>
-      <ul role="list" class="nav-sublist" hidden>
+      <ul role="list" class="nav-sublist"${isCurrent ? '' : ' hidden'}>
         ${subLinks}
       </ul>
     </li>
@@ -114,7 +116,6 @@ export function renderAdaptiveNav({
   pageId,
   lang = 'pt',
   groupLabel = { pt: 'ÍNDICE // WORKSPACE', en: 'INDEX // WORKSPACE' },
-  sections = null,
   onDrawerLinkClick = null
 }) {
   const navs = document.querySelectorAll('.desktop-nav, .drawer-nav');
@@ -123,27 +124,9 @@ export function renderAdaptiveNav({
   const isEn = lang === 'en';
   const headingText = typeof groupLabel === 'string' ? groupLabel : (isEn ? groupLabel.en : groupLabel.pt);
 
-  let itemsHtml = '';
-
-  if (Array.isArray(sections) && sections.length) {
-    // 1. Numbered sections of the current page
-    itemsHtml += sections.map((sec, idx) => {
-      const num = String(idx + 1).padStart(2, '0');
-      const text = typeof sec.label === 'string' ? sec.label : (isEn ? sec.label.en : sec.label.pt);
-      return `<li><a href="#${sec.id}" class="nav-link"><span class="nav-idx">${num}</span><span class="nav-text">${text}</span><span class="nav-path">${sec.path}</span></a></li>`;
-    }).join('');
-
-    // 2. Dashed divider
-    itemsHtml += '<li class="nav-divider" role="separator" aria-hidden="true"></li>';
-
-    // 3. Standardized list of all workspace modules (current page marked .active)
-    itemsHtml += WORKSPACE_MODULES
-      .map((m) => renderOtherModuleItem(m, isEn, m.id === pageId))
-      .join('');
-  } else {
-    // Module-list mode (e.g. ~/blog): current page highlighted + expandable submenus for all others
-    itemsHtml = WORKSPACE_MODULES.map((m) => renderOtherModuleItem(m, isEn, m.id === pageId)).join('');
-  }
+  const itemsHtml = WORKSPACE_MODULES
+    .map((m) => renderOtherModuleItem(m, isEn, m.id === pageId))
+    .join('');
 
   navs.forEach((nav) => {
     const labelEl = nav.querySelector('.nav-group-label');

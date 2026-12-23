@@ -1,5 +1,5 @@
 // Paulo Henrique Rezende — Offline-Ready Service Worker (Network-First for app shell)
-const CACHE_NAME = 'phr-portfolio-v15';
+const CACHE_NAME = 'phr-portfolio-v20';
 const PRECACHE_URLS = [
   '/',
   '/',

@@ -13,7 +13,7 @@ summary_en: How I built an offline-first PWA with React 19, IndexedDB (Dexie.js)
 
 O **[Prós Descolados](https://github.com/rezendepauloh/pros-descolados)** nasceu de uma necessidade muito próxima: criar uma ferramenta prática para a minha mãe controlar melhor o estoque e vender suas mercadorias (camisetas, action figures, acessórios geek e cultura pop) com agilidade, tanto na loja quanto em feiras e eventos onde o sinal de internet falha.
 
-![Logo oficial do Prós Descolados](/src/blog/img/logo-pros-descolados-wide.jpg)
+![Logo oficial do Prós Descolados](/src/blog/img/2026/12/logo-pros-descolados-wide.jpg)
 
 ## 1. Arquitetura Offline-First (IndexedDB + SQLite WAL)
 
@@ -42,7 +42,7 @@ Um dos maiores ganhos no dia a dia foi o estúdio de etiquetas:
 
 **[Pro's Descolados](https://github.com/rezendepauloh/pros-descolados)** started from a very personal goal: building a fast, reliable tool for my mom to better manage inventory and sell her merchandise (apparel, action figures, geek & pop-culture accessories) both in-store and at street fairs or conventions where internet signal is unreliable.
 
-![Pro's Descolados official banner](/src/blog/img/logo-pros-descolados-wide.jpg)
+![Pro's Descolados official banner](/src/blog/img/2026/12/logo-pros-descolados-wide.jpg)
 
 ## 1. Offline-First Architecture (IndexedDB + SQLite WAL)
 

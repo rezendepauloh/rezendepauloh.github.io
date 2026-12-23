@@ -4731,10 +4731,17 @@ input[type="range"] {
 .blog-art-body {
   padding: 1.5rem 1.4rem 1.75rem;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.95rem;
   color: var(--text-secondary);
   font-size: 0.98rem;
   line-height: 1.75;
+  overflow-x: hidden;
+}
+
+.blog-art-body > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .blog-art-body h2,
@@ -5017,18 +5024,99 @@ input[type="range"] {
   border: 1px solid var(--border);
   background: var(--field-bg);
   padding: 0.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 .blog-figure img {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   border: 1px solid var(--border);
+  box-sizing: border-box;
 }
 .blog-figure figcaption {
   margin-top: 0.5rem;
   font-size: 0.78rem;
   color: var(--text-muted);
   text-align: center;
+}
+
+/* Blog Reader Right-Side Table of Contents (Scrollspy) */
+.blog-reader-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.blog-art-body h2,
+.blog-art-body h3,
+.blog-art-body h4 {
+  scroll-margin-top: 4.5rem;
+}
+
+.blog-toc {
+  display: none;
+  position: sticky;
+  top: 4.25rem;
+  border-inline-start: 1px solid var(--border-subtle);
+  padding-inline-start: 0.9rem;
+}
+
+.blog-toc-title {
+  font-family: var(--font-pixel);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-block-end: 0.6rem;
+}
+
+.blog-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.blog-toc-link {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  margin-inline-start: -0.9rem;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.blog-toc-link.toc-h3 {
+  padding-inline-start: 1.55rem;
+  font-size: 0.72rem;
+}
+
+.blog-toc-link:hover {
+  color: var(--text);
+}
+
+.blog-toc-link.active {
+  color: var(--brand);
+  border-inline-start-color: var(--brand);
+  font-weight: 700;
+}
+
+@media (min-width: 1200px) {
+  .blog-reader-layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+  }
+  .blog-toc {
+    display: block;
+  }
 }
 
 /* Arcade Expansion: Breakout, 2048 Pixel, Memory Match */

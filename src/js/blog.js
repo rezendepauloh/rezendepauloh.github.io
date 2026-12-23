@@ -252,9 +252,87 @@ async function initBlog() {
   const artSummary = document.getElementById('blog-art-summary');
   const artTags = document.getElementById('blog-art-tags');
   const artBody = document.getElementById('blog-art-body');
+  const tocAside = document.getElementById('blog-toc');
+  const tocTitle = document.getElementById('blog-toc-title');
+  const tocList = document.getElementById('blog-toc-list');
 
   let posts = [];
   let activeTag = 'all';
+  let tocObserver = null;
+
+  function slugifyHeading(text) {
+    return (text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9\s-]/g, '')
+      .trim()
+      .replace(/\s+/g, '-') || 'section';
+  }
+
+  function buildBlogToc() {
+    if (tocObserver) {
+      tocObserver.disconnect();
+      tocObserver = null;
+    }
+    if (!tocAside || !tocList) return;
+
+    const headings = [...artBody.querySelectorAll('h2, h3')];
+    if (headings.length < 2) {
+      tocList.innerHTML = '';
+      tocAside.hidden = true;
+      return;
+    }
+
+    const isEn = shell.getLang() === 'en';
+    if (tocTitle) tocTitle.textContent = isEn ? 'ON THIS PAGE' : 'NESTA PÁGINA';
+    tocAside.setAttribute('aria-label', isEn ? 'On this page' : 'Nesta página');
+
+    const used = new Set();
+    headings.forEach((h) => {
+      if (!h.id) {
+        let base = slugifyHeading(h.textContent);
+        let id = base;
+        let i = 2;
+        while (used.has(id) || document.getElementById(id)) id = `${base}-${i++}`;
+        h.id = id;
+      }
+      used.add(h.id);
+    });
+
+    tocList.innerHTML = headings.map((h) => {
+      const levelClass = h.tagName === 'H3' ? ' toc-h3' : '';
+      return `<li><a href="#${escapeHtml(h.id)}" class="blog-toc-link${levelClass}">${escapeHtml(h.textContent.trim())}</a></li>`;
+    }).join('');
+    tocAside.hidden = false;
+
+    const links = [...tocList.querySelectorAll('.blog-toc-link')];
+    const setActive = (id) => {
+      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+    };
+
+    tocList.onclick = (e) => {
+      const a = e.target.closest('.blog-toc-link');
+      if (!a) return;
+      e.preventDefault();
+      const id = decodeURIComponent(a.getAttribute('href').slice(1));
+      const target = document.getElementById(id);
+      if (target) {
+        setActive(id);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    tocObserver = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((e) => e.isIntersecting);
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: '-18% 0px -70% 0px', threshold: 0 }
+    );
+    headings.forEach((h) => tocObserver.observe(h));
+    setActive(headings[0].id);
+  }
 
   function formatDate(dateStr) {
     if (!dateStr) return '';
@@ -335,6 +413,8 @@ async function initBlog() {
     if (!rawPost) {
       listSection.hidden = false;
       readerSection.hidden = true;
+      if (tocObserver) { tocObserver.disconnect(); tocObserver = null; }
+      if (tocAside) tocAside.hidden = true;
       if (waybarPath) waybarPath.textContent = 'paulo@rezendepauloh:~/blog';
       return;
     }
@@ -350,6 +430,7 @@ async function initBlog() {
     artSummary.textContent = post.summary;
     artTags.innerHTML = post.tags.map((t) => `<button type="button" class="shell-chip" data-jump-tag="${escapeHtml(t)}">#${escapeHtml(t)}</button>`).join('');
     artBody.innerHTML = renderMarkdown(post.body);
+    buildBlogToc();
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -358,13 +439,16 @@ async function initBlog() {
   const postUrl = (slug) => `${BLOG_ROOT}${encodeURIComponent(slug)}`;
 
   function syncRoute() {
-    // Legacy links (/blog/#slug or old blog.html#slug) -> /blog/slug
-    const legacy = decodeURIComponent(window.location.hash.replace(/^#/, ''));
-    if (legacy) history.replaceState(null, '', postUrl(legacy));
     const m = window.location.pathname.match(/^\/blog\/([^/]+?)(?:\.html)?\/?$/);
     const slug = m && m[1] !== 'index' ? decodeURIComponent(m[1]) : '';
-    if (slug) openPostBySlug(slug);
-    else openPostBySlug('');
+    // Legacy links (/blog/#slug or old blog.html#slug) -> /blog/slug
+    if (!slug) {
+      const legacy = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (legacy) history.replaceState(null, '', postUrl(legacy));
+      openPostBySlug(legacy || '');
+      return;
+    }
+    openPostBySlug(slug);
   }
 
   tagsContainer.addEventListener('click', (e) => {
